@@ -198,6 +198,8 @@ code { font-family: var(--mono); font-size: .86em; background: rgba(255, 255, 25
 
 .work-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; margin-top: 22px; }
 .figure { margin: 0; }
+.vct-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 22px; align-items: start; }
+#vct .links { margin-top: 20px; }
 .figure img { background: #fff; border-radius: 4px; }
 .figure figcaption, .resume-note { margin-top: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
 .resume-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: start; }
@@ -233,7 +235,7 @@ footer { border-top: 1px solid var(--line-soft); }
 }
 
 @media (max-width: 860px) {
-  .project, .work-grid, .resume-grid { grid-template-columns: 1fr; }
+  .project, .work-grid, .resume-grid, .vct-figs { grid-template-columns: 1fr; }
   .project-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 22px; }
   .games { grid-template-columns: 1fr 1fr; }
   .hero-sub { padding: 44px 0 32px; }

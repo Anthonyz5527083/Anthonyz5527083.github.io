@@ -85,12 +85,33 @@
           <span class="tag tag-wip">进行中</span>
           <span class="tag">2026</span>
         </div>
-        <p class="work-meta">中国战队上海冠军赛首轮<span class="sep">|</span>Python（标准库）、VLR 逐回合数据、比赛录像</p>
+        <p class="work-meta">中国战队上海冠军赛首轮<span class="sep">|</span>Python（标准库）、VLR 逐回合数据、VLR 2D 回放位置、比赛录像</p>
         <ul class="points" style="margin-top:16px">
           <li><strong>取数：</strong>自写脚本抓取 EDG、XLG、TYLOO 输掉的 6 张图共 109 个回合，每回合记录攻防、结束方式、双方经济、连丢分数，并生成对照录像标注用的回合卡片。</li>
           <li><strong>数据层发现：</strong>三队各丢 26 个回合，但输法不同：EDG 近一半是进攻时下包前被打光（12/26），XLG 一半以上是防守被全歼（14/26）。有长枪时，连丢 3 分后的下一回合胜率 22%（5–18），其他时候 42%（22–31），指向「丢分后重置不了」。样本只有 23 个回合，只作为待录像验证的假设。</li>
-          <li><strong>标注框架：</strong>定义 8 个「配合断点」标签（补枪断、道具脱节、单人脱节、站位重叠等），规定只记画面上看得到的证据。第一个标注的回合取自 XLG 教练赛后说「不可能输」的 5 打 2 回防，录像拆下来是四次单挑。</li>
+          <li><strong>被翻盘回合：</strong>用 VLR 2D 回放的击杀顺序和存活位置，找出中方先拿到人头优势、最后却输掉的回合，共 26 个，其中进攻 13 个、防守 13 个。每个回合一张卡片和一张位置图，Sunset 点位按报点视频重新标注。</li>
+          <li><strong>补枪效率：</strong>队友倒下后 5 秒内被补枪的比例，中方 93/425（22%），国外 83/294（28%）。按队伍：EDG 26% 对 LOUD 24%，XLG 20% 对 KC 32%，TYLOO 19% 对 G2 30%。</li>
+          <li><strong>多打少胜率：</strong>拿到人数优势后赢下回合的比例，中方 30/56（54%），国外 77/87（89%）。最大只领先 1 人时，中方 1/18，国外 10/19；领先 2 人及以上时，中方 29/38，国外 67/68。</li>
+          <li><strong>下包后守包站位：</strong>73 个下包回合，按地图和包点对比下包时双方进攻方的站位。Sunset B 点下包时在包点区域内的进攻方，中方 10/21 人，国外 12/37 人。</li>
+          <li><strong>标注框架：</strong>定义 8 个「配合断点」标签（补枪断、道具脱节、单人脱节、站位重叠等），规定只记画面上看得到的证据。第一个标注的回合取自 XLG 教练赛后说「不可能输」的 5 打 2 回防，录像拆下来是四次单挑。另按击杀时间、补枪、死者离队友的距离、下包后死者位置和双方经济，给 26 个回合列出数据线索和候选标签，供看录像时对照。</li>
         </ul>
+        <div class="vct-figs">
+          <figure class="figure">
+            <a href="assets/postplant_Sunset_overview.png" target="_blank" rel="noopener">
+              <img src="assets/postplant_Sunset_overview.png" alt="Sunset 下包时进攻方守包站位，中方对国外" width="1208" height="1348" loading="lazy">
+            </a>
+            <figcaption>Sunset 下包时进攻方站位，左中方、右国外</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="assets/postplant_Lotus_overview.png" target="_blank" rel="noopener">
+              <img src="assets/postplant_Lotus_overview.png" alt="Lotus 下包时进攻方守包站位，中方对国外" width="1208" height="2026" loading="lazy">
+            </a>
+            <figcaption>Lotus 下包时进攻方站位，左中方、右国外</figcaption>
+          </figure>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary btn-sm" href="works/VCT执行层复盘.pdf" target="_blank" rel="noopener">复盘 PDF</a>
+        </div>
       </article>
     </div>
   </section>
