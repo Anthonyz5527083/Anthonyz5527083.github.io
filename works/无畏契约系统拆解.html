@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121212">
+<title>无畏契约 Valorant 系统拆解 · 文字版 · 杨雨霖</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .doc { max-width: 860px; margin: 0 auto; padding: 40px 28px 64px; }
+  .doc-head { margin-bottom: 24px; }
+  .doc-head h1 { font-size: 34px; font-weight: 500; margin: 14px 0 0; color: var(--ink-strong); }
+  .doc-back { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .doc-back:hover { color: #fff; }
+  .doc-body { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px; padding: 26px 32px 30px; color: rgba(255,255,255,.8); }
+  .doc-body blockquote { margin: 0 0 18px; padding: 6px 14px; border-left: 2px solid var(--accent); color: var(--muted); font-family: var(--mono); font-size: 13px; }
+  .doc-body blockquote p { margin: 0; }
+  .doc-body code { font-family: var(--mono); font-size: 0.9em; background: rgba(255,255,255,.07); padding: 1px 5px; border-radius: 3px; }
+  .doc-body h2 { font-size: 21px; font-weight: 500; color: var(--ink-strong); margin: 30px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .doc-body ul { padding-left: 1.3em; margin: 6px 0; }
+  .doc-body li { margin: 3px 0; }
+  .doc-body li > ul { margin-top: 3px; }
+  .doc-body strong { color: var(--ink-strong); font-weight: 600; }
+  .doc-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  @media (max-width: 640px) {
+    .doc { padding: 24px 14px 44px; }
+    .doc-head h1 { font-size: 27px; }
+    .doc-body { padding: 18px 16px 22px; }
+    .doc-body ul { padding-left: 1.1em; }
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+  <div class="doc-head">
+    <a class="doc-back" href="../design.html">← 返回射击策划</a>
+    <h1>无畏契约 Valorant 系统拆解</h1>
+    <div class="doc-links">
+      <a class="btn btn-primary btn-sm" href="无畏契约系统拆解.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="btn btn-ghost btn-sm" href="无畏契约系统拆解.xmind" download>脑图 .xmind</a>
+      <a class="btn btn-ghost btn-sm" href="无畏契约系统拆解.md">Markdown 原文</a>
+    </div>
+  </div>
+  <article class="doc-body">
+<blockquote>
+<p>脑图 <code>无畏契约系统拆解.xmind</code> 的文字版。</p>
+</blockquote>
+<h2 id="0-游戏定位">0 游戏定位</h2>
+<ul>
+<li><strong>游戏名：无畏契约 Valorant</strong></li>
+<li><strong>子类型：爆破战术 × 英雄射击</strong></li>
+<li><strong>视角：FPS</strong></li>
+<li><strong>核心体验：5v5 短 TTK 高压枪战 ＋
+局内经济与技能博弈</strong></li>
+<li><strong>风格定位：经典爆破融合英雄技能，面向战术竞技与电竞</strong></li>
+<li><strong>对标竞品：Counter-Strike 2 / CS:GO</strong></li>
+</ul>
+<h2 id="1-系统层级">1 系统层级</h2>
+<ul>
+<li><strong>核心系统：射击手感 Gunplay</strong>
+<ul>
+<li>射前（瞄准）
+<ul>
+<li>瞄准方式
+<ul>
+<li>腰射（默认射击方式，自带基准精度，可连发）</li>
+<li>开镜 ADS
+<ul>
+<li>狙击枪：必须开镜</li>
+<li>步枪：变倍＋收束扩散＋降低射速</li>
+<li>特例：Bulldog 开镜变三连发点射</li>
+</ul></li>
+</ul></li>
+<li>准星系统
+<ul>
+<li>可调参数：内外线长度 / 厚度 / 透明度 / 位移</li>
+<li>动态误差显示：移动误差 / 开火误差</li>
+<li>准星代码：导入导出与分享</li>
+<li>设计意图：把精度反馈的呈现方式交给玩家</li>
+</ul></li>
+</ul></li>
+<li>射中（判定与误差）
+<ul>
+<li>判定方式：射线判定 hitscan（无下坠、无飞行时间）</li>
+<li>射击误差系统
+<ul>
+<li>状态误差：移动 / 跳跃中开火 → 误差激增
+<ul>
+<li>衍生技巧：急停后立刻恢复精度</li>
+</ul></li>
+<li>连发误差：前段弹道固定可压 → 后段左右随机</li>
+<li>设计意图：否定移动扫射，强制站定点射的交战节奏</li>
+</ul></li>
+<li>后坐力：随连发持续时间上升</li>
+<li>射速：随枪械不同</li>
+</ul></li>
+<li>射后（反馈与结算）
+<ul>
+<li>命中反馈：击中音效＋受击视觉，克制不喧宾夺主</li>
+<li>TTK：极短，爆头为主要击杀方式</li>
+<li>伤害衰减：随距离分段（各枪不同 → 引用武器配置表）</li>
+</ul></li>
+<li>武器操作
+<ul>
+<li>换弹 / 切枪</li>
+<li>技能释放与射击的衔接切换</li>
+</ul></li>
+</ul></li>
+<li><strong>核心系统：移动</strong>
+<ul>
+<li>基础：移速偏慢、下蹲、跳跃</li>
+<li>进阶：位移仅来自特工技能（非通用机制）</li>
+<li>移动与射击耦合
+<ul>
+<li>移动射击惩罚极大</li>
+<li>急停：核心基础功</li>
+</ul></li>
+<li>声音规则：跑步有脚步声，走路静音（机动性换信息隐蔽）</li>
+</ul></li>
+<li><strong>核心系统：生存判定</strong>
+<ul>
+<li>血量：基础 100</li>
+<li>护甲
+<ul>
+<li>类型：轻甲 25 / 重甲 50 / 再生甲（受击后可回充）</li>
+<li>机制：护甲吸收所受伤害的 66%，耗尽为止</li>
+<li>有效生命上限：100 ＋ 重甲 ≈ 150</li>
+</ul></li>
+<li>部位倍率：头部高倍率（多数枪爆头斩杀）＞ 身体 ＞ 腿部</li>
+<li>回复与复活：仅来自特定特工技能（治疗 / 复活）</li>
+<li>回合内死亡默认不复活 → 死亡代价极高</li>
+</ul></li>
+<li><strong>玩法模式系统</strong>
+<ul>
+<li>主模式：爆破（竞技 / 非排位）</li>
+<li>单局结构
+<ul>
+<li>回合制：先取 13 分获胜</li>
+<li>半场 12 回合换边，12:12 进入加时</li>
+<li>单局时长约 30–40 分钟</li>
+</ul></li>
+<li>副模式：死斗 / 团队死斗 / 尖峰冲刺（练枪与轻量入口）</li>
+<li>赛事模式：Premier 五排联赛</li>
+</ul></li>
+<li><strong>地图关卡系统</strong>
+<ul>
+<li>结构：双包点（A / B ＋中路）或三包点（A / B / C）</li>
+<li>资源分布：包点、大招充能球</li>
+<li>地图元素：可破坏物、门、绳索、传送门（部分地图）</li>
+</ul></li>
+<li><strong>角色 / 武器系统</strong>
+<ul>
+<li>特工职业定位（4 类）
+<ul>
+<li>决斗者：主动开枪位（位移、闪光）</li>
+<li>先锋：破点手（信息、晕眩致盲）</li>
+<li>控场（烟位）：切割战场（烟雾、减速）</li>
+<li>哨卫：看家与断后（陷阱、治疗）</li>
+</ul></li>
+<li>技能类型库
+<ul>
+<li>位移 / 传送</li>
+<li>闪光 / 晕眩 / 致盲</li>
+<li>烟雾 / 墙体</li>
+<li>伤害型 / 减速型</li>
+<li>信息侦察</li>
+<li>治疗 / 复活</li>
+<li>特例：召唤武器（Chamber 免费枪）</li>
+</ul></li>
+<li>武器
+<ul>
+<li>类别：手枪 / 冲锋枪 / 霰弹枪 / 步枪 / 狙击枪 / 机枪 / 近战</li>
+<li>无配件改装：武器性能完全标准化</li>
+<li>全员同池：武器不设解锁，公平竞技前提</li>
+<li>差异化维度：价格 / 射速 / 伤害 / 误差模型</li>
+</ul></li>
+</ul></li>
+<li><strong>养成系统（局外）</strong>
+<ul>
+<li>账号等级</li>
+<li>外观收集：皮肤 / 卡面 / 挂饰 / 喷漆</li>
+<li>通行证（赛季制）</li>
+<li>无数值养成：局外投入不改变局内强度</li>
+</ul></li>
+<li><strong>经济系统</strong>
+<ul>
+<li>局内经济（回合间）
+<ul>
+<li>收入：回合胜负奖励、击杀、下包、连败补偿</li>
+<li>支出：买枪、买甲、买技能</li>
+<li>决策：eco / 半起 / 全买（跨回合资源分配）</li>
+</ul></li>
+<li>局外经济
+<ul>
+<li>点券（付费）→ 皮肤 / 通行证</li>
+<li>王国币（免费）→ 解锁特工、配饰</li>
+<li>r 点 → 升级皮肤特效</li>
+</ul></li>
+</ul></li>
+<li><strong>匹配与排位</strong>
+<ul>
+<li>段位结构：黑铁 → 赋能（最高段）</li>
+<li>计分：赢加分 / 输扣分，幅度受局内表现与隐藏分调节</li>
+<li>赛季：大赛季重置打定位赛，小赛季打一把定位</li>
+<li>匹配逻辑：MMR 隐藏分</li>
+</ul></li>
+<li><strong>社交系统</strong>
+<ul>
+<li>沟通：组队语音 / 局内语音 / 标点轮盘</li>
+<li>关系：好友 / 战队</li>
+<li>赛事社交：Premier 五排</li>
+<li>回放系统</li>
+</ul></li>
+<li><strong>商业化系统</strong>
+<ul>
+<li>形态：皮肤外观 / 通行证 / r 点</li>
+<li>关键判断：cosmetic-only，付费不影响战力</li>
+</ul></li>
+</ul>
+<h2 id="2-成长验证循环">2 成长验证循环</h2>
+<ul>
+<li><strong>循环定性：玩法挑战 → 解锁新特工 → 熟练度（养成）→
+段位验证</strong></li>
+<li><strong>玩法挑战：竞技模式为主战场</strong></li>
+<li><strong>对局获得：排位分 / 账号经验 / 通行证经验 /
+王国币</strong></li>
+<li><strong>转换为：解锁特工、皮肤与特效、段位</strong></li>
+<li><strong>熟练度沉淀：枪法 / 地图理解 / 经济决策 /
+团队配合</strong></li>
+<li><strong>验证场景：排位段位 / 战绩数据 / 击杀回放</strong></li>
+<li><strong>失败缓冲：死斗与靶场练枪、回放复盘、社区学习</strong></li>
+</ul>
+<h2 id="3-产出消耗">3 产出消耗</h2>
+<ul>
+<li><strong>产出端</strong>
+<ul>
+<li>对局结算：账号与通行证经验、王国币</li>
+<li>每日 / 每周任务：经验加速</li>
+<li>通行证等级：外观与货币奖励</li>
+<li>限时活动：活动通行证形态</li>
+<li>充值直购：点券；错过的皮肤等每日轮换商店</li>
+</ul></li>
+<li><strong>货币与材料</strong>
+<ul>
+<li>免费货币：王国币</li>
+<li>付费货币：点券</li>
+<li>特殊代币：r 点</li>
+</ul></li>
+<li><strong>消耗端</strong>
+<ul>
+<li>解锁：特工（王国币或点券）</li>
+<li>外观：武器皮肤（点券）、皮肤特效升级（r 点）</li>
+<li>配饰：卡面 / 挂饰 / 喷漆（王国币 / 通行证）</li>
+</ul></li>
+<li><strong>闭环检查</strong>
+<ul>
+<li>通胀点：王国币后期溢出（特工集齐后消耗不足）</li>
+<li>付费点：r 点几乎无免费产出（仅通行证与偶发活动赠送）</li>
+</ul></li>
+</ul>
+<h2 id="4-分析层规则--动机--回馈">4 分析层：规则 × 动机 × 回馈</h2>
+<ul>
+<li><strong>规则：无畏契约是什么博弈</strong>
+<ul>
+<li>定性：零和｜不完美信息｜同时＋序贯混合｜跨回合重复｜团队博弈</li>
+<li>三层收益结构
+<ul>
+<li>队间：零和
+<ul>
+<li>唯一胜者，利对方必害己</li>
+<li>信息策略：隐藏 / 伪装 / 反侦察</li>
+</ul></li>
+<li>队内：混合动机博弈（大头共享、边际私有）
+<ul>
+<li>主体：共同利益（五人共享胜负）
+<ul>
+<li>报点、让经济、补道具因此成立</li>
+<li>信息在队内是公共品</li>
+</ul></li>
+<li>边际：私有收益（表现加分）
+<ul>
+<li>作用：给个人贡献定价，抑制搭便车</li>
+<li>作用：降低单排评分噪声，加速定位真实水平</li>
+<li>代价：边角刷分（抢人头、保枪保战绩）</li>
+<li>控制：胜负主导权重</li>
+<li>控制：综合战斗评分，而非裸 KDA</li>
+<li>控制：表现权重随段位递减</li>
+</ul></li>
+</ul></li>
+<li>体验层：非零和
+<ul>
+<li>胜负零和，体验正和</li>
+<li>落差由回馈系统买单</li>
+</ul></li>
+</ul></li>
+<li>成因链：规则如何制造博弈
+<ul>
+<li>回合结构（半场 12 回合、先取 13 分）→ 跨回合重复博弈
+<ul>
+<li>回合内：打点选择 ＝ 同时行动（混合策略）</li>
+<li>回合内：对枪时机 ＝ 序贯行动（peek 博弈）</li>
+<li>回合间：经济系统 ＝ 跨期资源分配</li>
+</ul></li>
+<li>短 TTK ＋ 回合内不复活 → 死亡代价极高
+<ul>
+<li>胜负前移到开枪之前：信息 / 站位 / 道具</li>
+<li>信息成为硬通货 → 重战术与团队配合</li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li><strong>动机：博弈结构服务哪类玩家（Bartle）</strong>
+<ul>
+<li>杀手 / 成就型：排位系统 → 更高段位与更高水平对局</li>
+<li>社交型：好友 / 组队语音 / 社区</li>
+<li>探索型：道具 lineup 研究、新阵容与战术开发</li>
+</ul></li>
+<li><strong>回馈：验证闭环与断层</strong>
+<ul>
+<li>正循环
+<ul>
+<li>信息与战术配合 → 更高对枪胜率与更优站位</li>
+<li>沉淀为熟练度＋团队意识</li>
+<li>在段位系统中验证 → 循环闭合</li>
+</ul></li>
+<li>断层风险：排位环境恶化
+<ul>
+<li>行为：代练 / 炸鱼 / 拒绝沟通
+<ul>
+<li>定性：对收益规则的理性反应，而非素质问题</li>
+</ul></li>
+<li>后果：核心玩家与新手回馈断裂 → 留存风险</li>
+</ul></li>
+</ul></li>
+<li><strong>改进提案</strong>
+<ul>
+<li>原则：想改行为，先改收益结构</li>
+<li>不沟通：降低沟通成本、给沟通定价、静音玩家同池匹配</li>
+<li>炸鱼：新号隐藏分快速收敛、匹配隔离</li>
+</ul></li>
+</ul>
+  </article>
+</main>
+</body>
+</html>

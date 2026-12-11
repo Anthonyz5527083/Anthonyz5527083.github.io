@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121212">
+<title>射击策划 · 杨雨霖</title>
+<meta name="description" content="杨雨霖的射击策划作品：《无畏契约》系统拆解、VCT 职业比赛执行层复盘、战斗策划简历与游戏经历。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E6%9D%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">杨雨霖<span>个人作品集</span></a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="index.html">首页</a>
+      <a href="engineering.html">后端 · Agent · 全栈</a>
+      <a href="design.html" class="is-active" aria-current="page">射击策划</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+
+  <div class="hero hero-sub">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="blob blob-c"></div>
+    </div>
+    <div class="wrap">
+      <nav class="crumbs hero-in" style="--d:0.05s" aria-label="面包屑">
+        <a href="index.html">首页</a><span class="sep">/</span><span aria-current="page">射击策划</span>
+      </nav>
+      <h1 class="hero-in" style="--d:0.12s">射击策划</h1>
+      <p class="edu hero-in" style="--d:0.2s">战斗策划 · 射击类</p>
+      <div class="sub-links hero-in" style="--d:0.28s">
+        <a class="btn btn-ghost btn-sm" href="index.html">← 返回首页</a>
+        <a class="btn btn-ghost btn-sm" href="engineering.html">后端 · Agent · 全栈 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设计作品 -->
+  <section class="block" id="works">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="sec-no">01</span><h2>设计作品</h2><span class="sec-sub">战斗策划 · 射击类</span></div>
+
+      <article class="card work lift" id="breakdown" data-reveal>
+        <div class="work-title">
+          <h3>《无畏契约》系统拆解</h3>
+          <span class="tag">2026</span>
+        </div>
+        <p class="work-meta">战术射击 × 英雄技能，对标 CS2<span class="sep">|</span>脑图 + 文档</p>
+        <div class="work-grid">
+          <figure class="figure">
+            <a href="assets/valorant-breakdown.png" target="_blank" rel="noopener">
+              <img src="assets/valorant-breakdown.png" alt="《无畏契约》系统拆解脑图" width="1680" height="1040" loading="lazy">
+            </a>
+            <figcaption>拆解脑图，点击查看大图</figcaption>
+          </figure>
+          <div>
+            <ul class="points">
+              <li><strong>战斗层拆解：</strong>射击手感、移动、生存判定写到设计意图——例如连发误差前段固定、后段随机，是为了否定移动扫射，逼出站定点射的交战节奏；再向上接到经济、匹配排位等系统，看它们怎样约束局内节奏。</li>
+              <li><strong>博弈定性：</strong>队间零和，队内是「大头共享、边际私有」的混合动机博弈。由此推出个人表现加分的作用（给个人贡献定价、抑制搭便车）和代价（抢人头、保枪刷数据），以及压住代价的三种控制：胜负主导权重、综合评分代替裸 KDA、表现权重随段位递减。</li>
+              <li><strong>闭环检查与改进：</strong>产出消耗上找出两个断点：王国币后期溢出、r 点几乎没有免费产出。把代练、炸鱼、拒绝沟通定性为玩家对收益规则的理性反应，改进原则是先改收益结构。</li>
+            </ul>
+            <div class="links">
+              <a class="btn btn-primary btn-sm" href="works/无畏契约系统拆解.pdf" target="_blank" rel="noopener">PDF</a>
+              <a class="btn btn-ghost btn-sm" href="works/无畏契约系统拆解.xmind" download>脑图 .xmind</a>
+              <a class="btn btn-ghost btn-sm" href="works/无畏契约系统拆解.html">文字版</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card work lift" id="vct" data-reveal>
+        <div class="work-title">
+          <h3>VCT 职业比赛执行层复盘</h3>
+          <span class="tag tag-wip">进行中</span>
+          <span class="tag">2026</span>
+        </div>
+        <p class="work-meta">中国战队上海冠军赛首轮<span class="sep">|</span>Python（标准库）、VLR 逐回合数据、比赛录像</p>
+        <ul class="points" style="margin-top:16px">
+          <li><strong>取数：</strong>自写脚本抓取 EDG、XLG、TYLOO 输掉的 6 张图共 109 个回合，每回合记录攻防、结束方式、双方经济、连丢分数，并生成对照录像标注用的回合卡片。</li>
+          <li><strong>数据层发现：</strong>三队各丢 26 个回合，但输法不同：EDG 近一半是进攻时下包前被打光（12/26），XLG 一半以上是防守被全歼（14/26）。有长枪时，连丢 3 分后的下一回合胜率 22%（5–18），其他时候 42%（22–31），指向「丢分后重置不了」。样本只有 23 个回合，只作为待录像验证的假设。</li>
+          <li><strong>标注框架：</strong>定义 8 个「配合断点」标签（补枪断、道具脱节、单人脱节、站位重叠等），规定只记画面上看得到的证据。第一个标注的回合取自 XLG 教练赛后说「不可能输」的 5 打 2 回防，录像拆下来是四次单挑。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 简历 -->
+  <section class="block" id="resume">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="sec-no">02</span><h2>战斗策划简历</h2></div>
+      <div class="resume-grid">
+        <figure class="figure resume-fig" data-reveal>
+          <a href="resume/杨雨霖-简历-战斗策划.pdf" target="_blank" rel="noopener">
+            <img src="assets/resume-preview.png" alt="杨雨霖战斗策划简历预览" width="1489" height="2105">
+          </a>
+          <p class="resume-note">点击图片打开 PDF</p>
+        </figure>
+        <div class="resume-side" data-reveal style="--rd:0.1s">
+          <h3>杨雨霖 · 简历（战斗策划，射击类）</h3>
+          <p class="work-meta">一页 PDF</p>
+          <div class="links">
+            <a class="btn btn-primary" href="resume/杨雨霖-简历-战斗策划.pdf" download>下载简历 PDF</a>
+            <a class="btn btn-ghost" href="resume/杨雨霖-简历-战斗策划.pdf" target="_blank" rel="noopener">在线打开</a>
+          </div>
+
+          <div class="block-gap">
+            <h3>技能</h3>
+            <dl class="kv">
+              <div><dt>战斗相关拆解</dt><dd>射击手感与交战节奏、移动与生存判定、技能 / 经济对局内节奏的影响；系统层级拆解、产出消耗闭环、博弈结构分析</dd></div>
+              <div><dt>数据</dt><dd>Python 脚本取数与统计、CSV、MySQL</dd></div>
+              <div><dt>技术背景</dt><dd>Go（主力）服务端开发：状态同步、tick、网络协议；AI 协同（Claude Code）</dd></div>
+            </dl>
+          </div>
+
+          <div class="block-gap">
+            <h3>教育背景</h3>
+            <dl class="kv">
+              <div><dt>新南威尔士大学（UNSW Sydney）</dt><dd>计算机科学 本科 | 预计 2027 年 8 月毕业</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 游戏经历 -->
+  <section class="block" id="games">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="sec-no">03</span><h2>游戏经历</h2></div>
+      <div class="games">
+        <div class="game lift" data-reveal>
+          <div class="name">《无畏契约》</div>
+          <div class="rank">最高段位 神话一<br>（Immortal 1）</div>
+          <div class="hours">约 1,300 小时</div>
+          <div class="hours">常年看 VCT 职业赛事</div>
+        </div>
+        <div class="game lift" data-reveal style="--rd:0.08s">
+          <div class="name">《Apex 英雄》</div>
+          <div class="rank">大师段位</div>
+          <div class="hours">约 1,000 小时</div>
+        </div>
+        <div class="game lift" data-reveal style="--rd:0.16s">
+          <div class="name">CS</div>
+          <div class="hours" style="margin-top:4px">约 1,000 小时</div>
+        </div>
+        <div class="game lift" data-reveal style="--rd:0.24s">
+          <div class="name">练枪软件</div>
+          <div class="rank">Aim Lab / KovaaK's</div>
+          <div class="hours">约 400 小时</div>
+        </div>
+      </div>
+      <p class="game-other" data-reveal><strong>其他：</strong>通关《极乐迪斯科》《女神异闻录 5 皇家版》《怪物猎人》《艾尔登法环 黑夜君临》</p>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="其他页面">
+    <div class="wrap pager-row">
+      <a class="pager-link" href="index.html"><span class="arrow arrow-l" aria-hidden="true">←</span> 返回首页</a>
+      <a class="pager-link" href="engineering.html">后端 · Agent · 全栈 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </nav>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div><span class="name">杨雨霖</span> · 个人作品集</div>
+    <div class="links-row">
+      <a href="mailto:z5527083@ad.unsw.edu.au">z5527083@ad.unsw.edu.au</a>
+      <a href="tel:+8613538168757">+86 135 3816 8757</a>
+      <a href="https://github.com/Anthonyz5527083" target="_blank" rel="noopener">github.com/Anthonyz5527083</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

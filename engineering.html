@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121212">
+<title>后端 · Agent · 全栈 · 杨雨霖</title>
+<meta name="description" content="杨雨霖的后端、Agent 与全栈项目：game-server、ops-agent、cross-border-game-relay、VALORANT Role-Adjusted Rating。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E6%9D%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">杨雨霖<span>个人作品集</span></a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="index.html">首页</a>
+      <a href="engineering.html" class="is-active" aria-current="page">后端 · Agent · 全栈</a>
+      <a href="design.html">射击策划</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+
+  <div class="hero hero-sub">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="blob blob-c"></div>
+    </div>
+    <div class="wrap">
+      <nav class="crumbs hero-in" style="--d:0.05s" aria-label="面包屑">
+        <a href="index.html">首页</a><span class="sep">/</span><span aria-current="page">后端 · Agent · 全栈</span>
+      </nav>
+      <h1 class="hero-in" style="--d:0.12s">后端 · Agent · 全栈</h1>
+      <p class="edu hero-in" style="--d:0.2s">服务端 · Agent · 网络</p>
+      <div class="sub-links hero-in" style="--d:0.28s">
+        <a class="btn btn-ghost btn-sm" href="index.html">← 返回首页</a>
+        <a class="btn btn-ghost btn-sm" href="design.html">射击策划 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 项目 -->
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2>项目</h2><span class="sec-sub">服务端 · Agent · 网络</span></div>
+      <div class="projects">
+
+        <article class="card project lift" id="game-server" data-reveal>
+          <div class="project-main">
+            <div class="work-title">
+              <h3>game-server</h3>
+              <span class="tag tag-kind">Go 游戏服务端</span>
+            </div>
+            <p class="work-meta">练手的 Go 游戏服务端，2–8 人房间</p>
+            <p class="lead">TCP + Protobuf，登录会话扔 Redis，房间里 20Hz 权威同步。MySQL 可选（账号 / 战绩）。有 Prometheus、pprof，还有自己写的压测 bot。</p>
+            <ul class="points">
+              <li>同步：客户端只报方向，服务端每 50ms 推一把并广播全量快照。8 人一帧大概 149 字节。</li>
+              <li>压测：500 连接、63 个房间；每个客户端 20 次移动/秒 + 5 次 Ping。快照基本都能到（99.989%–100.002%），没失败、没断线。</li>
+              <li>往上加连接：6000 还行（快照 p99 51.9 ms，RTT p99 1.6 ms）。到 8000–10000 开始垮，先烂的是尾巴延迟。</li>
+              <li>结构：gateway → lobby → room → sim；可以本地、Docker 或 kind 跑。</li>
+            </ul>
+            <div class="links">
+              <a class="repo-link" href="https://github.com/Anthonyz5527083/game-server" target="_blank" rel="noopener">github.com/Anthonyz5527083/game-server →</a>
+            </div>
+          </div>
+          <div class="project-side">
+            <div class="stat-row">
+              <div class="stat"><div class="v">20<small>Hz</small></div><div class="l">每房间权威同步</div></div>
+              <div class="stat"><div class="v">2–8<small>人</small></div><div class="l">每房间</div></div>
+              <div class="stat"><div class="v">51.1–51.6<small>ms</small></div><div class="l">快照间隔 p99（客户端侧 20Hz）</div></div>
+              <div class="stat"><div class="v">149<small>字节</small></div><div class="l">8 人一帧快照</div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project lift" id="ops-agent" data-reveal>
+          <div class="project-main">
+            <div class="work-title">
+              <h3>ops-agent</h3>
+              <span class="tag tag-kind">Agent · 只读排障</span>
+            </div>
+            <p class="work-meta">练手写的排障小工具 · Go</p>
+            <p class="lead">丢一段 K8s / 服务报错进来，按 <code>plan → tool_call → observe → answer</code> 转几圈，调只读工具，最后给出可能原因和建议命令。工具失败会重试；会话状态写在 <code>data/</code>。</p>
+            <ul class="points">
+              <li>工具只读。<code>delete</code> / <code>apply</code> / <code>kubectl exec</code> 这类参数会直接返回错误。</li>
+              <li>五个只读工具：<code>get_pod_status</code>、<code>get_events</code>、<code>read_log</code>、<code>grep_error</code>、<code>get_metrics</code>。demo / eval 用 <code>testdata/fixtures/</code> 里的数据。</li>
+              <li>默认 planner 是 stub，按 case（crashloop / imagepull / oom / …）排工具顺序。有 API key 时用 OpenAI-compatible 接口做规划。</li>
+              <li>评测：15 条，跑 stub + fixture，工具命中率 100%，原因命中率 100%，平均 5.33 步。</li>
+            </ul>
+            <div class="links">
+              <a class="repo-link" href="https://github.com/Anthonyz5527083/ops-agent" target="_blank" rel="noopener">github.com/Anthonyz5527083/ops-agent →</a>
+            </div>
+          </div>
+          <div class="project-side">
+            <div class="flow" aria-label="循环">
+              <span>plan</span><i>→</i><span>tool_call</span><i>→</i><span>observe</span><i>→</i><span>answer</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><div class="v">5</div><div class="l">只读工具</div></div>
+              <div class="stat"><div class="v">15<small>条</small></div><div class="l">评测用例</div></div>
+              <div class="stat"><div class="v">100<small>%</small></div><div class="l">tool-hit / cause-hit rate</div></div>
+              <div class="stat"><div class="v">5.33</div><div class="l">avg steps</div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project lift" id="relay" data-reveal>
+          <div class="project-main">
+            <div class="work-title">
+              <h3>《幻兽帕鲁》跨境自建服 · cross-border-game-relay</h3>
+            </div>
+            <p class="work-meta">悉尼 → 香港 → 广州</p>
+            <p class="lead">把玩家嘴里同一个「卡」拆成三类原因，逐一验证：链路丢包、快速移动时的同步突发、服务器帧率 20–60 波动。香港中转后 RTT 382 ms → 130–175 ms，丢包 12% → 0%。</p>
+            <div class="links">
+              <a class="repo-link" href="https://github.com/Anthonyz5527083/cross-border-game-relay" target="_blank" rel="noopener">github.com/Anthonyz5527083/cross-border-game-relay →</a>
+            </div>
+          </div>
+          <div class="project-side">
+            <table class="compare">
+              <thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+              <tbody>
+                <tr><td>RTT</td><td class="num">382 ms</td><td class="num after">130–175 ms</td></tr>
+                <tr><td>丢包</td><td class="num">12%</td><td class="num after">0%</td></tr>
+              </tbody>
+            </table>
+            <p class="side-note">Sydney → Hong Kong：117 ms，0% loss<br>Hong Kong → Guangzhou：11.3 ms，0% loss</p>
+          </div>
+        </article>
+
+        <article class="card project lift" id="rating" data-reveal>
+          <div class="project-main">
+            <div class="work-title">
+              <h3>VALORANT Role-Adjusted Rating</h3>
+              <span class="tag tag-wip">WIP</span>
+            </div>
+            <p class="work-meta">Python · 数据来源 vlr.gg</p>
+            <p class="lead">给 VALORANT 职业选手做一个 role-adjusted rating：控制住 agent、地图、攻防方、对手强度之后，估计每个选手超出其角色预期的表现量。</p>
+            <ul class="points">
+              <li>VLR rating 和 ACS 都不做 role 调整——控场位 / 先锋位的 ACS 天生低于决斗位。</li>
+              <li>方法：不是机器学习项目，是「控制变量后估计效应」。榜单必须可解释。</li>
+              <li>状态：数据管道阶段。解析层已跑通并通过自洽性校验；还没有做规模化抓取和建模。</li>
+            </ul>
+            <div class="links">
+              <a class="repo-link" href="https://github.com/Anthonyz5527083/valorant-role-adjusted-rating" target="_blank" rel="noopener">github.com/Anthonyz5527083/valorant-role-adjusted-rating →</a>
+            </div>
+          </div>
+          <div class="project-side">
+            <table class="compare">
+              <thead><tr><th>Layer</th><th>模型</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>ACS ~ agent + map + side</code>（OLS）</td></tr>
+                <tr><td>2</td><td>+ player random effect</td></tr>
+                <tr><td>3</td><td>+ 对手强度（Bradley-Terry）</td></tr>
+              </tbody>
+            </table>
+            <p class="side-note">残差 = 该选手超出其角色预期的表现量 → 排名</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="其他页面">
+    <div class="wrap pager-row">
+      <a class="pager-link" href="index.html"><span class="arrow arrow-l" aria-hidden="true">←</span> 返回首页</a>
+      <a class="pager-link" href="design.html">射击策划 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </nav>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div><span class="name">杨雨霖</span> · 个人作品集</div>
+    <div class="links-row">
+      <a href="mailto:z5527083@ad.unsw.edu.au">z5527083@ad.unsw.edu.au</a>
+      <a href="tel:+8613538168757">+86 135 3816 8757</a>
+      <a href="https://github.com/Anthonyz5527083" target="_blank" rel="noopener">github.com/Anthonyz5527083</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121212">
+<title>杨雨霖 · 个人作品集</title>
+<meta name="description" content="杨雨霖的个人项目作品集：后端、Agent、全栈项目与射击策划作品。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E6%9D%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="home">
+
+<div class="home-screen">
+
+  <header class="info" aria-label="个人信息">
+    <section class="col col-me">
+      <div class="me">
+        <span class="mark" aria-hidden="true">杨</span>
+        <div class="me-text">
+          <p class="me-name">杨雨霖</p>
+          <p>Yulin Yang</p>
+          <p class="dim">个人作品集</p>
+        </div>
+      </div>
+      <p class="me-loc">12 月起在国内</p>
+      <nav class="me-nav" aria-label="页面导航">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="engineering.html">后端 · Agent · 全栈</a>
+        <a href="design.html">射击策划</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </section>
+
+    <section class="col">
+      <h2 class="col-title"><i class="dot" aria-hidden="true"></i>教育</h2>
+      <p>新南威尔士大学（UNSW Sydney）</p>
+      <p>计算机科学 本科</p>
+      <p>预计 2027 年 8 月毕业</p>
+    </section>
+
+    <section class="col">
+      <h2 class="col-title"><i class="dot" aria-hidden="true"></i>方向</h2>
+      <p><a href="engineering.html">后端 · Agent · 全栈</a></p>
+      <p class="dim">服务端 · Agent · 网络</p>
+      <p class="gap"><a href="design.html">射击策划</a></p>
+      <p class="dim">战斗策划 · 射击类</p>
+    </section>
+
+    <section class="col col-projects">
+      <h2 class="col-title"><i class="dot" aria-hidden="true"></i>项目</h2>
+      <p class="sub-label">后端 · Agent · 全栈</p>
+      <ul>
+        <li><a href="engineering.html#game-server">game-server</a></li>
+        <li><a href="engineering.html#ops-agent">ops-agent</a></li>
+        <li><a href="engineering.html#relay">《幻兽帕鲁》跨境自建服</a></li>
+        <li><a href="engineering.html#rating">VALORANT Role-Adjusted Rating <span class="dim nw">WIP</span></a></li>
+      </ul>
+      <p class="sub-label gap">射击策划</p>
+      <ul>
+        <li><a href="design.html#breakdown">《无畏契约》系统拆解</a></li>
+        <li><a href="design.html#vct">VCT 职业比赛执行层复盘 <span class="dim nw">进行中</span></a></li>
+      </ul>
+    </section>
+
+    <section class="col col-contact" id="contact">
+      <h2 class="col-title"><i class="dot" aria-hidden="true"></i>联系</h2>
+      <ul>
+        <li><a href="mailto:z5527083@ad.unsw.edu.au">z5527083@ad.unsw.edu.au</a></li>
+        <li><a href="tel:+8613538168757">+86 135 3816 8757</a></li>
+        <li><a href="https://github.com/Anthonyz5527083" target="_blank" rel="noopener">github.com/Anthonyz5527083</a></li>
+      </ul>
+      <p class="sub-label gap">简历</p>
+      <p><a href="resume/杨雨霖-简历-战斗策划.pdf" target="_blank" rel="noopener">战斗策划简历 PDF ↗</a></p>
+    </section>
+  </header>
+
+  <main class="intro-area" id="top">
+    <h1 class="intro-text"><span class="nw">新南威尔士大学（UNSW Sydney）</span><span class="nw">计算机科学本科</span>，<span class="nw">做过后端服务</span>、<span class="nw">Agent 和网络项目</span>，<span class="nw">也做过射击游戏</span>的<span class="nw">设计拆解</span>。</h1>
+  </main>
+
+  <div class="strip-bar">
+    <div class="scroll-hint" aria-hidden="true"><span>SCROLL</span><i></i></div>
+    <div class="strip-links">
+      <a href="engineering.html">后端 · Agent · 全栈 ①</a>
+      <a href="design.html">射击策划 ②</a>
+    </div>
+  </div>
+
+  <section class="strip" id="categories" aria-label="作品分类与项目">
+    <div class="strip-track">
+      <a class="thumb thumb-img" href="engineering.html">
+        <img src="assets/tile-engineering.png" alt="">
+        <span class="thumb-cap"><b>①</b> 后端 · Agent · 全栈</span>
+      </a>
+      <a class="thumb thumb-img thumb-dark" href="design.html">
+        <img src="assets/tile-design.png" alt="">
+        <span class="thumb-cap"><b>②</b> 射击策划</span>
+      </a>
+      <a class="thumb thumb-card" href="engineering.html#game-server">
+        <span class="tc-top"><span>01</span><span>Go 游戏服务端</span></span>
+        <span class="tc-name">game-server</span>
+        <span class="tc-sub">TCP + Protobuf · 20Hz 权威同步 · 2–8 人房间</span>
+      </a>
+      <a class="thumb thumb-card" href="engineering.html#ops-agent">
+        <span class="tc-top"><span>02</span><span>Agent · 只读排障</span></span>
+        <span class="tc-name">ops-agent</span>
+        <span class="tc-sub">plan → tool_call → observe → answer</span>
+      </a>
+      <a class="thumb thumb-card" href="engineering.html#relay">
+        <span class="tc-top"><span>03</span><span>跨境自建服</span></span>
+        <span class="tc-name">《幻兽帕鲁》跨境自建服</span>
+        <span class="tc-sub">cross-border-game-relay · 悉尼 → 香港 → 广州</span>
+      </a>
+      <a class="thumb thumb-card" href="engineering.html#rating">
+        <span class="tc-top"><span>04</span><span>WIP</span></span>
+        <span class="tc-name">VALORANT Role-Adjusted Rating</span>
+        <span class="tc-sub">Python · 数据来源 vlr.gg</span>
+      </a>
+      <a class="thumb thumb-img" href="design.html#breakdown">
+        <img src="assets/valorant-breakdown.png" alt="《无畏契约》系统拆解脑图">
+        <span class="thumb-cap"><b>05</b> 《无畏契约》系统拆解</span>
+      </a>
+      <a class="thumb thumb-card" href="design.html#vct">
+        <span class="tc-top"><span>06</span><span>进行中</span></span>
+        <span class="tc-name">VCT 职业比赛执行层复盘</span>
+        <span class="tc-sub">中国战队上海冠军赛首轮 · Python</span>
+      </a>
+      <a class="thumb thumb-img thumb-resume" href="resume/杨雨霖-简历-战斗策划.pdf" target="_blank" rel="noopener">
+        <img src="assets/resume-preview.png" alt="杨雨霖战斗策划简历预览">
+        <span class="thumb-cap"><b>07</b> 战斗策划简历 PDF ↗</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
