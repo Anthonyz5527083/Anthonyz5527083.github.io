@@ -378,15 +378,3 @@ footer { border-top: 1px solid var(--line-soft); }
   .js .home .mw-in, html.motion-ready .home [data-mreveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 
-/* Sunset 防守枪位 */
-.gun-figs { display: grid; gap: 22px; align-content: start; }
-.gun-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.gun-table { margin-top: 20px; }
-.gun-table .num { text-align: right; font-variant-numeric: tabular-nums; }
-.gun-table .en { color: var(--muted); font-size: 11.5px; margin-left: 4px; }
-@media (max-width: 860px) {
-  .gun-grid { grid-template-columns: 1fr; }
-  .gun-table { font-size: 12px; }
-  .gun-table th, .gun-table td { padding: 8px 4px; }
-  .gun-table .en { display: block; margin-left: 0; font-size: 10.5px; }
-}
