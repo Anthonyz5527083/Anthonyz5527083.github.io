@@ -24,7 +24,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 ::selection { background: var(--accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -57,7 +57,11 @@ img { display: block; max-width: 100%; }
 .sub-label { color: var(--muted); margin-bottom: 2px !important; }
 
 .me { display: flex; align-items: flex-start; gap: 8px; }
-.mark { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; flex: none; background: #fff; color: #121212; font-family: var(--sans); font-size: 24px; line-height: 1; }
+.mark { display: block; width: 46px; height: 46px; flex: none; object-fit: cover; background: #1c1c1c; }
+/* 头像：子页面品牌区 */
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-avatar { display: block; width: 30px; height: 30px; flex: none; object-fit: cover; background: #1c1c1c; }
+.doc-back { display: inline-flex; align-items: center; gap: 9px; }
 .me-text p { margin: 0; }
 .me-name { font-weight: 700; color: var(--ink-strong); }
 .me-loc { margin-top: 16px !important; }
@@ -244,4 +248,132 @@ footer { border-top: 1px solid var(--line-soft); }
   .project, .work { padding: 24px 18px; }
   .games { grid-template-columns: 1fr; }
   .work-title h3 { font-size: 22px; }
+}
+
+/* ===================== 手机 / 平板（≤1024px）· Elliott 风格重排 ===================== */
+@media (max-width: 1024px) {
+  :root { --mpad: 18px; }
+
+  /* ---------- 首页 ---------- */
+  .home-screen { display: flex; flex-direction: column; padding-bottom: 0; }
+  .info { display: contents; }
+
+  /* 顶部：头像 + 名字，右侧位置标签 */
+  .col-me { order: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 14px; padding: 16px var(--mpad) 0; font-family: var(--mono); }
+  .col-me .me { align-items: center; gap: 10px; }
+  .col-me .mark { width: 42px; height: 42px; }
+  .col-me .me-text { font-size: 13px; line-height: 1.3; letter-spacing: -.01em; }
+  .col-me .me-name { font-weight: 500; color: var(--ink-strong); }
+  .col-me .me-text p:not(.me-name) { color: rgba(255, 255, 255, .62); }
+  .col-me .me-text .dim { display: none; }
+  .col-me .me-loc { grid-column: 2; grid-row: 1; margin: 0 !important; text-align: right; font-size: 12px; line-height: 1.3; letter-spacing: .02em; color: rgba(255, 255, 255, .62); }
+  .col-me .me-nav { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: rgba(255, 255, 255, .72); }
+
+  /* 大字介绍 */
+  .intro-area { order: 2; display: block; padding: 64px var(--mpad) 0; }
+  .intro-text { max-width: none; font-size: clamp(24px, calc(15px + 2.3vw), 32px); font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+
+  /* 横向项目图 */
+  .strip-bar { order: 3; padding: 0 var(--mpad); margin: 60px 0 18px; }
+  .strip-links { margin-left: 0; padding: 3px; border-radius: 30px; background: rgba(255, 255, 255, .04); }
+  .strip-links a { font-size: 12px; padding: 5px 12px; }
+  .strip { order: 4; padding: 0 0 6px; scroll-snap-type: x proximity; scroll-padding-left: var(--mpad); }
+  .strip-track { gap: 12px; padding: 0 var(--mpad); }
+  .thumb { width: min(72vw, 320px); border-radius: 8px; scroll-snap-align: start; }
+  .thumb-card { padding: 16px 18px; }
+  .tc-name { font-size: 21px; }
+  .thumb-cap { font-size: 11.5px; }
+
+  /* 下方信息：教育 / 方向 */
+  .info > .col:not(.col-me) { order: 5; padding: 0 var(--mpad); font-family: var(--mono); font-size: 15px; line-height: 1.45; letter-spacing: -.01em; }
+  .info > .col:nth-of-type(2) { margin-top: 64px; }
+  .col-title { font-size: 12.5px; letter-spacing: .04em; margin-bottom: 10px; color: rgba(255, 255, 255, .85); }
+  .col-title .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .info > .col:nth-of-type(2), .info > .col:nth-of-type(3) { display: inline-block; }
+  .info .col .gap { margin-top: 16px; }
+
+  /* 项目列表：大字行 + 分隔线 */
+  .col-projects { order: 6; margin-top: 44px; }
+  .col-projects .sub-label { font-size: 12.5px; margin: 6px 0 4px !important; }
+  .col-projects .sub-label.gap { margin-top: 26px !important; }
+  .col-projects li { padding: 0; border-bottom: 1px solid var(--line-soft); }
+  .col-projects li a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 13px 0; font-family: var(--sans); font-size: 19px; font-weight: 500; line-height: 1.3; color: var(--ink-strong); background-image: none; }
+  .col-projects li a::after { content: "→"; flex: none; font-family: var(--mono); font-size: 14px; color: var(--faint); }
+  .col-projects li a .dim { font-family: var(--mono); font-size: 12px; font-weight: 400; margin-left: auto; }
+
+  /* 联系：Elliott 的 CONNECT 区 */
+  .col-contact { order: 7; margin-top: 52px; padding-bottom: 56px !important; scroll-margin-top: 16px; }
+  .col-contact ul li { padding: 2px 0; }
+  .col-contact ul a { font-size: 17px; line-height: 1.45; color: var(--ink); }
+  .col-contact .sub-label { font-size: 12.5px; margin: 22px 0 4px !important; }
+  .col-contact p a { display: inline-block; font-size: 16px; line-height: 1.6; }
+}
+
+@media (max-width: 1024px) {
+  /* ---------- 子页面 ---------- */
+  .wrap { padding: 0 18px; }
+  .topbar .wrap { height: 60px; padding: 0 18px; }
+  .brand { font-size: 13px; }
+  .brand-avatar { width: 34px; height: 34px; }
+  .brand span { display: none; }
+  .nav { gap: 14px; font-size: 12px; }
+  .hero-sub { padding: 40px 0 36px; }
+  .hero-sub h1 { font-size: clamp(36px, 9.5vw, 56px); line-height: 1.12; }
+  .sub-links { margin-top: 22px; gap: 10px; }
+  .sub-links .btn { border-radius: 30px; padding: 6px 14px; }
+
+  .block { padding: 40px 0 44px; }
+  .sec-head h2 { font-size: 28px; }
+  .card { border-radius: 8px; }
+  .project, .work { padding: 24px 18px; }
+  .work-title h3 { font-size: 24px; }
+  .figure img { border-radius: 6px; }
+  .stat .v { font-size: 28px; }
+  .pager-row { font-size: 13px; }
+
+  /* 文字版拆解 */
+  .doc { padding: 22px 16px 48px; }
+  .doc-back { font-size: 13px; }
+  .doc-head h1 { font-size: clamp(28px, 7.6vw, 36px); line-height: 1.2; margin-top: 18px; }
+  .doc-body { border-radius: 8px; }
+}
+
+@media (max-width: 420px) {
+  .nav { gap: 11px; font-size: 11.5px; }
+  .thumb { width: 74vw; }
+}
+/* 手机上第一段「新南威尔士大学（UNSW Sydney）」不换行，按屏宽缩放字号，保证整段放得下且不横向溢出 */
+@media (max-width: 600px) {
+  .intro-text { font-size: min(26px, calc((100vw - 2 * var(--mpad)) / 15.9)); }
+}
+/* 窄屏顶栏：头像 + 导航放不下时收紧间距 */
+@media (max-width: 380px) {
+  .topbar .wrap { gap: 10px; padding: 0 14px; }
+  .brand-avatar { width: 30px; height: 30px; }
+  .brand { gap: 7px; }
+  .nav { gap: 8px; font-size: 11px; }
+  .brand { font-size: 12px; }
+}
+@media (max-width: 339px) {
+  .topbar .wrap { gap: 8px; padding: 0 12px; }
+  .nav { gap: 6px; font-size: 10.5px; }
+}
+
+/* ===================== 手机首页动效（≤1024px） ===================== */
+@media (max-width: 1024px) {
+  .js .home .mw { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+  .js .home .mw-in { display: inline-block; transform: translateY(105%); transition: transform .8s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--wd, 0s); }
+  .js .home .intro-text.is-in .mw-in { transform: none; }
+
+  html.motion-ready .home [data-mreveal]:not(.intro-text) { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--md, 0s); }
+  html.motion-ready .home [data-mreveal].is-in { opacity: 1; transform: none; }
+
+  .home .col-projects li a, .home .thumb { transition: transform .18s ease, opacity .18s ease; }
+  .home .col-projects li a:active { opacity: .55; }
+  .home .col-projects li a:active::after { transform: translateX(4px); }
+  .home .col-projects li a::after { transition: transform .18s ease; display: inline-block; }
+  .home .thumb:active { transform: scale(.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .home .mw-in, html.motion-ready .home [data-mreveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }

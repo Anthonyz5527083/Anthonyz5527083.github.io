@@ -53,4 +53,26 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     sections.forEach(function (s) { if (s) spy.observe(s); });
   }
+
+  // 手机首页动效
+  var home = document.body.classList.contains('home');
+  var mobile = window.matchMedia && window.matchMedia('(max-width: 1024px)').matches;
+  if (home && mobile && !reduce && 'IntersectionObserver' in window) {
+    var words = Array.prototype.slice.call(document.querySelectorAll('.intro-text .mw-in'));
+    words.forEach(function (w, i) { w.style.setProperty('--wd', (i * 0.07).toFixed(2) + 's'); });
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('[data-mreveal]'));
+    blocks.forEach(function (el, i) {
+      if (!el.classList.contains('intro-text')) el.style.setProperty('--md', Math.min(i, 3) * 0.06 + 's');
+    });
+    root.classList.add('motion-ready');
+    var mio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          mio.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    blocks.forEach(function (el) { mio.observe(el); });
+  }
 })();
