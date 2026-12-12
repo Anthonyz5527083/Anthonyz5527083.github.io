@@ -380,3 +380,116 @@ footer { border-top: 1px solid var(--line-soft); }
   .js .home .mw-in, html.motion-ready .home [data-mreveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 
+
+/* ===================== 子页面草稿：项目一眼看懂 + 拆解版本回看 ===================== */
+.glance { display: grid; grid-template-columns: 1fr; margin: 16px 0 0; border-top: 1px solid var(--line); }
+.glance > div { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.glance dt { font-family: var(--mono); font-size: 12px; line-height: 1.9; color: var(--muted); letter-spacing: .04em; }
+.glance dd { margin: 0; color: var(--ink-strong); font-weight: 500; line-height: 1.6; }
+.glance + .lead { margin-top: 14px; }
+.glance-full { margin-top: 18px; }
+.glance-stats { list-style: none; margin: 0; padding: 0; font-weight: 400; color: rgba(255, 255, 255, .88); }
+.glance-stats li { padding: 2px 0; }
+.glance-stats span { color: var(--ink-strong); font-weight: 600; }
+
+.predict { margin-top: 20px; padding: 22px 24px; background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; }
+.predict p { margin: 0; }
+.predict-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; }
+.predict-k { color: #c9b8ff; letter-spacing: .06em; }
+.predict-meta { color: var(--muted); }
+.predict-lead { margin-top: 8px !important; text-wrap: balance; font-size: clamp(19px, 2vw, 24px); font-weight: 500; line-height: 1.4; color: var(--ink-strong); }
+.predict-when { margin-top: 6px !important; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.predict-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+.predict-item { padding-top: 14px; border-top: 1px solid var(--line); }
+.predict-t { font-weight: 600; color: var(--ink-strong); }
+.predict-l { margin-top: 10px !important; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.predict-item ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.predict-item li { position: relative; padding: 3px 0 3px 16px; color: rgba(255, 255, 255, .78); font-size: 15px; }
+.predict-item li::before { content: ""; position: absolute; left: 0; top: 13px; width: 5px; height: 5px; background: rgba(255, 255, 255, .3); }
+.predict-upd li { color: var(--ink-strong); }
+.predict-upd li::before { background: var(--accent); }
+@media (max-width: 860px) {
+  .predict-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .predict { padding: 18px 16px; }
+  .glance > div { grid-template-columns: 2.8em minmax(0, 1fr); gap: 10px; }
+}
+
+/* 子页面草稿：game-server 与 ops-agent 架构图 */
+.arch-fig { grid-column: 1 / -1; margin-top: 4px; overflow-x: auto; }
+.arch-fig img { width: 100%; height: auto; background: #fff; }
+@media (max-width: 860px) {
+  .arch-fig img { min-width: 680px; width: 680px; }
+}
+
+/* =====================================================================
+   交互 / 动效（interaction & motion only）
+   只改交互与过渡行为，不改颜色、字体、布局、间距。
+   ===================================================================== */
+
+/* 画布始终保持深色：页面切换、加载间隙都不会闪白（与 body 背景同色，外观不变） */
+html { background-color: var(--bg); }
+
+/* ---------- 跨页面切换：View Transitions（Chrome/Edge 126+、Safari 18.2+） ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition { background-color: var(--bg); }
+::view-transition-old(root) { animation: vt-fade-out .16s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-fade-in .3s cubic-bezier(.22, 1, .36, 1) .04s both; }
+/* 子页面顶栏在页面之间保持不动（只做名字绑定，外观不变） */
+.topbar { view-transition-name: site-topbar; }
+::view-transition-group(site-topbar) { animation-duration: .3s; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* 不支持跨页 View Transitions 的浏览器：新页面短暂淡入（只有 backwards 填充，动画被打断也不会停在隐藏状态） */
+@supports not (view-transition-class: a) {
+  @media (prefers-reduced-motion: no-preference) {
+    body { animation: page-fade-in .24s ease-out backwards; }
+  }
+}
+@keyframes page-fade-in { from { opacity: 0; } }
+
+/* ---------- 按下反馈（导航、按钮、翻页、卡片） ---------- */
+a, .btn { -webkit-tap-highlight-color: transparent; }
+.topbar a, .crumbs a, .pager-link, .col a, .links-row a, .repo-link {
+  transition: background-size .3s cubic-bezier(.39, .575, .565, 1), color .3s, opacity .15s ease;
+}
+.strip-links a { transition: background .2s, color .2s, opacity .15s ease; }
+.btn { transition: color .25s, border-color .25s, background .25s, transform .15s ease; }
+.nav a:active, .me-nav a:active, .brand:active, .crumbs a:active, .pager-link:active,
+.strip-links a:active, .links-row a:active, .repo-link:active, .col a:active { opacity: .6; transition-duration: .3s, .3s, .05s; }
+.strip-links a:active { transition-duration: .2s, .2s, .05s; }
+.btn:active { transform: translateY(1px); }
+@media (hover: hover) and (pointer: fine) {
+  .thumb:active { transform: translateY(-10px) scale(.985); transition-duration: .12s; }
+}
+
+/* ---------- 键盘焦点：与悬停同样的提示 ---------- */
+.thumb:focus-visible { outline-offset: 2px; }
+.thumb:focus-visible img { filter: grayscale(0); }
+.thumb-dark:focus-visible img { filter: grayscale(0) brightness(1.9) contrast(1.05); }
+.thumb:focus-visible::before { opacity: 1; transform: scale(1); }
+
+/* ---------- 横向缩略图条：鼠标拖拽 / 滚轮 ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .strip { -webkit-user-select: none; user-select: none; }
+  .strip img { -webkit-user-drag: none; }
+}
+.strip.is-dragging { cursor: grabbing; }
+.strip.is-dragging .strip-track { pointer-events: none; }
+.strip.is-dragging, .strip.is-gliding { scroll-snap-type: none; }
+
+/* ---------- 可见性兜底：手机首页大字只有在 JS 确实启动动效时才会先藏起 ----------
+   （JS 失败、窗口从桌面宽度缩到手机宽度时，文字直接显示，不会卡在隐藏状态） */
+@media (max-width: 1024px) {
+  html.js:not(.motion-ready) .home .mw-in { transform: none; }
+}
+
+/* ---------- 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
+  .thumb:hover, .thumb:active, .btn:active { transform: none !important; }
+}

@@ -60,6 +60,10 @@
               <span class="tag tag-kind">Go 游戏服务端</span>
             </div>
             <p class="work-meta">练手的 Go 游戏服务端，2–8 人房间</p>
+            <dl class="glance">
+              <div><dt>项目</dt><dd>练手的 Go 游戏服务端，2–8 人房间</dd></div>
+              <div><dt>结果</dt><dd>往上加连接：6000 还行（快照 p99 51.9 ms，RTT p99 1.6 ms）。到 8000–10000 开始垮，先烂的是尾巴延迟。</dd></div>
+            </dl>
             <p class="lead">TCP + Protobuf，登录会话扔 Redis，房间里 20Hz 权威同步。MySQL 可选（账号 / 战绩）。有 Prometheus、pprof，还有自己写的压测 bot。</p>
             <ul class="points">
               <li>同步：客户端只报方向，服务端每 50ms 推一把并广播全量快照。8 人一帧大概 149 字节。</li>
@@ -79,6 +83,12 @@
               <div class="stat"><div class="v">149<small>字节</small></div><div class="l">8 人一帧快照</div></div>
             </div>
           </div>
+          <figure class="figure arch-fig">
+            <a href="assets/game-server-arch.png" target="_blank" rel="noopener">
+              <img src="assets/game-server-arch.png" alt="game-server 架构图：botclient 经 TCP 进入 gateway、lobby、room、sim，会话和房间镜像写入 Redis，账号和战绩写入 MySQL" width="3600" height="702" loading="lazy">
+            </a>
+            <figcaption>架构图</figcaption>
+          </figure>
         </article>
 
         <article class="card project lift" id="ops-agent" data-reveal>
@@ -88,6 +98,10 @@
               <span class="tag tag-kind">Agent · 只读排障</span>
             </div>
             <p class="work-meta">练手写的排障小工具 · Go</p>
+            <dl class="glance">
+              <div><dt>项目</dt><dd>练手写的排障小工具 · Go</dd></div>
+              <div><dt>结果</dt><dd>评测：15 条，跑 stub + fixture，工具命中率 100%，原因命中率 100%，平均 5.33 步。</dd></div>
+            </dl>
             <p class="lead">丢一段 K8s / 服务报错进来，按 <code>plan → tool_call → observe → answer</code> 转几圈，调只读工具，最后给出可能原因和建议命令。工具失败会重试；会话状态写在 <code>data/</code>。</p>
             <ul class="points">
               <li>工具只读。<code>delete</code> / <code>apply</code> / <code>kubectl exec</code> 这类参数会直接返回错误。</li>
@@ -110,6 +124,12 @@
               <div class="stat"><div class="v">5.33</div><div class="l">avg steps</div></div>
             </div>
           </div>
+          <figure class="figure arch-fig">
+            <a href="assets/ops-agent-arch.png" target="_blank" rel="noopener">
+              <img src="assets/ops-agent-arch.png" alt="ops-agent 架构图：输入报错进入 planner，planner 选择 tool_call 调用只读工具，结果写进 session 后回到 planner，或选择 answer 给出可能原因和建议命令" width="3200" height="876" loading="lazy">
+            </a>
+            <figcaption>架构图</figcaption>
+          </figure>
         </article>
 
         <article class="card project lift" id="relay" data-reveal>
@@ -118,6 +138,10 @@
               <h3>《幻兽帕鲁》跨境自建服 · cross-border-game-relay</h3>
             </div>
             <p class="work-meta">悉尼 → 香港 → 广州</p>
+            <dl class="glance">
+              <div><dt>项目</dt><dd>把玩家嘴里同一个「卡」拆成三类原因，逐一验证：链路丢包、快速移动时的同步突发、服务器帧率 20–60 波动。</dd></div>
+              <div><dt>结果</dt><dd>香港中转后 RTT 382 ms → 130–175 ms，丢包 12% → 0%。</dd></div>
+            </dl>
             <p class="lead">把玩家嘴里同一个「卡」拆成三类原因，逐一验证：链路丢包、快速移动时的同步突发、服务器帧率 20–60 波动。香港中转后 RTT 382 ms → 130–175 ms，丢包 12% → 0%。</p>
             <div class="links">
               <a class="repo-link" href="https://github.com/Anthonyz5527083/cross-border-game-relay" target="_blank" rel="noopener">github.com/Anthonyz5527083/cross-border-game-relay →</a>
@@ -142,6 +166,10 @@
               <span class="tag tag-wip">WIP</span>
             </div>
             <p class="work-meta">Python · 数据来源 vlr.gg</p>
+            <dl class="glance">
+              <div><dt>项目</dt><dd>给 VALORANT 职业选手做按角色调整的评分。</dd></div>
+              <div><dt>进度</dt><dd>现在在做数据管道。解析已经跑通，并通过了自洽性检查。还没做大规模抓取和建模。</dd></div>
+            </dl>
             <p class="lead">给 VALORANT 职业选手做按角色调整的评分。控制特工、地图、攻防方和对手强度后，看每个人比自己角色的预期高出多少。</p>
             <ul class="points">
               <li>VLR rating 和 ACS 都不做 role 调整——控场位 / 先锋位的 ACS 天生低于决斗位。</li>
@@ -165,6 +193,45 @@
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- 简历 -->
+  <section class="block" id="resume">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2>后端 · Agent 简历</h2></div>
+      <div class="resume-grid">
+        <figure class="figure resume-fig" data-reveal>
+          <a href="resume/杨雨霖-简历-合并.pdf" target="_blank" rel="noopener">
+            <img src="assets/resume-agent-preview.png" alt="杨雨霖后端 · Agent 简历预览" width="1489" height="2105">
+          </a>
+          <p class="resume-note">点击图片打开 PDF</p>
+        </figure>
+        <div class="resume-side" data-reveal style="--rd:0.1s">
+          <h3>杨雨霖 · 简历（后端 · Agent）</h3>
+          <p class="work-meta">一页 PDF</p>
+          <div class="links">
+            <a class="btn btn-primary" href="resume/杨雨霖-简历-合并.pdf" download>下载简历 PDF</a>
+            <a class="btn btn-ghost" href="resume/杨雨霖-简历-合并.pdf" target="_blank" rel="noopener">在线打开</a>
+          </div>
+
+          <div class="block-gap">
+            <h3>技能</h3>
+            <dl class="kv">
+              <div><dt>编程语言</dt><dd>Go（主力）、Java（中级）、Python（基础）、C（熟练）、C++（熟练）</dd></div>
+              <div><dt>后端</dt><dd>Go 并发（goroutine、channel、锁粒度设计）、TCP 协议设计（长度前缀 + Protobuf）、MySQL、Redis、Git</dd></div>
+              <div><dt>可观测与排障</dt><dd>Prometheus、pprof 火焰图、压测与延迟分位数、Linux、Docker Compose / Kubernetes、systemd、MTR</dd></div>
+            </dl>
+          </div>
+
+          <div class="block-gap">
+            <h3>教育背景</h3>
+            <dl class="kv">
+              <div><dt>新南威尔士大学（UNSW Sydney）</dt><dd>计算机科学 本科 | 预计 2027 年 8 月毕业</dd></div>
+            </dl>
+          </div>
+        </div>
       </div>
     </div>
   </section>

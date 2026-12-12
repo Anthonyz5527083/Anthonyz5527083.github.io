@@ -75,4 +75,138 @@
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
     blocks.forEach(function (el) { mio.observe(el); });
   }
+
+  // ===================== 交互 / 动效 =====================
+
+  // iOS Safari 需要一个 touchstart 监听，:active 按下反馈才会生效
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
+  // 悬停 / 按下站内页面链接时预取，点击后切换更快更顺
+  var prefetched = {};
+  function maybePrefetch(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (!/^https?:$/.test(location.protocol) || a.origin !== location.origin) return;
+    if (!/\.html$/i.test(a.pathname) || a.pathname === location.pathname) return;
+    if (prefetched[a.pathname]) return;
+    prefetched[a.pathname] = true;
+    var l = document.createElement('link');
+    l.rel = 'prefetch';
+    l.href = a.pathname;
+    document.head.appendChild(l);
+  }
+  document.addEventListener('pointerover', maybePrefetch, { passive: true });
+  document.addEventListener('touchstart', maybePrefetch, { passive: true });
+  document.addEventListener('focusin', maybePrefetch);
+
+  // 横向缩略图条：鼠标拖拽滚动 + 滚轮转横向；拖拽后不触发链接
+  var strip = document.querySelector('.strip');
+  if (strip) {
+    var fine = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+    var drag = null;
+    var suppressClick = false;
+    var raf = 0;
+    var target = null;
+
+    var maxScroll = function () { return Math.max(0, strip.scrollWidth - strip.clientWidth); };
+    var stopAnim = function () {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      target = null;
+      strip.classList.remove('is-gliding');
+    };
+
+    var glide = function (v) { // v: px/ms
+      var last = performance.now();
+      strip.classList.add('is-gliding');
+      var step = function (now) {
+        var dt = Math.min(32, now - last);
+        last = now;
+        var before = strip.scrollLeft;
+        strip.scrollLeft = before + v * dt;
+        v *= Math.pow(0.94, dt / 16);
+        var stuck = Math.abs(strip.scrollLeft - before) < 0.1 && Math.abs(v * dt) >= 1;
+        if (Math.abs(v) > 0.03 && !stuck) raf = window.requestAnimationFrame(step);
+        else stopAnim();
+      };
+      raf = window.requestAnimationFrame(step);
+    };
+
+    strip.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      stopAnim();
+      drag = { id: e.pointerId, x: e.clientX, left: strip.scrollLeft, moved: false, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+    });
+
+    strip.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!(e.buttons & 1)) { drag = null; strip.classList.remove('is-dragging'); return; }
+      var dx = e.clientX - drag.x;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 6) return;
+        drag.moved = true;
+        strip.classList.add('is-dragging');
+        try { strip.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+      strip.scrollLeft = drag.left - dx;
+      var dt = e.timeStamp - drag.lastT;
+      if (dt > 0) drag.v = 0.8 * ((drag.lastX - e.clientX) / dt) + 0.2 * drag.v;
+      drag.lastX = e.clientX;
+      drag.lastT = e.timeStamp;
+    });
+
+    var endDrag = function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      strip.classList.remove('is-dragging');
+      // 拖拽结束后紧跟的 click 不应打开链接
+      suppressClick = true;
+      window.setTimeout(function () { suppressClick = false; }, 0);
+      var v = (e.timeStamp - d.lastT) > 80 ? 0 : d.v;
+      if (!reduce && Math.abs(v) > 0.1) glide(Math.max(-4, Math.min(4, v)));
+    };
+    strip.addEventListener('pointerup', endDrag);
+    strip.addEventListener('pointercancel', endDrag);
+
+    strip.addEventListener('click', function (e) {
+      if (!suppressClick) return;
+      suppressClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+
+    strip.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    // 竖向滚轮 → 横向滚动；到头后把滚动交还给页面，不会卡住竖向滚动
+    var ease = function () {
+      if (target === null) { stopAnim(); return; }
+      var cur = strip.scrollLeft;
+      var diff = target - cur;
+      if (Math.abs(diff) < 1) { strip.scrollLeft = target; stopAnim(); return; }
+      var step = diff * 0.2;
+      if (Math.abs(step) < 1) step = diff < 0 ? -1 : 1;
+      strip.scrollLeft = cur + step;
+      if (Math.abs(strip.scrollLeft - cur) < 0.1) { stopAnim(); return; }
+      raf = window.requestAnimationFrame(ease);
+    };
+    strip.addEventListener('wheel', function (e) {
+      if (!fine.matches || e.ctrlKey || e.shiftKey || drag) return;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var max = maxScroll();
+      if (max <= 0) return;
+      var unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? strip.clientWidth : 1);
+      var delta = e.deltaY * unit;
+      var base = target === null ? strip.scrollLeft : target;
+      if ((delta < 0 && base <= 0.5) || (delta > 0 && base >= max - 0.5)) return;
+      e.preventDefault();
+      if (strip.classList.contains('is-gliding')) stopAnim();
+      target = Math.max(0, Math.min(max, base + delta));
+      if (reduce) { strip.scrollLeft = target; target = null; return; }
+      strip.classList.add('is-gliding');
+      if (!raf) raf = window.requestAnimationFrame(ease);
+    }, { passive: false });
+  }
 })();
