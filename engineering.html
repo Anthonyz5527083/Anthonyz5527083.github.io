@@ -19,6 +19,7 @@
       <a href="index.html">首页</a>
       <a href="engineering.html" class="is-active" aria-current="page">后端 · Agent · 全栈</a>
       <a href="design.html">射击策划</a>
+      <a href="combat.html">战斗策划</a>
       <a href="#contact">联系</a>
     </nav>
   </div>
@@ -141,11 +142,11 @@
               <span class="tag tag-wip">WIP</span>
             </div>
             <p class="work-meta">Python · 数据来源 vlr.gg</p>
-            <p class="lead">给 VALORANT 职业选手做一个 role-adjusted rating：控制住 agent、地图、攻防方、对手强度之后，估计每个选手超出其角色预期的表现量。</p>
+            <p class="lead">给 VALORANT 职业选手做按角色调整的评分。控制特工、地图、攻防方和对手强度后，看每个人比自己角色的预期高出多少。</p>
             <ul class="points">
               <li>VLR rating 和 ACS 都不做 role 调整——控场位 / 先锋位的 ACS 天生低于决斗位。</li>
-              <li>方法：不是机器学习项目，是「控制变量后估计效应」。榜单必须可解释。</li>
-              <li>状态：数据管道阶段。解析层已跑通并通过自洽性校验；还没有做规模化抓取和建模。</li>
+              <li>方法是控制变量后估计效应，榜单要能解释。</li>
+              <li>现在在做数据管道。解析已经跑通，并通过了自洽性检查。还没做大规模抓取和建模。</li>
             </ul>
             <div class="links">
               <a class="repo-link" href="https://github.com/Anthonyz5527083/valorant-role-adjusted-rating" target="_blank" rel="noopener">github.com/Anthonyz5527083/valorant-role-adjusted-rating →</a>
