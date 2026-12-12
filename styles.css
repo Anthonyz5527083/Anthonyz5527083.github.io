@@ -420,7 +420,8 @@ footer { border-top: 1px solid var(--line-soft); }
 .arch-fig { grid-column: 1 / -1; margin-top: 4px; overflow-x: auto; }
 .arch-fig img { width: 100%; height: auto; background: #fff; }
 @media (max-width: 860px) {
-  .arch-fig img { min-width: 680px; width: 680px; }
+  .arch-fig { overflow-x: visible; }
+  .arch-fig img { min-width: 0; width: 100%; height: auto; }
 }
 
 /* =====================================================================
