@@ -494,3 +494,116 @@ a, .btn { -webkit-tap-highlight-color: transparent; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
   .thumb:hover, .thumb:active, .btn:active { transform: none !important; }
 }
+
+
+/* =====================================================================
+   首页草稿：背景机柜动画 + 子页面入口联动（只在本地草稿，未上线）
+   ===================================================================== */
+
+/* ---------- 背景机柜（来自左下角白色封面 tile-engineering.png，去底、压暗、拆成单块） ---------- */
+.rack-bg { display: none; }
+@media (min-width: 1025px) {
+  .rack-bg {
+    --scene-h: clamp(260px, calc(100vh - 560px), 420px);
+    display: block;
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    right: max(28px, 4vw);
+    top: max(272px, calc(274px + (100vh - 274px - 272px - var(--scene-h)) / 2));
+    width: calc(var(--scene-h) * 638 / 686);
+    height: var(--scene-h);
+    opacity: .92;
+    transition: opacity .6s ease;
+  }
+  .home-screen { position: relative; z-index: 1; }
+  .rack-scene { position: absolute; inset: 0; }
+  .rp { position: absolute; display: block; }
+  .rp img { display: block; width: 100%; height: auto; }
+  .rp-cables { left: 20.219%; top: 55.685%; width: 52.038%; }
+  .rp-boxL { left: -0.157%; top: 47.522%; width: 25.549%; }
+  .rp-rack1 { left: 29.624%; top: -0.146%; width: 28.056%; }
+  .rp-rack2 { left: 43.730%; top: 7.726%; width: 28.213%; }
+  .rp-rack3 { left: 57.837%; top: 15.452%; width: 28.213%; }
+  .rp-rack4 { left: 71.944%; top: 23.032%; width: 28.213%; }
+  .rp-boxF { left: 64.420%; top: 76.239%; width: 28.683%; }
+  .rp .rp-lights { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .5s ease; }
+
+  /* 平时：很慢的上下浮动，各块错开 */
+  .rp-rack1 img:first-child, .rp-rack2 img:first-child, .rp-rack3 img:first-child, .rp-rack4 img:first-child, .rp-boxL img, .rp-boxF img { animation: rack-idle 7.5s ease-in-out infinite; }
+  .rp-lights { animation: rack-idle 7.5s ease-in-out infinite; }
+  .rp-rack1 img, .rp-boxL img { animation-delay: 0s; }
+  .rp-rack2 img { animation-delay: -1.2s; }
+  .rp-rack3 img { animation-delay: -2.4s; }
+  .rp-rack4 img { animation-delay: -3.6s; }
+  .rp-boxF img { animation-delay: -4.8s; }
+  .rp-cables { animation: rack-idle-soft 9s ease-in-out infinite; }
+  @keyframes rack-idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes rack-idle-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+  /* 选中「后端 · Agent · 全栈」：机柜依次抬起再落回，指示灯亮一下 */
+  .rack-scene[data-mode="eng"] .rp-rack1 img:first-child, .rack-scene[data-mode="eng"] .rp-rack2 img:first-child,
+  .rack-scene[data-mode="eng"] .rp-rack3 img:first-child, .rack-scene[data-mode="eng"] .rp-rack4 img:first-child { animation: rack-lift 1.5s cubic-bezier(.3, .7, .3, 1) both; }
+  .rack-scene[data-mode="eng"] .rp-rack1 img:first-child { animation-delay: 0s; }
+  .rack-scene[data-mode="eng"] .rp-rack2 img:first-child { animation-delay: .14s; }
+  .rack-scene[data-mode="eng"] .rp-rack3 img:first-child { animation-delay: .28s; }
+  .rack-scene[data-mode="eng"] .rp-rack4 img:first-child { animation-delay: .42s; }
+  .rack-scene[data-mode="eng"] .rp-lights { animation: rack-lights 1.5s ease both; }
+  .rack-scene[data-mode="eng"] .rp-rack1 .rp-lights { animation-delay: 0s; }
+  .rack-scene[data-mode="eng"] .rp-rack2 .rp-lights { animation-delay: .14s; }
+  .rack-scene[data-mode="eng"] .rp-rack3 .rp-lights { animation-delay: .28s; }
+  .rack-scene[data-mode="eng"] .rp-rack4 .rp-lights { animation-delay: .42s; }
+  @keyframes rack-lift {
+    0% { transform: translateY(0); }
+    38% { transform: translateY(-26px); }
+    70% { transform: translateY(3px); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes rack-lights { 0% { opacity: 0; } 30% { opacity: 1; } 60% { opacity: .85; } 100% { opacity: 0; } }
+
+  /* 选中「射击策划」或「战斗策划」：各块沿排列方向稍微错开 */
+  .rack-scene[data-mode="design"] .rp, .rack-scene[data-mode="combat"] .rp { transition: translate .7s cubic-bezier(.22, 1, .36, 1); }
+  .rack-scene[data-mode="design"] .rp-boxL, .rack-scene[data-mode="combat"] .rp-boxL { translate: -16px -9px; }
+  .rack-scene[data-mode="design"] .rp-rack1, .rack-scene[data-mode="combat"] .rp-rack1 { translate: -9px -5px; }
+  .rack-scene[data-mode="design"] .rp-rack2, .rack-scene[data-mode="combat"] .rp-rack2 { translate: -3px -2px; }
+  .rack-scene[data-mode="design"] .rp-rack3, .rack-scene[data-mode="combat"] .rp-rack3 { translate: 3px 2px; }
+  .rack-scene[data-mode="design"] .rp-rack4, .rack-scene[data-mode="combat"] .rp-rack4 { translate: 9px 5px; }
+  .rack-scene[data-mode="design"] .rp-boxF, .rack-scene[data-mode="combat"] .rp-boxF { translate: 16px 9px; }
+  .rack-scene[data-mode="combat"] .rp-boxL { translate: -12px 8px; }
+  .rack-scene[data-mode="combat"] .rp-boxF { translate: 12px -8px; }
+}
+
+/* ---------- 子页面入口联动：对应的入口、项目、缩略图亮起，其余变暗 ---------- */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .home .hl { transition: opacity .35s ease, filter .35s ease; }
+  .home.hl-active .hl:not(.is-hl) { opacity: .28; }
+  .home.hl-active .thumb.hl:not(.is-hl) { opacity: .28; }
+  .home.hl-active .thumb.hl.is-hl { opacity: 1; }
+  .home.hl-active .thumb.hl.is-hl::before { opacity: 1; transform: scale(1); }
+  .home.hl-active .thumb.hl.is-hl img { filter: grayscale(0); }
+  .home.hl-active .thumb-dark.hl.is-hl img { filter: grayscale(0) brightness(1.9) contrast(1.05); }
+  .home.hl-active .strip-links a.hl.is-hl { background: rgba(255, 255, 255, .14); color: #fff; }
+  .home.hl-active .col a.hl.is-hl { background-size: 100% 1px; }
+}
+@media (min-width: 1025px) {
+  .strip.is-linking { scroll-behavior: smooth; }
+}
+
+/* ---------- 桌面端大字入场 ---------- */
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .js .home .mw { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+  .js .home .mw-in { display: inline-block; transform: translateY(108%); animation: mw-rise 1s cubic-bezier(.22, 1, .36, 1) forwards; animation-delay: var(--wd, 0s); }
+  @keyframes mw-rise { to { transform: none; } }
+  .js .home .info, .js .home .strip-bar, .js .home .strip { animation: home-fade 1s ease both; animation-delay: .25s; }
+  @keyframes home-fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .js .home .strip { animation-delay: .4s; }
+}
+
+/* ---------- SCROLL 线跟随滚动 ---------- */
+.scroll-hint i.is-follow::after { transform: translateX(calc(var(--sp, 0) * 185.7%)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rack-bg .rp, .rack-bg .rp img, .rack-bg .rp-cables { animation: none !important; transition: none !important; translate: none !important; }
+  .js .home .mw-in { animation: none !important; transform: none !important; }
+  .js .home .info, .js .home .strip-bar, .js .home .strip { animation: none !important; }
+}

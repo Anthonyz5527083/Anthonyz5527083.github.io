@@ -209,4 +209,148 @@
       if (!raf) raf = window.requestAnimationFrame(ease);
     }, { passive: false });
   }
+
+  // ===================== 首页草稿：背景机柜 + 子页面入口联动 =====================
+  if (home) {
+    var desktopMQ = window.matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)');
+    var scene = document.getElementById('rack-scene');
+    var stripEl = document.querySelector('.strip');
+
+    // 桌面端大字入场：按词依次升起
+    if (desktopMQ.matches && !reduce) {
+      var dwords = Array.prototype.slice.call(document.querySelectorAll('.intro-text .mw-in'));
+      dwords.forEach(function (w, i) { w.style.setProperty('--wd', (0.1 + i * 0.08).toFixed(2) + 's'); });
+    }
+
+    var catOf = function (href) {
+      if (!href) return null;
+      if (href.indexOf('engineering.html') === 0) return 'eng';
+      if (href.indexOf('design.html') === 0) return 'design';
+      if (href.indexOf('combat.html') === 0) return 'combat';
+      if (href.indexOf('resume/') === 0) {
+        if (href.indexOf('合并') !== -1 || decodeURIComponent(href).indexOf('合并') !== -1) return 'eng';
+        return 'combat';
+      }
+      return null;
+    };
+
+    var links = Array.prototype.slice.call(document.querySelectorAll('.home a[href]'));
+    var items = [];
+    links.forEach(function (a) {
+      var href = a.getAttribute('href');
+      var cat = catOf(href);
+      if (!cat) return;
+      if (a.closest('.rack-bg')) return;
+      a.classList.add('hl');
+      items.push({ el: a, cat: cat, href: href, thumb: a.classList.contains('thumb') });
+    });
+    // 项目栏里的分类小标题也跟着亮
+    Array.prototype.forEach.call(document.querySelectorAll('.col-projects .sub-label'), function (el) {
+      var t = el.textContent;
+      var cat = t.indexOf('后端') !== -1 ? 'eng' : (t.indexOf('射击') !== -1 ? 'design' : (t.indexOf('战斗') !== -1 ? 'combat' : null));
+      if (!cat) return;
+      el.classList.add('hl');
+      items.push({ el: el, cat: cat, href: null, thumb: false });
+    });
+
+    var catThumb = {
+      eng: document.querySelector('.strip .thumb[href="engineering.html"]'),
+      design: document.querySelector('.strip .thumb[href="design.html"]'),
+      combat: document.querySelector('.strip .thumb[href="combat.html"]')
+    };
+
+    var savedLeft = null;
+    var clearTimer = 0;
+    var current = null;
+
+    var setMode = function (mode) {
+      if (!scene) return;
+      if (scene.getAttribute('data-mode') === (mode || '')) return;
+      if (mode) scene.setAttribute('data-mode', mode);
+      else scene.removeAttribute('data-mode');
+    };
+
+    var moveStrip = function (target) {
+      if (!stripEl) return;
+      var max = Math.max(0, stripEl.scrollWidth - stripEl.clientWidth);
+      var left = Math.max(0, Math.min(max, target));
+      if (!reduce) stripEl.classList.add('is-linking');
+      stripEl.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+      window.setTimeout(function () { stripEl.classList.remove('is-linking'); }, 900);
+    };
+
+    var highlight = function (el) {
+      if (!desktopMQ.matches) return;
+      var href = el.getAttribute('href');
+      var cat = el.classList ? (el.getAttribute('data-hlcat') || null) : null;
+      if (!cat) {
+        for (var i = 0; i < items.length; i++) if (items[i].el === el) { cat = items[i].cat; break; }
+      }
+      if (!cat) return;
+      window.clearTimeout(clearTimer);
+      var isThumb = el.classList.contains('thumb');
+      var isCategoryEntry = !href || href.indexOf('#') === -1;
+      if (savedLeft === null && stripEl) savedLeft = stripEl.scrollLeft;
+      document.body.classList.add('hl-active');
+      items.forEach(function (it) {
+        var on;
+        if (isThumb && !isCategoryEntry) on = it.href === href || (it.href && it.href.indexOf('#') === -1 && it.cat === cat && !it.thumb);
+        else if (!isThumb && !isCategoryEntry && href && href.indexOf('#') !== -1) on = it.href === href || (it.cat === cat && it.href && it.href.indexOf('#') === -1);
+        else on = it.cat === cat;
+        it.el.classList.toggle('is-hl', !!on);
+      });
+      setMode(cat);
+      // 缩略图条移到对应分类
+      var ct = catThumb[cat];
+      if (ct && stripEl && current !== cat) {
+        var target;
+        if (isThumb && !isCategoryEntry) target = el.offsetLeft - 20 - 270;
+        else target = ct.offsetLeft - 20;
+        moveStrip(target);
+      } else if (!isThumb && !isCategoryEntry && stripEl && el.classList.contains && href && href.indexOf('#') !== -1) {
+        var match = stripEl.querySelector('.thumb[href="' + href + '"]');
+        if (match && current !== href) moveStrip(match.offsetLeft - 20 - 270);
+      }
+      current = (!isThumb && !isCategoryEntry && href && href.indexOf('#') !== -1) ? href : cat;
+    };
+
+    var clearHighlight = function () {
+      window.clearTimeout(clearTimer);
+      clearTimer = window.setTimeout(function () {
+        document.body.classList.remove('hl-active');
+        items.forEach(function (it) { it.el.classList.remove('is-hl'); });
+        setMode(null);
+        if (savedLeft !== null && stripEl) { moveStrip(savedLeft); savedLeft = null; }
+        current = null;
+      }, 80);
+    };
+
+    items.forEach(function (it) {
+      if (it.el.tagName !== 'A') return;
+      it.el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; highlight(it.el); });
+      it.el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'touch') return; clearHighlight(); });
+      it.el.addEventListener('focus', function () { highlight(it.el); });
+      it.el.addEventListener('blur', function () { clearHighlight(); });
+    });
+
+    // SCROLL 线跟随滚动：首页能竖向滚动时跟页面，否则跟缩略图条的横向位置
+    var hintLine = document.querySelector('.scroll-hint i');
+    if (hintLine) {
+      var updateHint = function () {
+        var docMax = document.documentElement.scrollHeight - window.innerHeight;
+        var p;
+        if (docMax > 4) p = (window.scrollY || 0) / docMax;
+        else if (stripEl && stripEl.scrollWidth > stripEl.clientWidth) p = stripEl.scrollLeft / (stripEl.scrollWidth - stripEl.clientWidth);
+        else p = 0;
+        p = Math.max(0, Math.min(1, p));
+        hintLine.style.setProperty('--sp', p.toFixed(4));
+      };
+      hintLine.classList.add('is-follow');
+      window.addEventListener('scroll', updateHint, { passive: true });
+      if (stripEl) stripEl.addEventListener('scroll', updateHint, { passive: true });
+      window.addEventListener('resize', updateHint);
+      updateHint();
+    }
+  }
+
 })();
