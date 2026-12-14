@@ -3,140 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#11171a">
 <title>杨雨霖 · 个人作品集</title>
 <meta name="description" content="杨雨霖的个人项目作品集：后端、Agent、全栈项目与射击策划作品。">
 <link rel="icon" type="image/png" href="assets/avatar-64.png">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="assets/rain/still.jpg" as="image" fetchpriority="high">
+<script>
+  document.documentElement.classList.add("js");
+  if (matchMedia('(min-width:1025px) and (pointer:fine)').matches && !location.hash && performance.getEntriesByType("navigation")[0]?.type !== "back_forward"
+      && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    document.documentElement.classList.add("opening");
+  }
+</script>
+<link rel="stylesheet" href="rain.css">
+
 </head>
 <body class="home">
-
-
-
-<div class="rack-bg" aria-hidden="true">
-  <div class="rack-scene" id="rack-scene">
-    <img class="rp rp-cables" src="assets/racks/cables.png" alt="">
-    <div class="rp rp-boxL"><img src="assets/racks/boxL.png" alt=""></div>
-    <div class="rp rp-rack4"><img src="assets/racks/rack4.png" alt=""><img class="rp-lights" src="assets/racks/rack4-lights.png" alt=""></div>
-    <div class="rp rp-rack3"><img src="assets/racks/rack3.png" alt=""><img class="rp-lights" src="assets/racks/rack3-lights.png" alt=""></div>
-    <div class="rp rp-rack2"><img src="assets/racks/rack2.png" alt=""><img class="rp-lights" src="assets/racks/rack2-lights.png" alt=""></div>
-    <div class="rp rp-rack1"><img src="assets/racks/rack1.png" alt=""><img class="rp-lights" src="assets/racks/rack1-lights.png" alt=""></div>
-    <div class="rp rp-boxF"><img src="assets/racks/boxF.png" alt=""></div>
+<div class="rain" aria-hidden="true">
+  <div class="film">
+    <div class="shot"><video muted loop playsinline preload="none" poster="assets/rain/still.jpg"></video></div>
   </div>
-</div>
-
+  <div class="shade"></div>
+  <div class="light"></div>
+  <canvas class="weather"></canvas></div>
 <div class="home-screen">
-
-  <header class="info" aria-label="个人信息">
-    <section class="col col-me" data-mreveal>
-      <div class="me">
-        <img class="mark" src="assets/avatar.png" width="256" height="256" alt="" aria-hidden="true">
-        <div class="me-text">
-          <p class="me-name">杨雨霖</p>
-          <p>Yulin Yang</p>
-          <p class="dim">个人作品集</p>
-        </div>
-      </div>
-      <p class="me-loc">12 月起在国内</p>
-      <nav class="me-nav" aria-label="页面导航">
-        <a href="index.html" aria-current="page">首页</a>
-        <a href="engineering.html">后端 · Agent · 全栈</a>
-        <a href="design.html">射击策划</a>
-        <a href="combat.html">战斗策划</a>
-        <a href="#contact">联系</a>
-      </nav>
-    </section>
-
-    <section class="col" data-mreveal>
-      <h2 class="col-title"><i class="dot" aria-hidden="true"></i>教育</h2>
-      <p>新南威尔士大学（UNSW Sydney）</p>
-      <p>计算机科学 本科</p>
-      <p>预计 2027 年 8 月毕业</p>
-    </section>
-
-    <section class="col" data-mreveal>
-      <h2 class="col-title"><i class="dot" aria-hidden="true"></i>方向</h2>
-      <p><a href="engineering.html">后端 · Agent · 全栈</a></p>
-      <p class="dim">服务端 · Agent · 网络</p>
-      <p class="gap"><a href="design.html">射击策划</a></p>
-      <p class="dim">战斗策划 · 射击类</p>
-      <p class="gap"><a href="combat.html">战斗策划</a></p>
-      <p class="dim">UE5 战斗手感</p>
-    </section>
-
-    <section class="col col-projects" data-mreveal>
-      <h2 class="col-title"><i class="dot" aria-hidden="true"></i>项目</h2>
-      <p class="sub-label">后端 · Agent · 全栈</p>
-      <ul>
-        <li><a href="engineering.html#game-server">game-server</a></li>
-        <li><a href="engineering.html#ops-agent">ops-agent</a></li>
-        <li><a href="engineering.html#relay">《幻兽帕鲁》跨境自建服</a></li>
-        <li><a href="engineering.html#rating">VALORANT Role-Adjusted Rating <span class="dim nw">WIP</span></a></li>
-      </ul>
-      <p class="sub-label gap">射击策划</p>
-      <ul>
-        <li><a href="design.html#breakdown">《无畏契约》系统拆解</a></li>
-        <li><a href="design.html#vct">VCT 职业比赛执行层复盘 <span class="dim nw">进行中</span></a></li>
-      </ul>
-      <p class="sub-label gap">战斗策划</p>
-      <ul>
-        <li><a href="combat.html#ue5-feel">个人 UE5 战斗手感优化 <span class="dim nw">进行中</span></a></li>
-      </ul>
-    </section>
-
-    <section class="col col-contact" id="contact" data-mreveal>
-      <h2 class="col-title"><i class="dot" aria-hidden="true"></i>联系</h2>
-      <ul>
-        <li><a href="mailto:z5527083@ad.unsw.edu.au">z5527083@ad.unsw.edu.au</a></li>
-        <li><a href="tel:+8613538168757">+86 135 3816 8757</a></li>
-        <li><a href="https://github.com/Anthonyz5527083" target="_blank" rel="noopener">github.com/Anthonyz5527083</a></li>
-      </ul>
-      <p class="sub-label gap">简历</p>
-      <p><a href="resume/杨雨霖-简历-战斗策划.pdf" target="_blank" rel="noopener">战斗策划简历 PDF ↗</a></p>
-      <p><a href="resume/杨雨霖-简历-合并.pdf" target="_blank" rel="noopener">后端 · Agent 简历 PDF ↗</a></p>
-    </section>
-  </header>
-
-  <main class="intro-area" id="top">
-    <h1 class="intro-text" data-mreveal><span class="mw"><span class="mw-in">UNSW 本科</span></span>，<span class="mw"><span class="mw-in">个人项目有</span></span> <span class="mw"><span class="mw-in">game-server</span></span>、<span class="mw"><span class="mw-in">ops-agent</span></span>、<span class="mw"><span class="mw-in">《幻兽帕鲁》跨境自建服</span></span>，<span class="mw"><span class="mw-in">还有《无畏契约》系统拆解</span></span>和<span class="mw"><span class="mw-in">VCT 职业比赛执行层复盘</span></span>。</h1>
-  </main>
-
-  <div class="strip-bar" data-mreveal>
-    <div class="scroll-hint" aria-hidden="true"><span>SCROLL</span><i></i></div>
-    <div class="strip-links">
-      <a href="engineering.html">后端 · Agent · 全栈 ①</a>
-      <a href="design.html">射击策划 ②</a>
-      <a href="combat.html">战斗策划 ③</a>
+  <header class="mast">
+    <a class="signature" href="index.html"><img src="assets/avatar-64.png" width="36" height="36" alt="">个人作品集</a>
+    <nav class="me-nav" aria-label="页面导航"><a href="#works">作品</a><a href="#resume">简历</a><a href="#contact">联系</a></nav>
+    <div class="controls">
+      <button class="replay" hidden aria-label="重播开场" title="重播开场">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1 7"/></svg>
+      </button>
+      <button class="motion" hidden aria-label="暂停动态背景"></button>
     </div>
-  </div>
+  </header>
+  <main class="portrait" id="top">
+    <div class="identity">
+      <h1 class="name"><span>杨雨霖</span> <em lang="en">Yulin Yang</em></h1>
+      <div class="degree">UNSW Sydney　/　计算机科学 本科</div>
+    </div>
 
+    <nav class="routes" aria-label="方向">
+      <a class="route" href="engineering.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+        <span>后端 · Agent · 全栈</span>
+        <small>game-server · ops-agent</small>
+        <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+      </a>
+      <a class="route" href="design.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3.1"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>
+        <span>射击策划</span>
+        <small>《无畏契约》系统拆解</small>
+        <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+      </a>
+      <a class="route" href="combat.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17C5 10 12 5 22 3c-2 6-9 14-18 18M9 16l8-8"/></svg>
+        <span>战斗策划</span>
+        <small>UE5 战斗手感优化</small>
+        <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+      </a>
+    </nav>
+  </main>
+  <section id="works"><div class="strip-bar" data-mreveal><h2>作品 <small>07</small></h2><div class="rail" aria-hidden="true"><i></i></div><div class="turn"><button aria-label="上一组作品"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H2l7-7M2 8l7 7"/></svg></button><button aria-label="下一组作品"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29l-7-7m7 7-7 7"/></svg></button></div></div>
+
+  </section>
   <section class="strip" id="categories" data-mreveal aria-label="作品分类与项目">
     <div class="strip-track">
-      <a class="thumb thumb-img" href="engineering.html">
-        <img src="assets/tile-engineering.png" alt="">
-        <span class="thumb-cap"><b>①</b> 后端 · Agent · 全栈</span>
-      </a>
-      <a class="thumb thumb-img thumb-dark" href="design.html">
-        <img src="assets/tile-design.png" alt="">
-        <span class="thumb-cap"><b>②</b> 射击策划</span>
-      </a>
       <a class="thumb thumb-card" href="engineering.html#game-server">
+        <svg class="print" aria-hidden="true" viewBox="-4 -22 104 104" fill="none" stroke="currentColor" stroke-width=".72">
+          <path d="M0 0 l46 -22 46 22 -46 22Z"/>
+          <path d="M0 7 l46 -22 46 22 -46 22Z"/>
+          <path d="M0 14 l46 -22 46 22 -46 22Z"/>
+          <path d="M0 21 l46 -22 46 22 -46 22Z"/>
+          <path d="M0 28 l46 -22 46 22 -46 22Z"/>
+          <path d="M0 35 l46 -22 46 22 -46 22Z"/>
+          <path d="M0 42 l46 -22 46 22 -46 22Z"/>
+          <path d="M0 49 l46 -22 46 22 -46 22Z"/>
+        </svg>
         <span class="tc-top"><span>01</span><span>Go 游戏服务端</span></span>
         <span class="tc-name">game-server</span>
         <span class="tc-sub">TCP + Protobuf · 20Hz 权威同步 · 2–8 人房间</span>
       </a>
       <a class="thumb thumb-card" href="engineering.html#ops-agent">
+        <svg class="print" aria-hidden="true" viewBox="-4 -22 104 104" fill="none" stroke="currentColor" stroke-width=".72">
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(0 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(15 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(30 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(45 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(60 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(75 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(90 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(105 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(120 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(135 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(150 48 26)"/>
+          <ellipse cx="48" cy="26" rx="47" ry="18" transform="rotate(165 48 26)"/>
+        </svg>
         <span class="tc-top"><span>02</span><span>Agent · 只读排障</span></span>
         <span class="tc-name">ops-agent</span>
         <span class="tc-sub">plan → tool_call → observe → answer</span>
       </a>
       <a class="thumb thumb-card" href="engineering.html#relay">
+        <svg class="print" aria-hidden="true" viewBox="-4 -22 104 104" fill="none" stroke="currentColor" stroke-width=".72">
+          <circle cx="47" cy="28" r="47"/><g transform="rotate(24 47 28)"><ellipse cx="47" cy="28" rx="6" ry="47"/>
+          <ellipse cx="47" cy="28" rx="15" ry="47"/>
+          <ellipse cx="47" cy="28" rx="24" ry="47"/>
+          <ellipse cx="47" cy="28" rx="33" ry="47"/>
+          <ellipse cx="47" cy="28" rx="42" ry="47"/><ellipse cx="47" cy="28" rx="47" ry="8"/>
+          <ellipse cx="47" cy="28" rx="47" ry="19"/>
+          <ellipse cx="47" cy="28" rx="47" ry="30"/>
+          <ellipse cx="47" cy="28" rx="47" ry="41"/></g><path d="M-15 62 Q23 -26 108 13" stroke-width="1.7"/>
+        </svg>
         <span class="tc-top"><span>03</span><span>跨境自建服</span></span>
         <span class="tc-name">《幻兽帕鲁》跨境自建服</span>
-        <span class="tc-sub">cross-border-game-relay · 悉尼 → 香港 → 广州</span>
+        <span class="tc-sub"><span class="nw">cross-border-game-relay</span> · <span class="nw">悉尼 → 香港 → 广州</span></span>
       </a>
       <a class="thumb thumb-card" href="engineering.html#rating">
+        <svg class="print" aria-hidden="true" viewBox="-4 -22 104 104" fill="none" stroke="currentColor" stroke-width=".72">
+          <path d="M-4 73 C 25 84 55 75 105 59"/>
+          <path d="M-4 70 C 25 78 55 67 105 55"/>
+          <path d="M-4 67 C 25 72 55 59 105 51"/>
+          <path d="M-4 64 C 25 66 55 51 105 47"/>
+          <path d="M-4 61 C 25 60 55 43 105 43"/>
+          <path d="M-4 58 C 25 54 55 35 105 39"/>
+          <path d="M-4 55 C 25 48 55 27 105 35"/>
+          <path d="M-4 52 C 25 42 55 19 105 31"/>
+          <path d="M-4 49 C 25 36 55 11 105 27"/>
+          <path d="M-4 46 C 25 30 55 3 105 23"/>
+          <path d="M-4 43 C 25 24 55 -5 105 19"/>
+          <path d="M-4 40 C 25 18 55 -13 105 15"/>
+          <path d="M-4 37 C 25 12 55 -21 105 11"/>
+          <path d="M-4 34 C 25 6 55 -29 105 7"/>
+          <path d="M-4 31 C 25 0 55 -37 105 3"/>
+          <path d="M-4 28 C 25 -6 55 -45 105 -1"/>
+          <path d="M-4 25 C 25 -12 55 -53 105 -5"/>
+          <path d="M-4 22 C 25 -18 55 -61 105 -9"/>
+        </svg>
         <span class="tc-top"><span>04</span><span>WIP</span></span>
         <span class="tc-name">VALORANT Role-Adjusted Rating</span>
         <span class="tc-sub">Python · 数据来源 vlr.gg</span>
@@ -146,33 +149,84 @@
         <span class="thumb-cap"><b>05</b> 《无畏契约》系统拆解</span>
       </a>
       <a class="thumb thumb-card" href="design.html#vct">
+        <svg class="print" aria-hidden="true" viewBox="-4 -22 104 104" fill="none" stroke="currentColor" stroke-width=".72">
+          <path d="M0 70v-14"/>
+          <path d="M4 70v-39"/>
+          <path d="M8 70v-58"/>
+          <path d="M12 70v-66"/>
+          <path d="M16 70v-63"/>
+          <path d="M20 70v-52"/>
+          <path d="M24 70v-38"/>
+          <path d="M28 70v-25"/>
+          <path d="M32 70v-17"/>
+          <path d="M36 70v-13"/>
+          <path d="M40 70v-32"/>
+          <path d="M44 70v-54"/>
+          <path d="M48 70v-66"/>
+          <path d="M52 70v-66"/>
+          <path d="M56 70v-57"/>
+          <path d="M60 70v-42"/>
+          <path d="M64 70v-28"/>
+          <path d="M68 70v-18"/>
+          <path d="M72 70v-12"/>
+          <path d="M76 70v-24"/>
+          <path d="M80 70v-48"/>
+          <path d="M84 70v-64"/>
+          <path d="M88 70v-68"/>
+        </svg>
         <span class="tc-top"><span>06</span><span>进行中</span></span>
         <span class="tc-name">VCT 职业比赛执行层复盘</span>
         <span class="tc-sub">中国战队上海冠军赛首轮 · Python</span>
       </a>
-      <a class="thumb thumb-card" href="combat.html">
-        <span class="tc-top"><span>③</span><span>战斗策划</span></span>
-        <span class="tc-name">战斗策划</span>
-        <span class="tc-sub">个人 UE5 战斗手感优化 · 进行中</span>
-      </a>
       <a class="thumb thumb-card" href="combat.html#ue5-feel">
+        <svg class="print" aria-hidden="true" viewBox="-4 -22 104 104" fill="none" stroke="currentColor" stroke-width=".72">
+          <circle cx="34" cy="26" r="6"/>
+          <circle cx="35.7" cy="26" r="9.1"/>
+          <circle cx="37.4" cy="26" r="12.2"/>
+          <circle cx="39.1" cy="26" r="15.3"/>
+          <circle cx="40.8" cy="26" r="18.4"/>
+          <circle cx="42.5" cy="26" r="21.5"/>
+          <circle cx="44.2" cy="26" r="24.6"/>
+          <circle cx="45.9" cy="26" r="27.7"/>
+          <circle cx="47.6" cy="26" r="30.8"/>
+          <circle cx="49.3" cy="26" r="33.9"/>
+          <circle cx="51" cy="26" r="37"/>
+          <circle cx="52.7" cy="26" r="40.1"/>
+          <circle cx="54.4" cy="26" r="43.2"/>
+          <circle cx="56.1" cy="26" r="46.3"/>
+          <circle cx="57.8" cy="26" r="49.4"/>
+        </svg>
         <span class="tc-top"><span>07</span><span>进行中</span></span>
         <span class="tc-name">个人 UE5 战斗手感优化</span>
         <span class="tc-sub">UE5</span>
       </a>
-      <a class="thumb thumb-img thumb-resume" href="resume/杨雨霖-简历-战斗策划.pdf" target="_blank" rel="noopener">
-        <img src="assets/resume-preview.png" alt="杨雨霖战斗策划简历预览">
-        <span class="thumb-cap"><b>08</b> 战斗策划简历 PDF ↗</span>
-      </a>
-      <a class="thumb thumb-img thumb-resume" href="resume/杨雨霖-简历-合并.pdf" target="_blank" rel="noopener">
-        <img src="assets/resume-agent-preview.png" alt="杨雨霖后端 · Agent 简历预览">
-        <span class="thumb-cap"><b>09</b> 后端 · Agent 简历 PDF ↗</span>
-      </a>
     </div>
   </section>
-
+  <div class="summary"><p class="intro-text" data-mreveal><span class="mw"><span class="mw-in">UNSW 本科</span></span>，<span class="mw"><span class="mw-in">个人项目有</span></span> <span class="mw"><span class="mw-in">game-server</span></span>、<span class="mw"><span class="mw-in">ops-agent</span></span>、<span class="mw"><span class="mw-in">《幻兽帕鲁》跨境自建服</span></span>，<span class="mw"><span class="mw-in">还有《无畏契约》系统拆解</span></span>和<span class="mw"><span class="mw-in">VCT 职业比赛执行层复盘</span></span>。</p></div>
+  <footer class="info">
+    <section class="col" data-mreveal>
+      <h2 class="col-title"><i class="dot" aria-hidden="true"></i>教育</h2>
+      <p>新南威尔士大学（UNSW Sydney）</p>
+      <p>计算机科学 本科</p>
+      <p>预计 2027 年 8 月毕业</p>
+      <p class="me-loc">12 月起在国内</p>
+    </section>
+    <section class="col" id="resume" data-mreveal>
+      <h2 class="col-title"><i class="dot"></i>简历</h2>
+      <p><a href="resume/杨雨霖-简历-战斗策划.pdf" target="_blank" rel="noopener">战斗策划简历 PDF ↗</a></p>
+      <p><a href="resume/杨雨霖-简历-合并.pdf" target="_blank" rel="noopener">后端 · Agent 简历 PDF ↗</a></p>
+    </section>
+    <section class="col col-contact" id="contact" data-mreveal>
+      <h2 class="col-title"><i class="dot" aria-hidden="true"></i>联系</h2>
+      <ul>
+        <li><a href="mailto:z5527083@ad.unsw.edu.au">z5527083@ad.unsw.edu.au</a></li>
+        <li><a href="tel:+8613538168757">+86 135 3816 8757</a></li>
+        <li><a href="https://github.com/Anthonyz5527083" target="_blank" rel="noopener">github.com/Anthonyz5527083</a></li>
+      </ul>
+    </section>
+  </footer>
 </div>
-
+<script src="rain.js" defer></script>
 <script src="main.js"></script>
 </body>
 </html>

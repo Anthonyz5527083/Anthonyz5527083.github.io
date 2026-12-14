@@ -3,38 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#101619">
 <title>无畏契约 Valorant 系统拆解 · 文字版 · 杨雨霖</title>
 <link rel="stylesheet" href="../styles.css">
-<style>
-  .doc { max-width: 860px; margin: 0 auto; padding: 40px 28px 64px; }
-  .doc-head { margin-bottom: 24px; }
-  .doc-head h1 { font-size: 34px; font-weight: 500; margin: 14px 0 0; color: var(--ink-strong); }
-  .doc-back { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .doc-back:hover { color: #fff; }
-  .doc-body { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px; padding: 26px 32px 30px; color: rgba(255,255,255,.8); }
-  .doc-body blockquote { margin: 0 0 18px; padding: 6px 14px; border-left: 2px solid var(--accent); color: var(--muted); font-family: var(--mono); font-size: 13px; }
-  .doc-body blockquote p { margin: 0; }
-  .doc-body code { font-family: var(--mono); font-size: 0.9em; background: rgba(255,255,255,.07); padding: 1px 5px; border-radius: 3px; }
-  .doc-body h2 { font-size: 21px; font-weight: 500; color: var(--ink-strong); margin: 30px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-  .doc-body ul { padding-left: 1.3em; margin: 6px 0; }
-  .doc-body li { margin: 3px 0; }
-  .doc-body li > ul { margin-top: 3px; }
-  .doc-body strong { color: var(--ink-strong); font-weight: 600; }
-  .doc-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  @media (max-width: 640px) {
-    .doc { padding: 24px 14px 44px; }
-    .doc-head h1 { font-size: 27px; }
-    .doc-body { padding: 18px 16px 22px; }
-    .doc-body ul { padding-left: 1.1em; }
-  }
-</style>
+<script>document.documentElement.classList.add("js");</script>
 <link rel="icon" type="image/png" href="../assets/avatar-64.png">
 </head>
-<body>
-<main class="doc">
+<body class="inner">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="brand-avatar" src="../assets/avatar-64.png" width="34" height="34" alt="">杨雨霖<span>个人作品集</span></a>
+    <button type="button" class="toggle-nav" aria-expanded="false" aria-controls="page-menu">导航<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18"/><path d="M3 15h18"/></svg></button>
+    <div id="page-menu">
+      <nav class="nav" aria-label="页面导航">
+        <a href="../index.html">首页</a>
+        <a href="../engineering.html">后端 · Agent · 全栈</a>
+        <a href="../design.html" class="is-active" aria-current="location">射击策划</a>
+        <a href="../combat.html">战斗策划</a>
+        <a href="../index.html#contact">联系</a>
+      </nav>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main class="doc wrap" id="top">
   <div class="doc-head">
-    <a class="doc-back" href="../design.html"><img class="brand-avatar" src="../assets/avatar.png" width="256" height="256" alt="" aria-hidden="true">← 返回射击策划</a>
+    <a class="doc-back" href="../design.html">← 返回射击策划</a>
     <h1>无畏契约 Valorant 系统拆解</h1>
     <div class="doc-links">
       <a class="btn btn-primary btn-sm" href="无畏契约系统拆解.pdf" target="_blank" rel="noopener">PDF</a>
@@ -42,6 +36,11 @@
       <a class="btn btn-ghost btn-sm" href="无畏契约系统拆解.md">Markdown 原文</a>
     </div>
   </div>
+  <aside class="doc-toc"><h2>目录</h2><nav class="jump-links" aria-label="本页目录"><a href="#0-游戏定位">0 游戏定位<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#1-系统层级">1 系统层级<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#2-成长验证循环">2 成长验证循环<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#3-产出消耗">3 产出消耗<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#4-分析层规则--动机--回馈">4 分析层：规则 × 动机 × 回馈<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></nav></aside>
   <article class="doc-body">
 <blockquote>
 <p>脑图 <code>无畏契约系统拆解.xmind</code> 的文字版。</p>
@@ -341,5 +340,6 @@
 </ul>
   </article>
 </main>
+<script src="../main.js"></script>
 </body>
 </html>

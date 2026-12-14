@@ -4,7 +4,7 @@
 
   // 滚动出现
   var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-  if (!reduce && 'IntersectionObserver' in window) {
+  if (!reduce && matchMedia('(min-width:1025px) and (pointer:fine)').matches && 'IntersectionObserver' in window) {
     root.classList.add('reveal-ready');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -37,44 +37,10 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
+  window.addEventListener('load', onScroll);
   onScroll();
 
-  // 当前区块高亮
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
-  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) {
-          a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id);
-        });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    sections.forEach(function (s) { if (s) spy.observe(s); });
-  }
-
-  // 手机首页动效
   var home = document.body.classList.contains('home');
-  var mobile = window.matchMedia && window.matchMedia('(max-width: 1024px)').matches;
-  if (home && mobile && !reduce && 'IntersectionObserver' in window) {
-    var words = Array.prototype.slice.call(document.querySelectorAll('.intro-text .mw-in'));
-    words.forEach(function (w, i) { w.style.setProperty('--wd', (i * 0.07).toFixed(2) + 's'); });
-    var blocks = Array.prototype.slice.call(document.querySelectorAll('[data-mreveal]'));
-    blocks.forEach(function (el, i) {
-      if (!el.classList.contains('intro-text')) el.style.setProperty('--md', Math.min(i, 3) * 0.06 + 's');
-    });
-    root.classList.add('motion-ready');
-    var mio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          mio.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-    blocks.forEach(function (el) { mio.observe(el); });
-  }
 
   // ===================== 交互 / 动效 =====================
 
@@ -86,6 +52,7 @@
   function maybePrefetch(e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (navigator.connection && navigator.connection.saveData) return;
     if (!/^https?:$/.test(location.protocol) || a.origin !== location.origin) return;
     if (!/\.html$/i.test(a.pathname) || a.pathname === location.pathname) return;
     if (prefetched[a.pathname]) return;
@@ -210,10 +177,9 @@
     }, { passive: false });
   }
 
-  // ===================== 首页草稿：背景机柜 + 子页面入口联动 =====================
+  // ===================== 首页分类联动 =====================
   if (home) {
     var desktopMQ = window.matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)');
-    var scene = document.getElementById('rack-scene');
     var stripEl = document.querySelector('.strip');
 
     // 桌面端大字入场：按词依次升起
@@ -227,10 +193,7 @@
       if (href.indexOf('engineering.html') === 0) return 'eng';
       if (href.indexOf('design.html') === 0) return 'design';
       if (href.indexOf('combat.html') === 0) return 'combat';
-      if (href.indexOf('resume/') === 0) {
-        if (href.indexOf('合并') !== -1 || decodeURIComponent(href).indexOf('合并') !== -1) return 'eng';
-        return 'combat';
-      }
+
       return null;
     };
 
@@ -240,42 +203,26 @@
       var href = a.getAttribute('href');
       var cat = catOf(href);
       if (!cat) return;
-      if (a.closest('.rack-bg')) return;
       a.classList.add('hl');
       items.push({ el: a, cat: cat, href: href, thumb: a.classList.contains('thumb') });
     });
-    // 项目栏里的分类小标题也跟着亮
-    Array.prototype.forEach.call(document.querySelectorAll('.col-projects .sub-label'), function (el) {
-      var t = el.textContent;
-      var cat = t.indexOf('后端') !== -1 ? 'eng' : (t.indexOf('射击') !== -1 ? 'design' : (t.indexOf('战斗') !== -1 ? 'combat' : null));
-      if (!cat) return;
-      el.classList.add('hl');
-      items.push({ el: el, cat: cat, href: null, thumb: false });
-    });
-
     var catThumb = {
-      eng: document.querySelector('.strip .thumb[href="engineering.html"]'),
-      design: document.querySelector('.strip .thumb[href="design.html"]'),
-      combat: document.querySelector('.strip .thumb[href="combat.html"]')
+      eng: document.querySelector('.strip .thumb[href^="engineering.html"]'),
+      design: document.querySelector('.strip .thumb[href^="design.html"]'),
+      combat: document.querySelector('.strip .thumb[href^="combat.html"]')
     };
 
     var savedLeft = null;
     var clearTimer = 0;
     var current = null;
 
-    var setMode = function (mode) {
-      if (!scene) return;
-      if (scene.getAttribute('data-mode') === (mode || '')) return;
-      if (mode) scene.setAttribute('data-mode', mode);
-      else scene.removeAttribute('data-mode');
-    };
 
     var moveStrip = function (target) {
       if (!stripEl) return;
       var max = Math.max(0, stripEl.scrollWidth - stripEl.clientWidth);
       var left = Math.max(0, Math.min(max, target));
-      if (!reduce) stripEl.classList.add('is-linking');
-      stripEl.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+      if (!reduce && fine.matches) stripEl.classList.add('is-linking');
+      stripEl.scrollTo({ left: left, behavior: reduce || !fine.matches ? 'auto' : 'smooth' });
       window.setTimeout(function () { stripEl.classList.remove('is-linking'); }, 900);
     };
 
@@ -290,7 +237,7 @@
       window.clearTimeout(clearTimer);
       var isThumb = el.classList.contains('thumb');
       var isCategoryEntry = !href || href.indexOf('#') === -1;
-      if (savedLeft === null && stripEl) savedLeft = stripEl.scrollLeft;
+      if (!isThumb && savedLeft === null && stripEl) savedLeft = stripEl.scrollLeft;
       document.body.classList.add('hl-active');
       items.forEach(function (it) {
         var on;
@@ -299,14 +246,10 @@
         else on = it.cat === cat;
         it.el.classList.toggle('is-hl', !!on);
       });
-      setMode(cat);
       // 缩略图条移到对应分类
       var ct = catThumb[cat];
-      if (ct && stripEl && current !== cat) {
-        var target;
-        if (isThumb && !isCategoryEntry) target = el.offsetLeft - 20 - 270;
-        else target = ct.offsetLeft - 20;
-        moveStrip(target);
+      if (!isThumb && ct && stripEl && current !== cat) {
+        moveStrip(ct.offsetLeft - catThumb.eng.offsetLeft);
       } else if (!isThumb && !isCategoryEntry && stripEl && el.classList.contains && href && href.indexOf('#') !== -1) {
         var match = stripEl.querySelector('.thumb[href="' + href + '"]');
         if (match && current !== href) moveStrip(match.offsetLeft - 20 - 270);
@@ -319,7 +262,6 @@
       clearTimer = window.setTimeout(function () {
         document.body.classList.remove('hl-active');
         items.forEach(function (it) { it.el.classList.remove('is-hl'); });
-        setMode(null);
         if (savedLeft !== null && stripEl) { moveStrip(savedLeft); savedLeft = null; }
         current = null;
       }, 80);
@@ -333,24 +275,176 @@
       it.el.addEventListener('blur', function () { clearHighlight(); });
     });
 
-    // SCROLL 线跟随滚动：首页能竖向滚动时跟页面，否则跟缩略图条的横向位置
-    var hintLine = document.querySelector('.scroll-hint i');
-    if (hintLine) {
-      var updateHint = function () {
-        var docMax = document.documentElement.scrollHeight - window.innerHeight;
-        var p;
-        if (docMax > 4) p = (window.scrollY || 0) / docMax;
-        else if (stripEl && stripEl.scrollWidth > stripEl.clientWidth) p = stripEl.scrollLeft / (stripEl.scrollWidth - stripEl.clientWidth);
-        else p = 0;
-        p = Math.max(0, Math.min(1, p));
-        hintLine.style.setProperty('--sp', p.toFixed(4));
+    var turns = document.querySelectorAll(".turn button");
+    var rail = document.querySelector('.rail');
+    if (stripEl && rail && turns.length === 2) {
+      var updateRail = function () {
+        var ratio = Math.min(1, stripEl.clientWidth / stripEl.scrollWidth);
+        var max = stripEl.scrollWidth - stripEl.clientWidth;
+        var left = Math.max(0, Math.min(max, stripEl.scrollLeft));
+        rail.style.setProperty('--share', (100 * ratio) + '%');
+        rail.style.setProperty('--offset', (100 * left / stripEl.clientWidth) + '%');
+        turns[0].setAttribute('aria-disabled', left < 1 ? 'true' : 'false');
+        turns[1].setAttribute('aria-disabled', max - left < 1 ? 'true' : 'false');
       };
-      hintLine.classList.add('is-follow');
-      window.addEventListener('scroll', updateHint, { passive: true });
-      if (stripEl) stripEl.addEventListener('scroll', updateHint, { passive: true });
-      window.addEventListener('resize', updateHint);
-      updateHint();
+      stripEl.addEventListener('scroll', updateRail, { passive: true });
+      window.addEventListener('resize', updateRail);
+      updateRail();
     }
+    turns.forEach(function (button, i) {
+      button.addEventListener("click", function () {
+        if (button.getAttribute("aria-disabled") === "true") return;
+        var step = stripEl.querySelector(".thumb").offsetWidth + parseFloat(getComputedStyle(stripEl.firstElementChild).gap);
+        moveStrip(stripEl.scrollLeft + (i ? 1 : -1) * step * Math.max(1, Math.floor(stripEl.clientWidth / step) - 1));
+      });
+    });
+
   }
 
+})();
+
+// Reading and navigation on the section pages.
+(function () {
+  const body = document.body;
+  if (!body.classList.contains('inner')) return;
+  const toggle = document.querySelector('.toggle-nav');
+  const menu = document.getElementById('page-menu');
+  const jump = document.querySelector('main .jump-links');
+  const compact = matchMedia('(max-width:860px)');
+  if (jump) {
+    const contents = document.createElement('div');
+    contents.className = 'mobile-contents';
+    contents.innerHTML = '<p>本页目录</p>';
+    contents.append(jump.cloneNode(true));
+    menu.append(contents);
+  }
+  body.classList.add('menu-ready');
+  const expanded = () => toggle.getAttribute('aria-expanded') === 'true';
+  function closeMenu(focus = false) {
+    toggle.setAttribute('aria-expanded','false');
+    if (focus) toggle.focus({preventScroll:true});
+  }
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded',String(!expanded())));
+  compact.addEventListener('change', () => closeMenu());
+  document.addEventListener('keydown', e => {
+    if (expanded() && e.key === 'Escape') closeMenu(true);
+  });
+  document.addEventListener('click', e => {
+    if (!expanded() || toggle.contains(e.target)) return;
+    const link=e.target.closest('a');
+    if (!menu.contains(e.target) || link) closeMenu();
+    if (link && link.getAttribute('href').startsWith('#')) {
+      const section=document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (section) {
+        section.setAttribute('tabindex','-1');
+        section.focus({preventScroll:true});
+      }
+    }
+  });
+  document.addEventListener('focusin', e => {
+    if (expanded() && !e.target.closest('.topbar')) closeMenu();
+  });
+  window.addEventListener('pagehide', () => closeMenu());
+
+  const up = document.createElement('a');
+  up.className = 'jump-top';
+  up.href = '#top';
+  up.hidden = true;
+  up.setAttribute('aria-label','返回顶部');
+  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>';
+  body.append(up);
+
+  const chapters = [...document.querySelectorAll('.doc-body h2[id]')];
+  const chapterLinks = [...document.querySelectorAll('.doc-toc .jump-links a')];
+  let scheduled = false;
+  let lastChapter = -1;
+  function updateReading() {
+    scheduled = false;
+    up.hidden = scrollY < Math.max(360,innerHeight*.65);
+    if (!chapters.length) return;
+    let current = 0;
+    chapters.forEach((item,i) => {
+      if (item.getBoundingClientRect().top < 125) current=i;
+    });
+    if (scrollY+innerHeight >= document.documentElement.scrollHeight-2) current=chapters.length-1;
+    if (current===lastChapter) return;
+    lastChapter=current;
+    chapterLinks.forEach((link,i) => {
+      if (i===current) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function scheduleReading() {
+    if (scheduled) return;
+    scheduled=true;
+    requestAnimationFrame(updateReading);
+  }
+  window.addEventListener('scroll',scheduleReading,{passive:true});
+  window.addEventListener('resize',scheduleReading);
+  updateReading();
+
+  // Keep the original image links available without JavaScript or on modified clicks.
+  const figures = document.querySelectorAll('.figure:not(.resume-fig) a[href$=".png"]');
+  if (!figures.length || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  const viewer = document.createElement('dialog');
+  viewer.className = 'viewer';
+  viewer.setAttribute('aria-label','查看大图');
+  viewer.innerHTML = '<div class="viewer-tools"><strong></strong><a target="_blank" rel="noopener">原图 ↗</a><button class="zoom" type="button">放大</button><button class="dismiss" type="button" aria-label="关闭大图" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="zoom-stage" tabindex="0"><img alt="" draggable="false"></div>';
+  body.append(viewer);
+  const stage = viewer.querySelector('.zoom-stage');
+  const image = stage.querySelector('img');
+  const zoom = viewer.querySelector('.zoom');
+  const dismiss = viewer.querySelector('.dismiss');
+  function setZoom(enlarge,point) {
+    const box = image.getBoundingClientRect();
+    const x=point && box.width ? (point.clientX-box.left)/box.width : .5;
+    const y=point && box.height ? (point.clientY-box.top)/box.height : .5;
+    stage.classList.toggle('enlarged',enlarge);
+    const target=Math.max(box.width*2,Math.min(image.naturalWidth/2,stage.clientWidth*4));
+    image.style.width=enlarge?target+'px':'';
+    zoom.textContent=enlarge?'适应':'放大';
+    stage.scrollLeft=stage.scrollWidth*x-stage.clientWidth/2;
+    stage.scrollTop=stage.scrollHeight*y-stage.clientHeight/2;
+  }
+  zoom.addEventListener('click',()=>setZoom(!stage.classList.contains('enlarged')));
+  let pan=null,dragged=false;
+  image.addEventListener('pointerdown',e=>{
+    dragged=false;
+    if(!stage.classList.contains('enlarged') || e.pointerType!=='mouse' || e.button!==0)return;
+    image.setPointerCapture(e.pointerId);
+    pan={x:e.clientX,y:e.clientY,left:stage.scrollLeft,top:stage.scrollTop,id:e.pointerId};
+  });
+  image.addEventListener('pointermove',e=>{
+    if(!pan || pan.id!==e.pointerId)return;
+    const dx=e.clientX-pan.x,dy=e.clientY-pan.y;
+    if(!dragged && Math.hypot(dx,dy)<5)return;
+    dragged=true;
+    stage.classList.add('panning');
+    stage.scrollTo(pan.left-dx,pan.top-dy);
+  });
+  image.addEventListener('lostpointercapture',()=>{pan=null;stage.classList.remove('panning')});
+  image.addEventListener('click',e=>{
+    if (!dragged) setZoom(!stage.classList.contains('enlarged'),e);
+  });
+  dismiss.addEventListener('click',()=>viewer.close());
+  viewer.addEventListener('click',e=>{
+    if (e.target===viewer || e.target===stage) viewer.close();
+  });
+  viewer.addEventListener('close',()=>setZoom(false));
+  figures.forEach(link => {
+    const source = link.querySelector('img');
+    const title=link.parentElement.querySelector('figcaption').textContent.split('，')[0];
+    link.insertAdjacentHTML('beforeend','<span class="expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>');
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click',e=>{
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button!==0) return;
+      e.preventDefault();
+      viewer.querySelector('strong').textContent=title;
+      viewer.querySelector('a').href=link.href;
+      image.alt=source.alt;
+      image.src=source.currentSrc || source.src;
+      viewer.showModal();
+      setZoom(false);
+    });
+  });
 })();

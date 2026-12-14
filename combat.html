@@ -3,53 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#101619">
 <title>战斗策划 · 杨雨霖</title>
 <meta name="description" content="杨雨霖的战斗策划作品：个人 UE5 战斗手感优化。">
 <link rel="icon" type="image/png" href="assets/avatar-64.png">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="inner">
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="brand-avatar" src="assets/avatar.png" width="256" height="256" alt="" aria-hidden="true">杨雨霖<span>个人作品集</span></a>
-    <nav class="nav" aria-label="页面导航">
-      <a href="index.html">首页</a>
-      <a href="engineering.html">后端 · Agent · 全栈</a>
-      <a href="design.html">射击策划</a>
-      <a href="combat.html" class="is-active" aria-current="page">战斗策划</a>
-      <a href="#contact">联系</a>
-    </nav>
+    <a class="brand" href="index.html"><img class="brand-avatar" src="assets/avatar-64.png" width="34" height="34" alt="">杨雨霖<span>个人作品集</span></a>
+    <button type="button" class="toggle-nav" aria-expanded="false" aria-controls="page-menu">导航<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18"/><path d="M3 15h18"/></svg></button>
+    <div id="page-menu">
+      <nav class="nav" aria-label="页面导航">
+        <a href="index.html">首页</a>
+        <a href="engineering.html">后端 · Agent · 全栈</a>
+        <a href="design.html">射击策划</a>
+        <a href="combat.html" class="is-active" aria-current="page">战斗策划</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main id="top">
 
-  <div class="hero hero-sub">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="blob blob-a"></div>
-      <div class="blob blob-b"></div>
-      <div class="blob blob-c"></div>
-    </div>
+  <div class="hero-sub">
     <div class="wrap">
-      <nav class="crumbs hero-in" style="--d:0.05s" aria-label="面包屑">
-        <a href="index.html">首页</a><span class="sep">/</span><span aria-current="page">战斗策划</span>
-      </nav>
-      <h1 class="hero-in" style="--d:0.12s">战斗策划</h1>
-      <p class="edu hero-in" style="--d:0.2s">UE5 战斗手感</p>
-      <div class="sub-links hero-in" style="--d:0.28s">
-        <a class="btn btn-ghost btn-sm" href="index.html">← 返回首页</a>
-        <a class="btn btn-ghost btn-sm" href="design.html">射击策划 →</a>
-      </div>
+      <svg class="section-art" viewBox="-225 -154 450 308" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true">
+        <ellipse rx="165" ry="34" transform="rotate(-36)"/>
+        <ellipse rx="161.5" ry="36.1" transform="rotate(-33.6)"/>
+        <ellipse rx="158" ry="38.2" transform="rotate(-31.2)"/>
+        <ellipse rx="154.5" ry="40.3" transform="rotate(-28.8)"/>
+        <ellipse rx="151" ry="42.4" transform="rotate(-26.4)"/>
+        <ellipse rx="147.5" ry="44.5" transform="rotate(-24)"/>
+        <ellipse rx="144" ry="46.6" transform="rotate(-21.6)"/>
+        <ellipse rx="140.5" ry="48.7" transform="rotate(-19.2)"/>
+        <ellipse rx="137" ry="50.8" transform="rotate(-16.8)"/>
+        <ellipse rx="133.5" ry="52.9" transform="rotate(-14.4)"/>
+        <ellipse rx="130" ry="55" transform="rotate(-12)"/>
+        <ellipse rx="126.5" ry="57.1" transform="rotate(-9.6)"/>
+        <ellipse rx="123" ry="59.2" transform="rotate(-7.2)"/>
+        <ellipse rx="119.5" ry="61.3" transform="rotate(-4.8)"/>
+        <ellipse rx="116" ry="63.4" transform="rotate(-2.4)"/>
+        <ellipse rx="112.5" ry="65.5" transform="rotate(0)"/>
+        <ellipse rx="109" ry="67.6" transform="rotate(2.4)"/>
+        <ellipse rx="105.5" ry="69.7" transform="rotate(4.8)"/>
+        <ellipse rx="102" ry="71.8" transform="rotate(7.2)"/>
+        <ellipse rx="98.5" ry="73.9" transform="rotate(9.6)"/>
+        <ellipse rx="95" ry="76" transform="rotate(12)"/>
+        <ellipse rx="91.5" ry="78.1" transform="rotate(14.4)"/>
+        <ellipse rx="88" ry="80.2" transform="rotate(16.8)"/>
+        <ellipse rx="84.5" ry="82.3" transform="rotate(19.2)"/>
+        <ellipse rx="81" ry="84.4" transform="rotate(21.6)"/>
+        <ellipse rx="77.5" ry="86.5" transform="rotate(24)"/>
+      </svg>
+      <p class="byline"><i>03</i> Combat Design</p>
+      <h1>战斗策划</h1>
+      <p class="edu">UE5 战斗手感</p>
+      <nav class="jump-links" aria-label="本页目录"><a href="#ue5-feel">UE5 战斗手感优化<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#contact">联系<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></nav>
     </div>
   </div>
 
   <section class="block" id="works">
     <div class="wrap">
-      <div class="sec-head" data-reveal><h2>作品</h2><span class="sec-sub">战斗策划</span></div>
+      <div class="sec-head" data-reveal><h2>作品</h2></div>
       <div class="projects">
         <article class="card work lift" id="ue5-feel" data-reveal>
           <div class="work-title">
@@ -57,6 +79,7 @@
             <span class="tag tag-wip">进行中</span>
           </div>
           <p class="work-meta">UE5</p>
+          <div class="links"><a class="btn btn-ghost" href="resume/杨雨霖-简历-战斗策划.pdf" target="_blank" rel="noopener">战斗策划简历 PDF ↗</a></div>
         </article>
       </div>
     </div>

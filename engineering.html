@@ -3,54 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#101619">
 <title>后端 · Agent · 全栈 · 杨雨霖</title>
 <meta name="description" content="杨雨霖的后端、Agent 与全栈项目：game-server、ops-agent、cross-border-game-relay、VALORANT Role-Adjusted Rating。">
 <link rel="icon" type="image/png" href="assets/avatar-64.png">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="inner">
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="brand-avatar" src="assets/avatar.png" width="256" height="256" alt="" aria-hidden="true">杨雨霖<span>个人作品集</span></a>
-    <nav class="nav" aria-label="页面导航">
-      <a href="index.html">首页</a>
-      <a href="engineering.html" class="is-active" aria-current="page">后端 · Agent · 全栈</a>
-      <a href="design.html">射击策划</a>
-      <a href="combat.html">战斗策划</a>
-      <a href="#contact">联系</a>
-    </nav>
+    <a class="brand" href="index.html"><img class="brand-avatar" src="assets/avatar-64.png" width="34" height="34" alt="">杨雨霖<span>个人作品集</span></a>
+    <button type="button" class="toggle-nav" aria-expanded="false" aria-controls="page-menu">导航<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18"/><path d="M3 15h18"/></svg></button>
+    <div id="page-menu">
+      <nav class="nav" aria-label="页面导航">
+        <a href="index.html">首页</a>
+        <a href="engineering.html" class="is-active" aria-current="page">后端 · Agent · 全栈</a>
+        <a href="design.html">射击策划</a>
+        <a href="combat.html">战斗策划</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main id="top">
 
-  <div class="hero hero-sub">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="blob blob-a"></div>
-      <div class="blob blob-b"></div>
-      <div class="blob blob-c"></div>
-    </div>
+  <div class="hero-sub">
     <div class="wrap">
-      <nav class="crumbs hero-in" style="--d:0.05s" aria-label="面包屑">
-        <a href="index.html">首页</a><span class="sep">/</span><span aria-current="page">后端 · Agent · 全栈</span>
-      </nav>
-      <h1 class="hero-in" style="--d:0.12s">后端 · Agent · 全栈</h1>
-      <p class="edu hero-in" style="--d:0.2s">服务端 · Agent · 网络</p>
-      <div class="sub-links hero-in" style="--d:0.28s">
-        <a class="btn btn-ghost btn-sm" href="index.html">← 返回首页</a>
-        <a class="btn btn-ghost btn-sm" href="design.html">射击策划 →</a>
-      </div>
+      <svg class="section-art" viewBox="-225 -154 450 308" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true">
+        <path d="M0 -94 l160 72 -160 72 -160 -72Z" transform="translate(0 -20) rotate(-11)" />
+        <path d="M0 -89.8 l160 72 -160 72 -160 -72Z" transform="translate(0 -19.7) rotate(-10.11)" />
+        <path d="M0 -85.6 l160 72 -160 72 -160 -72Z" transform="translate(0 -19.4) rotate(-9.22)" />
+        <path d="M0 -81.4 l160 72 -160 72 -160 -72Z" transform="translate(0 -19.1) rotate(-8.33)" />
+        <path d="M0 -77.2 l160 72 -160 72 -160 -72Z" transform="translate(0 -18.8) rotate(-7.44)" />
+        <path d="M0 -73 l160 72 -160 72 -160 -72Z" transform="translate(0 -18.5) rotate(-6.55)" />
+        <path d="M0 -68.8 l160 72 -160 72 -160 -72Z" transform="translate(0 -18.2) rotate(-5.66)" />
+        <path d="M0 -64.6 l160 72 -160 72 -160 -72Z" transform="translate(0 -17.9) rotate(-4.77)" />
+        <path d="M0 -60.4 l160 72 -160 72 -160 -72Z" transform="translate(0 -17.6) rotate(-3.88)" />
+        <path d="M0 -56.2 l160 72 -160 72 -160 -72Z" transform="translate(0 -17.3) rotate(-2.99)" />
+        <path d="M0 -52 l160 72 -160 72 -160 -72Z" transform="translate(0 -17) rotate(-2.1)" />
+        <path d="M0 -47.8 l160 72 -160 72 -160 -72Z" transform="translate(0 -16.7) rotate(-1.21)" />
+        <path d="M0 -43.6 l160 72 -160 72 -160 -72Z" transform="translate(0 -16.4) rotate(-0.32)" />
+        <path d="M0 -39.4 l160 72 -160 72 -160 -72Z" transform="translate(0 -16.1) rotate(0.57)" />
+        <path d="M0 -35.2 l160 72 -160 72 -160 -72Z" transform="translate(0 -15.8) rotate(1.46)" />
+        <path d="M0 -31 l160 72 -160 72 -160 -72Z" transform="translate(0 -15.5) rotate(2.35)" />
+        <path d="M0 -26.8 l160 72 -160 72 -160 -72Z" transform="translate(0 -15.2) rotate(3.24)" />
+        <path d="M0 -22.6 l160 72 -160 72 -160 -72Z" transform="translate(0 -14.9) rotate(4.13)" />
+        <path d="M0 -18.4 l160 72 -160 72 -160 -72Z" transform="translate(0 -14.6) rotate(5.02)" />
+        <path d="M0 -14.2 l160 72 -160 72 -160 -72Z" transform="translate(0 -14.3) rotate(5.91)" />
+        <path d="M0 -10 l160 72 -160 72 -160 -72Z" transform="translate(0 -14) rotate(6.8)" />
+        <path d="M0 -5.8 l160 72 -160 72 -160 -72Z" transform="translate(0 -13.7) rotate(7.69)" />
+      </svg>
+      <p class="byline"><i>01</i> Engineering</p>
+      <h1>后端 · Agent · 全栈</h1>
+      <p class="edu">服务端 · Agent · 网络</p>
+      <nav class="jump-links" aria-label="本页目录"><a href="#game-server">game-server<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#ops-agent">ops-agent<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#relay">跨境自建服<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#rating">角色评分<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#resume">简历与技能<svg viewBox="0 0 24 24" class="mini-arrow" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></nav>
     </div>
   </div>
 
   <!-- 项目 -->
   <section class="block" id="projects">
     <div class="wrap">
-      <div class="sec-head" data-reveal><h2>项目</h2><span class="sec-sub">服务端 · Agent · 网络</span></div>
+      <div class="sec-head" data-reveal><h2>项目</h2><span class="sec-no">04</span></div>
       <div class="projects">
 
         <article class="card project lift" id="game-server" data-reveal>
@@ -72,7 +93,7 @@
               <li>结构：gateway → lobby → room → sim；可以本地、Docker 或 kind 跑。</li>
             </ul>
             <div class="links">
-              <a class="repo-link" href="https://github.com/Anthonyz5527083/game-server" target="_blank" rel="noopener">github.com/Anthonyz5527083/game-server →</a>
+              <a class="repo-link" href="https://github.com/Anthonyz5527083/game-server" target="_blank" rel="noopener" title="github.com/Anthonyz5527083/game-server"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7v10m12-10v2a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4"/><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/></svg>GitHub <span>game-server</span> ↗</a>
             </div>
           </div>
           <div class="project-side">
@@ -85,7 +106,7 @@
           </div>
           <figure class="figure arch-fig">
             <a href="assets/game-server-arch.png" target="_blank" rel="noopener">
-              <img src="assets/game-server-arch.png" alt="game-server 架构图：botclient 经 TCP 进入 gateway、lobby、room、sim，会话和房间镜像写入 Redis，账号和战绩写入 MySQL" width="3600" height="702">
+              <img src="assets/game-server-arch.png" alt="game-server 架构图：botclient 经 TCP 进入 gateway、lobby、room、sim，会话和房间镜像写入 Redis，账号和战绩写入 MySQL" width="4800" height="894" loading="lazy" decoding="async">
             </a>
             <figcaption>架构图</figcaption>
           </figure>
@@ -110,7 +131,7 @@
               <li>评测：15 条，跑 stub + fixture，工具命中率 100%，原因命中率 100%，平均 5.33 步。</li>
             </ul>
             <div class="links">
-              <a class="repo-link" href="https://github.com/Anthonyz5527083/ops-agent" target="_blank" rel="noopener">github.com/Anthonyz5527083/ops-agent →</a>
+              <a class="repo-link" href="https://github.com/Anthonyz5527083/ops-agent" target="_blank" rel="noopener" title="github.com/Anthonyz5527083/ops-agent"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7v10m12-10v2a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4"/><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/></svg>GitHub <span>ops-agent</span> ↗</a>
             </div>
           </div>
           <div class="project-side">
@@ -126,7 +147,7 @@
           </div>
           <figure class="figure arch-fig">
             <a href="assets/ops-agent-arch.png" target="_blank" rel="noopener">
-              <img src="assets/ops-agent-arch.png" alt="ops-agent 架构图：输入报错进入 planner，planner 选择 tool_call 调用只读工具，结果写进 session 后回到 planner，或选择 answer 给出可能原因和建议命令" width="3200" height="876">
+              <img src="assets/ops-agent-arch.png" alt="ops-agent 架构图：输入报错进入 planner，planner 选择 tool_call 调用只读工具，结果写进 session 后回到 planner，或选择 answer 给出可能原因和建议命令" width="4400" height="1660" loading="lazy" decoding="async">
             </a>
             <figcaption>架构图</figcaption>
           </figure>
@@ -144,7 +165,7 @@
             </dl>
             <p class="lead">把玩家嘴里同一个「卡」拆成三类原因，逐一验证：链路丢包、快速移动时的同步突发、服务器帧率 20–60 波动。香港中转后 RTT 382 ms → 130–175 ms，丢包 12% → 0%。</p>
             <div class="links">
-              <a class="repo-link" href="https://github.com/Anthonyz5527083/cross-border-game-relay" target="_blank" rel="noopener">github.com/Anthonyz5527083/cross-border-game-relay →</a>
+              <a class="repo-link" href="https://github.com/Anthonyz5527083/cross-border-game-relay" target="_blank" rel="noopener" title="github.com/Anthonyz5527083/cross-border-game-relay"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7v10m12-10v2a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4"/><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/></svg>GitHub <span>cross-border-game-relay</span> ↗</a>
             </div>
           </div>
           <div class="project-side">
@@ -177,7 +198,7 @@
               <li>现在在做数据管道。解析已经跑通，并通过了自洽性检查。还没做大规模抓取和建模。</li>
             </ul>
             <div class="links">
-              <a class="repo-link" href="https://github.com/Anthonyz5527083/valorant-role-adjusted-rating" target="_blank" rel="noopener">github.com/Anthonyz5527083/valorant-role-adjusted-rating →</a>
+              <a class="repo-link" href="https://github.com/Anthonyz5527083/valorant-role-adjusted-rating" target="_blank" rel="noopener" title="github.com/Anthonyz5527083/valorant-role-adjusted-rating"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7v10m12-10v2a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4"/><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/></svg>GitHub <span>valorant-role-adjusted-rating</span> ↗</a>
             </div>
           </div>
           <div class="project-side">
@@ -204,7 +225,7 @@
       <div class="resume-grid">
         <figure class="figure resume-fig" data-reveal>
           <a href="resume/杨雨霖-简历-合并.pdf" target="_blank" rel="noopener">
-            <img src="assets/resume-agent-preview.png" alt="杨雨霖后端 · Agent 简历预览" width="1489" height="2105">
+            <img src="assets/resume-agent-preview.png" alt="杨雨霖后端 · Agent 简历预览" width="1489" height="2105" loading="lazy" decoding="async">
           </a>
           <p class="resume-note">点击图片打开 PDF</p>
         </figure>
