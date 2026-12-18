@@ -118,20 +118,21 @@
               <h3>ops-agent</h3>
               <span class="tag tag-kind">Agent · 只读排障</span>
             </div>
-            <p class="work-meta">练手写的排障小工具 · Go</p>
+            <p class="work-meta">Go · client-go · Kubernetes · DeepSeek</p>
             <dl class="glance">
-              <div><dt>项目</dt><dd>练手写的排障小工具 · Go</dd></div>
-              <div><dt>结果</dt><dd>评测：15 条，跑 stub + fixture，工具命中率 100%，原因命中率 100%，平均 5.33 步。</dd></div>
+              <div><dt>项目</dt><dd>只读排查 Pod 故障，诊断结论可以回查原文。</dd></div>
+              <div><dt>实测</dt><dd>K3s 复现挂载失败。同名 Pod 重建后，按 UID 排除了旧告警。</dd></div>
             </dl>
-            <p class="lead">丢一段 K8s / 服务报错进来，按 <code>plan → tool_call → observe → answer</code> 转几圈，调只读工具，最后给出可能原因和建议命令。工具失败会重试；会话状态写在 <code>data/</code>。</p>
+            <p class="lead">我在 K3s 里复现了一次挂载失败。Pod 卡在 <code>PodInitializing</code>，日志为空。Agent 从 <code>FailedMount</code> 事件里找到了缺失的 ConfigMap。修好配置，重建同名 Pod 后，旧事件还在。</p>
             <ul class="points">
-              <li>工具只读。<code>delete</code> / <code>apply</code> / <code>kubectl exec</code> 这类参数会直接返回错误。</li>
-              <li>五个只读工具：<code>get_pod_status</code>、<code>get_events</code>、<code>read_log</code>、<code>grep_error</code>、<code>get_metrics</code>。demo / eval 用 <code>testdata/fixtures/</code> 里的数据。</li>
-              <li>默认 planner 是 stub，按 case（crashloop / imagepull / oom / …）排工具顺序。有 API key 时用 OpenAI-compatible 接口做规划。</li>
-              <li>评测：15 条，跑 stub + fixture，工具命中率 100%，原因命中率 100%，平均 5.33 步。</li>
+              <li>用 client-go 按 UID 过滤事件，读完日志再核对 UID。用 RBAC 限定只读权限，支持 CLI、网页和离线回放。</li>
+              <li>用 goroutine 并行读取事件与日志，按请求顺序记录引用。模拟 API 延迟，串行和并行各跑 3 轮，每轮 100 次，P95 中位数从 48.15 ms 降至 27.66 ms。</li>
+              <li>同一 DeepSeek 模型跑 14 个合成案例，每例两轮。只给告警答对 14/28，给齐证据答对 28/28，自主调工具答对 18/28。自主取证有 7 次引用行号出错。</li>
             </ul>
             <div class="links">
               <a class="repo-link" href="https://github.com/Anthonyz5527083/ops-agent" target="_blank" rel="noopener" title="github.com/Anthonyz5527083/ops-agent"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7v10m12-10v2a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4"/><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/></svg>GitHub <span>ops-agent</span> ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Anthonyz5527083/ops-agent/blob/main/docs/bench-clientgo.md" target="_blank" rel="noopener">取证基准</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Anthonyz5527083/ops-agent/blob/main/docs/EXPERIMENT.md" target="_blank" rel="noopener">模型评测</a>
             </div>
           </div>
           <div class="project-side">
@@ -139,17 +140,17 @@
               <span>plan</span><i>→</i><span>tool_call</span><i>→</i><span>observe</span><i>→</i><span>answer</span>
             </div>
             <div class="stat-row">
-              <div class="stat"><div class="v">5</div><div class="l">只读工具</div></div>
-              <div class="stat"><div class="v">15<small>条</small></div><div class="l">评测用例</div></div>
-              <div class="stat"><div class="v">100<small>%</small></div><div class="l">tool-hit / cause-hit rate</div></div>
-              <div class="stat"><div class="v">5.33</div><div class="l">avg steps</div></div>
+              <div class="stat"><div class="v">600</div><div class="l">模拟取证次数</div></div>
+              <div class="stat"><div class="v">42.6<small>%</small></div><div class="l">模拟取证 P95 降幅</div></div>
+              <div class="stat"><div class="v">14</div><div class="l">合成故障案例</div></div>
+              <div class="stat"><div class="v">2</div><div class="l">每例测试轮数</div></div>
             </div>
           </div>
           <figure class="figure arch-fig">
-            <a href="assets/ops-agent-arch.png" target="_blank" rel="noopener">
-              <img src="assets/ops-agent-arch.png" alt="ops-agent 架构图：输入报错进入 planner，planner 选择 tool_call 调用只读工具，结果写进 session 后回到 planner，或选择 answer 给出可能原因和建议命令" width="4400" height="1660" loading="lazy" decoding="async">
+            <a href="assets/ops-agent-evidence.svg" target="_blank" rel="noopener">
+              <img src="assets/ops-agent-evidence.svg" alt="Ops Agent 按 Pod UID 关联事件、并发读取日志和校验引用的流程" width="1260" height="640" loading="lazy" decoding="async">
             </a>
-            <figcaption>架构图</figcaption>
+            <figcaption>K3s 挂载故障与取证流程</figcaption>
           </figure>
         </article>
 
@@ -225,12 +226,12 @@
       <div class="resume-grid">
         <figure class="figure resume-fig" data-reveal>
           <a href="resume/杨雨霖-简历-合并.pdf" target="_blank" rel="noopener">
-            <img src="assets/resume-agent-preview.png" alt="杨雨霖后端 · Agent 简历预览" width="1489" height="2105" loading="lazy" decoding="async">
+            <img src="assets/resume-agent-preview.png?v=20261218-ops5" alt="杨雨霖后端 · Agent 简历预览" width="1489" height="2105" loading="lazy" decoding="async">
           </a>
           <p class="resume-note">点击图片打开 PDF</p>
         </figure>
         <div class="resume-side" data-reveal style="--rd:0.1s">
-          <h3>杨雨霖 · 简历（后端 · Agent）</h3>
+          <h3>杨雨霖 · 简历（Go 后端 / AI Agent 寒假实习）</h3>
           <p class="work-meta">一页 PDF</p>
           <div class="links">
             <a class="btn btn-primary" href="resume/杨雨霖-简历-合并.pdf" download>下载简历 PDF</a>
@@ -258,7 +259,7 @@
           <div class="block-gap">
             <h3>教育背景</h3>
             <dl class="kv">
-              <div><dt>新南威尔士大学（UNSW Sydney）</dt><dd>计算机科学 本科 | 预计 2027 年 8 月毕业</dd></div>
+              <div><dt>新南威尔士大学（UNSW Sydney）</dt><dd>计算机科学 本科 | 预计 2027 年 9 月授予学位</dd></div>
             </dl>
           </div>
         </div>
