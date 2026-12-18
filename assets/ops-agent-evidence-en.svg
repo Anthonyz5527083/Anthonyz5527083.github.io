@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="640" viewBox="0 0 1260 640" role="img" aria-labelledby="title desc">
+<title id="title">Ops Agent · Matching events to a pod</title>
+<desc id="desc">Filter events by pod UID, fetch logs in parallel, verify references and replay offline.</desc>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#cbd8dd"/></pattern>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#217e75"/></marker>
+  <style>
+    text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;fill:#173449}
+    .big{font-size:36px;font-weight:700}.title{font-size:26px;font-weight:700}
+    .sub{font-size:21px;fill:#405968}.code{font:20px Consolas,monospace;fill:#00695f}
+    .id{font:bold 18px Consolas,monospace;letter-spacing:1.5px;fill:#007367}
+    .box{fill:white;stroke:#afc8d0;stroke-width:2}.arrow{stroke:#217e75;stroke-width:3;fill:none;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1260" height="640" rx="16" fill="#f4f8f9"/>
+<rect width="1260" height="640" rx="16" fill="url(#grid)"/>
+<text x="46" y="52" class="id">OPS AGENT   /   GO + CLIENT-GO</text>
+<text x="46" y="105" class="big">Tracing a mount failure to the right pod</text>
+<text x="1214" y="102" class="sub" text-anchor="end">K3s  ·  ops-lab/sample</text>
+<g class="box">
+  <rect x="46" y="205" width="274" height="180" rx="14"/>
+  <rect x="397" y="150" width="375" height="128" rx="14"/>
+  <rect x="397" y="312" width="375" height="128" rx="14"/>
+  <rect x="849" y="181" width="365" height="226" rx="14"/>
+</g>
+<g class="arrow">
+  <path d="M320 295H358V214H393"/>
+  <path d="M358 295V376H393"/>
+  <path d="M772 214H808V294H845"/>
+  <path d="M772 376H808V294"/>
+</g>
+<text x="70" y="246" class="id">01   GET POD</text>
+<text x="70" y="288" class="title">Pin the pod UID</text>
+<text x="70" y="326" class="code">732f2c10…</text>
+<text x="70" y="357" class="sub">PodInitializing</text>
+<text x="421" y="190" class="title">Filter events</text>
+<text x="746" y="190" text-anchor="end" class="id">02   EVENTS</text>
+<text x="421" y="227" class="sub">Check UID, name and type</text>
+<text x="421" y="255" class="code">Warning FailedMount</text>
+<text x="421" y="352" class="title">Read logs</text>
+<text x="746" y="352" text-anchor="end" class="id">03   LOGS</text>
+<text x="421" y="389" class="sub">Discard if the UID changed</text>
+<text x="421" y="419" class="sub">No logs before container start</text>
+<text x="875" y="223" class="id">04   DIAGNOSIS</text>
+<text x="875" y="267" class="title">Verify each citation</text>
+<text x="875" y="305" class="sub">Local rules or DeepSeek</text>
+<text x="875" y="344" class="code">[2:1 get_events]</text>
+<text x="875" y="377" class="sub">Missing app-config</text>
+<rect x="46" y="477" width="1168" height="121" rx="14" fill="#123549"/>
+<text x="70" y="524" style="fill:#83e1cd;font-weight:700;font-size:24px">New pod</text>
+<text x="239" y="524" style="fill:white;font-size:23px">Pod 2b30d045… is ready. A search by name still returns the earlier warning.</text>
+<text x="239" y="565" style="fill:white;font-size:23px">The new UID excludes the old FailedMount event. Both snapshots can be replayed offline.</text>
+</svg>

@@ -1,4 +1,17 @@
 (()=>{"use strict";
+const siteEN = document.documentElement.lang === 'en';
+const localise = (zh, en) => siteEN ? en : zh;
+const otherPage = siteEN ? (location.protocol==='file:' ? 'index.html' : './') : 'en.html';
+function syncLanguageLinks(){
+ document.querySelectorAll('a.locale').forEach(a=>a.setAttribute('href',otherPage+location.hash));
+}
+window.addEventListener('hashchange', syncLanguageLinks);
+window.addEventListener('pageshow', syncLanguageLinks);
+document.addEventListener('click', e=>{
+ if(e.target.closest('a.locale')) syncLanguageLinks();
+}, true);
+syncLanguageLinks();
+
 const {BoxGeometry,Vector3}=THREE;
 
 const _tempNormal = new Vector3();
@@ -152,7 +165,42 @@ class RoundedBoxGeometry extends BoxGeometry {
 
 
 
-const {stills,landscapes,graphs,downloads,reading,cover}={"stills":["assets/obj0.webp","assets/obj1.webp","assets/obj2.webp","assets/obj3.webp","assets/obj4.webp","assets/obj5.webp"],"landscapes":["assets/scene0.webp","assets/scene1.webp","assets/scene2.webp"],"graphs":["assets/full-game-server-arch.png","assets/ops-agent-evidence.svg","assets/full-valorant-breakdown.png","assets/full-postplant_Sunset_overview.png","assets/full-postplant_Lotus_overview.png"],"downloads":{"VCT执行层复盘.pdf":"files/VCT执行层复盘.pdf","无畏契约系统拆解.pdf":"files/无畏契约系统拆解.pdf","无畏契约系统拆解.xmind":"files/无畏契约系统拆解.xmind","杨雨霖-简历-合并.pdf":"files/杨雨霖-简历-合并.pdf","杨雨霖-简历-战斗策划.pdf":"files/杨雨霖-简历-战斗策划.pdf","杨雨霖-系统策划-2027届.pdf":"files/杨雨霖-系统策划-2027届.pdf","杨雨霖-技术策划-2027届.pdf":"files/杨雨霖-技术策划-2027届.pdf"},"reading":"\n\u003cblockquote>\n\u003cp>脑图 \u003ccode>无畏契约系统拆解.xmind\u003c/code> 的文字版。\u003c/p>\n\u003c/blockquote>\n\u003ch2 id=\"0-游戏定位\">0 游戏定位\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>游戏名：无畏契约 Valorant\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>子类型：爆破战术 × 英雄射击\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>视角：FPS\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>核心体验：5v5 短 TTK 高压枪战 ＋\n局内经济与技能博弈\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>风格定位：经典爆破融合英雄技能，面向战术竞技与电竞\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>对标竞品：Counter-Strike 2 / CS:GO\u003c/strong>\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"1-系统层级\">1 系统层级\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>核心系统：射击手感 Gunplay\u003c/strong>\n\u003cul>\n\u003cli>射前（瞄准）\n\u003cul>\n\u003cli>瞄准方式\n\u003cul>\n\u003cli>腰射（默认射击方式，自带基准精度，可连发）\u003c/li>\n\u003cli>开镜 ADS\n\u003cul>\n\u003cli>狙击枪：必须开镜\u003c/li>\n\u003cli>步枪：变倍＋收束扩散＋降低射速\u003c/li>\n\u003cli>特例：Bulldog 开镜变三连发点射\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>准星系统\n\u003cul>\n\u003cli>可调参数：内外线长度 / 厚度 / 透明度 / 位移\u003c/li>\n\u003cli>动态误差显示：移动误差 / 开火误差\u003c/li>\n\u003cli>准星代码：导入导出与分享\u003c/li>\n\u003cli>设计意图：把精度反馈的呈现方式交给玩家\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>射中（判定与误差）\n\u003cul>\n\u003cli>判定方式：射线判定 hitscan（无下坠、无飞行时间）\u003c/li>\n\u003cli>射击误差系统\n\u003cul>\n\u003cli>状态误差：移动 / 跳跃中开火 → 误差激增\n\u003cul>\n\u003cli>衍生技巧：急停后立刻恢复精度\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>连发误差：前段弹道固定可压 → 后段左右随机\u003c/li>\n\u003cli>设计意图：否定移动扫射，强制站定点射的交战节奏\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>后坐力：随连发持续时间上升\u003c/li>\n\u003cli>射速：随枪械不同\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>射后（反馈与结算）\n\u003cul>\n\u003cli>命中反馈：击中音效＋受击视觉，克制不喧宾夺主\u003c/li>\n\u003cli>TTK：极短，爆头为主要击杀方式\u003c/li>\n\u003cli>伤害衰减：随距离分段（各枪不同 → 引用武器配置表）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>武器操作\n\u003cul>\n\u003cli>换弹 / 切枪\u003c/li>\n\u003cli>技能释放与射击的衔接切换\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>核心系统：移动\u003c/strong>\n\u003cul>\n\u003cli>基础：移速偏慢、下蹲、跳跃\u003c/li>\n\u003cli>进阶：位移仅来自特工技能（非通用机制）\u003c/li>\n\u003cli>移动与射击耦合\n\u003cul>\n\u003cli>移动射击惩罚极大\u003c/li>\n\u003cli>急停：核心基础功\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>声音规则：跑步有脚步声，走路静音（机动性换信息隐蔽）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>核心系统：生存判定\u003c/strong>\n\u003cul>\n\u003cli>血量：基础 100\u003c/li>\n\u003cli>护甲\n\u003cul>\n\u003cli>类型：轻甲 25 / 重甲 50 / 再生甲（受击后可回充）\u003c/li>\n\u003cli>机制：护甲吸收所受伤害的 66%，耗尽为止\u003c/li>\n\u003cli>有效生命上限：100 ＋ 重甲 ≈ 150\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>部位倍率：头部高倍率（多数枪爆头斩杀）＞ 身体 ＞ 腿部\u003c/li>\n\u003cli>回复与复活：仅来自特定特工技能（治疗 / 复活）\u003c/li>\n\u003cli>回合内死亡默认不复活 → 死亡代价极高\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>玩法模式系统\u003c/strong>\n\u003cul>\n\u003cli>主模式：爆破（竞技 / 非排位）\u003c/li>\n\u003cli>单局结构\n\u003cul>\n\u003cli>回合制：先取 13 分获胜\u003c/li>\n\u003cli>半场 12 回合换边，12:12 进入加时\u003c/li>\n\u003cli>单局时长约 30–40 分钟\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>副模式：死斗 / 团队死斗 / 尖峰冲刺（练枪与轻量入口）\u003c/li>\n\u003cli>赛事模式：Premier 五排联赛\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>地图关卡系统\u003c/strong>\n\u003cul>\n\u003cli>结构：双包点（A / B ＋中路）或三包点（A / B / C）\u003c/li>\n\u003cli>资源分布：包点、大招充能球\u003c/li>\n\u003cli>地图元素：可破坏物、门、绳索、传送门（部分地图）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>角色 / 武器系统\u003c/strong>\n\u003cul>\n\u003cli>特工职业定位（4 类）\n\u003cul>\n\u003cli>决斗者：主动开枪位（位移、闪光）\u003c/li>\n\u003cli>先锋：破点手（信息、晕眩致盲）\u003c/li>\n\u003cli>控场（烟位）：切割战场（烟雾、减速）\u003c/li>\n\u003cli>哨卫：看家与断后（陷阱、治疗）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>技能类型库\n\u003cul>\n\u003cli>位移 / 传送\u003c/li>\n\u003cli>闪光 / 晕眩 / 致盲\u003c/li>\n\u003cli>烟雾 / 墙体\u003c/li>\n\u003cli>伤害型 / 减速型\u003c/li>\n\u003cli>信息侦察\u003c/li>\n\u003cli>治疗 / 复活\u003c/li>\n\u003cli>特例：召唤武器（Chamber 免费枪）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>武器\n\u003cul>\n\u003cli>类别：手枪 / 冲锋枪 / 霰弹枪 / 步枪 / 狙击枪 / 机枪 / 近战\u003c/li>\n\u003cli>无配件改装：武器性能完全标准化\u003c/li>\n\u003cli>全员同池：武器不设解锁，公平竞技前提\u003c/li>\n\u003cli>差异化维度：价格 / 射速 / 伤害 / 误差模型\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>养成系统（局外）\u003c/strong>\n\u003cul>\n\u003cli>账号等级\u003c/li>\n\u003cli>外观收集：皮肤 / 卡面 / 挂饰 / 喷漆\u003c/li>\n\u003cli>通行证（赛季制）\u003c/li>\n\u003cli>无数值养成：局外投入不改变局内强度\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>经济系统\u003c/strong>\n\u003cul>\n\u003cli>局内经济（回合间）\n\u003cul>\n\u003cli>收入：回合胜负奖励、击杀、下包、连败补偿\u003c/li>\n\u003cli>支出：买枪、买甲、买技能\u003c/li>\n\u003cli>决策：eco / 半起 / 全买（跨回合资源分配）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>局外经济\n\u003cul>\n\u003cli>点券（付费）→ 皮肤 / 通行证\u003c/li>\n\u003cli>王国币（免费）→ 解锁特工、配饰\u003c/li>\n\u003cli>r 点 → 升级皮肤特效\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>匹配与排位\u003c/strong>\n\u003cul>\n\u003cli>段位结构：黑铁 → 赋能（最高段）\u003c/li>\n\u003cli>计分：赢加分 / 输扣分，幅度受局内表现与隐藏分调节\u003c/li>\n\u003cli>赛季：大赛季重置打定位赛，小赛季打一把定位\u003c/li>\n\u003cli>匹配逻辑：MMR 隐藏分\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>社交系统\u003c/strong>\n\u003cul>\n\u003cli>沟通：组队语音 / 局内语音 / 标点轮盘\u003c/li>\n\u003cli>关系：好友 / 战队\u003c/li>\n\u003cli>赛事社交：Premier 五排\u003c/li>\n\u003cli>回放系统\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>商业化系统\u003c/strong>\n\u003cul>\n\u003cli>形态：皮肤外观 / 通行证 / r 点\u003c/li>\n\u003cli>关键判断：cosmetic-only，付费不影响战力\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"2-成长验证循环\">2 成长验证循环\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>循环定性：玩法挑战 → 解锁新特工 → 熟练度（养成）→\n段位验证\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>玩法挑战：竞技模式为主战场\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>对局获得：排位分 / 账号经验 / 通行证经验 /\n王国币\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>转换为：解锁特工、皮肤与特效、段位\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>熟练度沉淀：枪法 / 地图理解 / 经济决策 /\n团队配合\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>验证场景：排位段位 / 战绩数据 / 击杀回放\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>失败缓冲：死斗与靶场练枪、回放复盘、社区学习\u003c/strong>\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"3-产出消耗\">3 产出消耗\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>产出端\u003c/strong>\n\u003cul>\n\u003cli>对局结算：账号与通行证经验、王国币\u003c/li>\n\u003cli>每日 / 每周任务：经验加速\u003c/li>\n\u003cli>通行证等级：外观与货币奖励\u003c/li>\n\u003cli>限时活动：活动通行证形态\u003c/li>\n\u003cli>充值直购：点券；错过的皮肤等每日轮换商店\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>货币与材料\u003c/strong>\n\u003cul>\n\u003cli>免费货币：王国币\u003c/li>\n\u003cli>付费货币：点券\u003c/li>\n\u003cli>特殊代币：r 点\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>消耗端\u003c/strong>\n\u003cul>\n\u003cli>解锁：特工（王国币或点券）\u003c/li>\n\u003cli>外观：武器皮肤（点券）、皮肤特效升级（r 点）\u003c/li>\n\u003cli>配饰：卡面 / 挂饰 / 喷漆（王国币 / 通行证）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>闭环检查\u003c/strong>\n\u003cul>\n\u003cli>通胀点：王国币后期溢出（特工集齐后消耗不足）\u003c/li>\n\u003cli>付费点：r 点几乎无免费产出（仅通行证与偶发活动赠送）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"4-分析层规则--动机--回馈\">4 分析层：规则 × 动机 × 回馈\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>规则：无畏契约是什么博弈\u003c/strong>\n\u003cul>\n\u003cli>定性：零和｜不完美信息｜同时＋序贯混合｜跨回合重复｜团队博弈\u003c/li>\n\u003cli>三层收益结构\n\u003cul>\n\u003cli>队间：零和\n\u003cul>\n\u003cli>唯一胜者，利对方必害己\u003c/li>\n\u003cli>信息策略：隐藏 / 伪装 / 反侦察\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>队内：混合动机博弈（大头共享、边际私有）\n\u003cul>\n\u003cli>主体：共同利益（五人共享胜负）\n\u003cul>\n\u003cli>报点、让经济、补道具因此成立\u003c/li>\n\u003cli>信息在队内是公共品\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>边际：私有收益（表现加分）\n\u003cul>\n\u003cli>作用：给个人贡献定价，抑制搭便车\u003c/li>\n\u003cli>作用：降低单排评分噪声，加速定位真实水平\u003c/li>\n\u003cli>代价：边角刷分（抢人头、保枪保战绩）\u003c/li>\n\u003cli>控制：胜负主导权重\u003c/li>\n\u003cli>控制：综合战斗评分，而非裸 KDA\u003c/li>\n\u003cli>控制：表现权重随段位递减\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>体验层：非零和\n\u003cul>\n\u003cli>胜负零和，体验正和\u003c/li>\n\u003cli>落差由回馈系统买单\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>成因链：规则如何制造博弈\n\u003cul>\n\u003cli>回合结构（半场 12 回合、先取 13 分）→ 跨回合重复博弈\n\u003cul>\n\u003cli>回合内：打点选择 ＝ 同时行动（混合策略）\u003c/li>\n\u003cli>回合内：对枪时机 ＝ 序贯行动（peek 博弈）\u003c/li>\n\u003cli>回合间：经济系统 ＝ 跨期资源分配\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>短 TTK ＋ 回合内不复活 → 死亡代价极高\n\u003cul>\n\u003cli>胜负前移到开枪之前：信息 / 站位 / 道具\u003c/li>\n\u003cli>信息成为硬通货 → 重战术与团队配合\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>动机：博弈结构服务哪类玩家（Bartle）\u003c/strong>\n\u003cul>\n\u003cli>杀手 / 成就型：排位系统 → 更高段位与更高水平对局\u003c/li>\n\u003cli>社交型：好友 / 组队语音 / 社区\u003c/li>\n\u003cli>探索型：道具 lineup 研究、新阵容与战术开发\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>回馈：验证闭环与断层\u003c/strong>\n\u003cul>\n\u003cli>正循环\n\u003cul>\n\u003cli>信息与战术配合 → 更高对枪胜率与更优站位\u003c/li>\n\u003cli>沉淀为熟练度＋团队意识\u003c/li>\n\u003cli>在段位系统中验证 → 循环闭合\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>断层风险：排位环境恶化\n\u003cul>\n\u003cli>行为：代练 / 炸鱼 / 拒绝沟通\n\u003cul>\n\u003cli>定性：对收益规则的理性反应，而非素质问题\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>后果：核心玩家与新手回馈断裂 → 留存风险\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>改进提案\u003c/strong>\n\u003cul>\n\u003cli>原则：想改行为，先改收益结构\u003c/li>\n\u003cli>不沟通：降低沟通成本、给沟通定价、静音玩家同池匹配\u003c/li>\n\u003cli>炸鱼：新号隐藏分快速收敛、匹配隔离\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\n  \r\n","cover":"assets/orbital.webp"};
+const {stills,landscapes,graphs,downloads,reading:readingZH,cover}={"stills":["assets/obj0.webp","assets/obj1.webp","assets/obj2.webp","assets/obj3.webp","assets/obj4.webp","assets/obj5.webp"],"landscapes":["assets/scene0.webp","assets/scene1.webp","assets/scene2.webp"],"graphs":["assets/full-game-server-arch.png","assets/ops-agent-evidence.svg","assets/full-valorant-breakdown.png","assets/full-postplant_Sunset_overview.png","assets/full-postplant_Lotus_overview.png"],"downloads":{"VCT执行层复盘.pdf":"files/VCT执行层复盘.pdf","无畏契约系统拆解.pdf":"files/无畏契约系统拆解.pdf","无畏契约系统拆解.xmind":"files/无畏契约系统拆解.xmind","杨雨霖-简历-合并.pdf":"files/杨雨霖-简历-合并.pdf","杨雨霖-简历-战斗策划.pdf":"files/杨雨霖-简历-战斗策划.pdf","杨雨霖-系统策划-2027届.pdf":"files/杨雨霖-系统策划-2027届.pdf","杨雨霖-技术策划-2027届.pdf":"files/杨雨霖-技术策划-2027届.pdf"},"reading":"\n\u003cblockquote>\n\u003cp>脑图 \u003ccode>无畏契约系统拆解.xmind\u003c/code> 的文字版。\u003c/p>\n\u003c/blockquote>\n\u003ch2 id=\"0-游戏定位\">0 游戏定位\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>游戏名：无畏契约 Valorant\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>子类型：爆破战术 × 英雄射击\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>视角：FPS\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>核心体验：5v5 短 TTK 高压枪战 ＋\n局内经济与技能博弈\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>风格定位：经典爆破融合英雄技能，面向战术竞技与电竞\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>对标竞品：Counter-Strike 2 / CS:GO\u003c/strong>\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"1-系统层级\">1 系统层级\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>核心系统：射击手感 Gunplay\u003c/strong>\n\u003cul>\n\u003cli>射前（瞄准）\n\u003cul>\n\u003cli>瞄准方式\n\u003cul>\n\u003cli>腰射（默认射击方式，自带基准精度，可连发）\u003c/li>\n\u003cli>开镜 ADS\n\u003cul>\n\u003cli>狙击枪：必须开镜\u003c/li>\n\u003cli>步枪：变倍＋收束扩散＋降低射速\u003c/li>\n\u003cli>特例：Bulldog 开镜变三连发点射\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>准星系统\n\u003cul>\n\u003cli>可调参数：内外线长度 / 厚度 / 透明度 / 位移\u003c/li>\n\u003cli>动态误差显示：移动误差 / 开火误差\u003c/li>\n\u003cli>准星代码：导入导出与分享\u003c/li>\n\u003cli>设计意图：把精度反馈的呈现方式交给玩家\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>射中（判定与误差）\n\u003cul>\n\u003cli>判定方式：射线判定 hitscan（无下坠、无飞行时间）\u003c/li>\n\u003cli>射击误差系统\n\u003cul>\n\u003cli>状态误差：移动 / 跳跃中开火 → 误差激增\n\u003cul>\n\u003cli>衍生技巧：急停后立刻恢复精度\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>连发误差：前段弹道固定可压 → 后段左右随机\u003c/li>\n\u003cli>设计意图：否定移动扫射，强制站定点射的交战节奏\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>后坐力：随连发持续时间上升\u003c/li>\n\u003cli>射速：随枪械不同\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>射后（反馈与结算）\n\u003cul>\n\u003cli>命中反馈：击中音效＋受击视觉，克制不喧宾夺主\u003c/li>\n\u003cli>TTK：极短，爆头为主要击杀方式\u003c/li>\n\u003cli>伤害衰减：随距离分段（各枪不同 → 引用武器配置表）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>武器操作\n\u003cul>\n\u003cli>换弹 / 切枪\u003c/li>\n\u003cli>技能释放与射击的衔接切换\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>核心系统：移动\u003c/strong>\n\u003cul>\n\u003cli>基础：移速偏慢、下蹲、跳跃\u003c/li>\n\u003cli>进阶：位移仅来自特工技能（非通用机制）\u003c/li>\n\u003cli>移动与射击耦合\n\u003cul>\n\u003cli>移动射击惩罚极大\u003c/li>\n\u003cli>急停：核心基础功\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>声音规则：跑步有脚步声，走路静音（机动性换信息隐蔽）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>核心系统：生存判定\u003c/strong>\n\u003cul>\n\u003cli>血量：基础 100\u003c/li>\n\u003cli>护甲\n\u003cul>\n\u003cli>类型：轻甲 25 / 重甲 50 / 再生甲（受击后可回充）\u003c/li>\n\u003cli>机制：护甲吸收所受伤害的 66%，耗尽为止\u003c/li>\n\u003cli>有效生命上限：100 ＋ 重甲 ≈ 150\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>部位倍率：头部高倍率（多数枪爆头斩杀）＞ 身体 ＞ 腿部\u003c/li>\n\u003cli>回复与复活：仅来自特定特工技能（治疗 / 复活）\u003c/li>\n\u003cli>回合内死亡默认不复活 → 死亡代价极高\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>玩法模式系统\u003c/strong>\n\u003cul>\n\u003cli>主模式：爆破（竞技 / 非排位）\u003c/li>\n\u003cli>单局结构\n\u003cul>\n\u003cli>回合制：先取 13 分获胜\u003c/li>\n\u003cli>半场 12 回合换边，12:12 进入加时\u003c/li>\n\u003cli>单局时长约 30–40 分钟\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>副模式：死斗 / 团队死斗 / 尖峰冲刺（练枪与轻量入口）\u003c/li>\n\u003cli>赛事模式：Premier 五排联赛\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>地图关卡系统\u003c/strong>\n\u003cul>\n\u003cli>结构：双包点（A / B ＋中路）或三包点（A / B / C）\u003c/li>\n\u003cli>资源分布：包点、大招充能球\u003c/li>\n\u003cli>地图元素：可破坏物、门、绳索、传送门（部分地图）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>角色 / 武器系统\u003c/strong>\n\u003cul>\n\u003cli>特工职业定位（4 类）\n\u003cul>\n\u003cli>决斗者：主动开枪位（位移、闪光）\u003c/li>\n\u003cli>先锋：破点手（信息、晕眩致盲）\u003c/li>\n\u003cli>控场（烟位）：切割战场（烟雾、减速）\u003c/li>\n\u003cli>哨卫：看家与断后（陷阱、治疗）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>技能类型库\n\u003cul>\n\u003cli>位移 / 传送\u003c/li>\n\u003cli>闪光 / 晕眩 / 致盲\u003c/li>\n\u003cli>烟雾 / 墙体\u003c/li>\n\u003cli>伤害型 / 减速型\u003c/li>\n\u003cli>信息侦察\u003c/li>\n\u003cli>治疗 / 复活\u003c/li>\n\u003cli>特例：召唤武器（Chamber 免费枪）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>武器\n\u003cul>\n\u003cli>类别：手枪 / 冲锋枪 / 霰弹枪 / 步枪 / 狙击枪 / 机枪 / 近战\u003c/li>\n\u003cli>无配件改装：武器性能完全标准化\u003c/li>\n\u003cli>全员同池：武器不设解锁，公平竞技前提\u003c/li>\n\u003cli>差异化维度：价格 / 射速 / 伤害 / 误差模型\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>养成系统（局外）\u003c/strong>\n\u003cul>\n\u003cli>账号等级\u003c/li>\n\u003cli>外观收集：皮肤 / 卡面 / 挂饰 / 喷漆\u003c/li>\n\u003cli>通行证（赛季制）\u003c/li>\n\u003cli>无数值养成：局外投入不改变局内强度\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>经济系统\u003c/strong>\n\u003cul>\n\u003cli>局内经济（回合间）\n\u003cul>\n\u003cli>收入：回合胜负奖励、击杀、下包、连败补偿\u003c/li>\n\u003cli>支出：买枪、买甲、买技能\u003c/li>\n\u003cli>决策：eco / 半起 / 全买（跨回合资源分配）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>局外经济\n\u003cul>\n\u003cli>点券（付费）→ 皮肤 / 通行证\u003c/li>\n\u003cli>王国币（免费）→ 解锁特工、配饰\u003c/li>\n\u003cli>r 点 → 升级皮肤特效\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>匹配与排位\u003c/strong>\n\u003cul>\n\u003cli>段位结构：黑铁 → 赋能（最高段）\u003c/li>\n\u003cli>计分：赢加分 / 输扣分，幅度受局内表现与隐藏分调节\u003c/li>\n\u003cli>赛季：大赛季重置打定位赛，小赛季打一把定位\u003c/li>\n\u003cli>匹配逻辑：MMR 隐藏分\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>社交系统\u003c/strong>\n\u003cul>\n\u003cli>沟通：组队语音 / 局内语音 / 标点轮盘\u003c/li>\n\u003cli>关系：好友 / 战队\u003c/li>\n\u003cli>赛事社交：Premier 五排\u003c/li>\n\u003cli>回放系统\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>商业化系统\u003c/strong>\n\u003cul>\n\u003cli>形态：皮肤外观 / 通行证 / r 点\u003c/li>\n\u003cli>关键判断：cosmetic-only，付费不影响战力\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"2-成长验证循环\">2 成长验证循环\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>循环定性：玩法挑战 → 解锁新特工 → 熟练度（养成）→\n段位验证\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>玩法挑战：竞技模式为主战场\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>对局获得：排位分 / 账号经验 / 通行证经验 /\n王国币\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>转换为：解锁特工、皮肤与特效、段位\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>熟练度沉淀：枪法 / 地图理解 / 经济决策 /\n团队配合\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>验证场景：排位段位 / 战绩数据 / 击杀回放\u003c/strong>\u003c/li>\n\u003cli>\u003cstrong>失败缓冲：死斗与靶场练枪、回放复盘、社区学习\u003c/strong>\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"3-产出消耗\">3 产出消耗\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>产出端\u003c/strong>\n\u003cul>\n\u003cli>对局结算：账号与通行证经验、王国币\u003c/li>\n\u003cli>每日 / 每周任务：经验加速\u003c/li>\n\u003cli>通行证等级：外观与货币奖励\u003c/li>\n\u003cli>限时活动：活动通行证形态\u003c/li>\n\u003cli>充值直购：点券；错过的皮肤等每日轮换商店\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>货币与材料\u003c/strong>\n\u003cul>\n\u003cli>免费货币：王国币\u003c/li>\n\u003cli>付费货币：点券\u003c/li>\n\u003cli>特殊代币：r 点\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>消耗端\u003c/strong>\n\u003cul>\n\u003cli>解锁：特工（王国币或点券）\u003c/li>\n\u003cli>外观：武器皮肤（点券）、皮肤特效升级（r 点）\u003c/li>\n\u003cli>配饰：卡面 / 挂饰 / 喷漆（王国币 / 通行证）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>闭环检查\u003c/strong>\n\u003cul>\n\u003cli>通胀点：王国币后期溢出（特工集齐后消耗不足）\u003c/li>\n\u003cli>付费点：r 点几乎无免费产出（仅通行证与偶发活动赠送）\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"4-分析层规则--动机--回馈\">4 分析层：规则 × 动机 × 回馈\u003c/h2>\n\u003cul>\n\u003cli>\u003cstrong>规则：无畏契约是什么博弈\u003c/strong>\n\u003cul>\n\u003cli>定性：零和｜不完美信息｜同时＋序贯混合｜跨回合重复｜团队博弈\u003c/li>\n\u003cli>三层收益结构\n\u003cul>\n\u003cli>队间：零和\n\u003cul>\n\u003cli>唯一胜者，利对方必害己\u003c/li>\n\u003cli>信息策略：隐藏 / 伪装 / 反侦察\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>队内：混合动机博弈（大头共享、边际私有）\n\u003cul>\n\u003cli>主体：共同利益（五人共享胜负）\n\u003cul>\n\u003cli>报点、让经济、补道具因此成立\u003c/li>\n\u003cli>信息在队内是公共品\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>边际：私有收益（表现加分）\n\u003cul>\n\u003cli>作用：给个人贡献定价，抑制搭便车\u003c/li>\n\u003cli>作用：降低单排评分噪声，加速定位真实水平\u003c/li>\n\u003cli>代价：边角刷分（抢人头、保枪保战绩）\u003c/li>\n\u003cli>控制：胜负主导权重\u003c/li>\n\u003cli>控制：综合战斗评分，而非裸 KDA\u003c/li>\n\u003cli>控制：表现权重随段位递减\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>体验层：非零和\n\u003cul>\n\u003cli>胜负零和，体验正和\u003c/li>\n\u003cli>落差由回馈系统买单\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>成因链：规则如何制造博弈\n\u003cul>\n\u003cli>回合结构（半场 12 回合、先取 13 分）→ 跨回合重复博弈\n\u003cul>\n\u003cli>回合内：打点选择 ＝ 同时行动（混合策略）\u003c/li>\n\u003cli>回合内：对枪时机 ＝ 序贯行动（peek 博弈）\u003c/li>\n\u003cli>回合间：经济系统 ＝ 跨期资源分配\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>短 TTK ＋ 回合内不复活 → 死亡代价极高\n\u003cul>\n\u003cli>胜负前移到开枪之前：信息 / 站位 / 道具\u003c/li>\n\u003cli>信息成为硬通货 → 重战术与团队配合\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>动机：博弈结构服务哪类玩家（Bartle）\u003c/strong>\n\u003cul>\n\u003cli>杀手 / 成就型：排位系统 → 更高段位与更高水平对局\u003c/li>\n\u003cli>社交型：好友 / 组队语音 / 社区\u003c/li>\n\u003cli>探索型：道具 lineup 研究、新阵容与战术开发\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>回馈：验证闭环与断层\u003c/strong>\n\u003cul>\n\u003cli>正循环\n\u003cul>\n\u003cli>信息与战术配合 → 更高对枪胜率与更优站位\u003c/li>\n\u003cli>沉淀为熟练度＋团队意识\u003c/li>\n\u003cli>在段位系统中验证 → 循环闭合\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>断层风险：排位环境恶化\n\u003cul>\n\u003cli>行为：代练 / 炸鱼 / 拒绝沟通\n\u003cul>\n\u003cli>定性：对收益规则的理性反应，而非素质问题\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>后果：核心玩家与新手回馈断裂 → 留存风险\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\u003c/li>\n\u003cli>\u003cstrong>改进提案\u003c/strong>\n\u003cul>\n\u003cli>原则：想改行为，先改收益结构\u003c/li>\n\u003cli>不沟通：降低沟通成本、给沟通定价、静音玩家同池匹配\u003c/li>\n\u003cli>炸鱼：新号隐藏分快速收敛、匹配隔离\u003c/li>\n\u003c/ul>\u003c/li>\n\u003c/ul>\n  \r\n","cover":"assets/orbital.webp"};
+const reading=siteEN ? `<blockquote><p>How the design of VALORANT links split-second decisions to long-term progression. The original mind map and its source files are in Chinese.</p></blockquote>
+<h2>0. Game concept</h2>
+<p>VALORANT combines five-a-side tactical shooting with character abilities. The short time to kill makes aim, information and positioning matter before a player fires. Compared with Counter-Strike, the choice of agents also changes how a team can enter a site, gather information and protect a flank.</p>
+<h2>1. How the systems interact</h2>
+<ul>
+<li><strong>Before the shot.</strong> Hip fire is the default. Scopes change magnification and rifle handling. The Bulldog switches to bursts when aiming down sights. Adjustable crosshairs expose movement and firing error, and players can share the settings as a code.</li>
+<li><strong>During the shot.</strong> Hitscan weapons resolve a shot immediately. Moving and jumping increase spread. Early recoil is easier to compensate for than a long spray. Together these rules reward stopping before firing and taking short bursts.</li>
+<li><strong>After the shot.</strong> Sound and visual cues confirm hits. Damage varies with range and hit location. Reloading, switching weapons or returning from an ability creates a window in which a player cannot shoot.</li>
+<li><strong>Movement and sound.</strong> Running gives away position. Walking trades speed for concealment. Crouching and jumping are universal, while special movement depends on the agent.</li>
+<li><strong>Survival.</strong> Players start with 100 health. Light and heavy shields add 25 and 50 points respectively. Shields absorb roughly two thirds of incoming damage while they last. Regen shields can recharge. Healing and resurrection depend on particular abilities. Losing a teammate usually changes the rest of the round.</li>
+<li><strong>Match structure.</strong> In regulation, teams switch sides after 12 rounds and play to 13 wins. A 12–12 tie triggers overtime in competitive play. Deathmatch, Team Deathmatch and Spike Rush offer shorter ways to practise. Premier offers organised team play.</li>
+<li><strong>Maps.</strong> Two- and three-site layouts, middle lanes, ultimate orbs, doors, ropes, breakable objects and teleporters give teams different ways to control space and timing.</li>
+<li><strong>Roles.</strong> Duelists initiate fights, initiators gather information and disrupt defenders, controllers block vision, and sentinels secure sites or flanks. Teams combine movement, smokes, walls, flashes, traps, damage, reconnaissance and healing.</li>
+<li><strong>Weapons.</strong> Pistols, SMGs, shotguns, rifles, sniper rifles, machine guns and melee weapons share a standard set of stats. Price, rate of fire, damage and spread shape purchases. Some agents also summon weapons.</li>
+<li><strong>Match economy.</strong> Round results, kills, plants and loss bonuses fund weapons, shields and abilities. Saving, buying selectively and buying together distribute resources across rounds.</li>
+<li><strong>Beyond a match.</strong> Hidden matchmaking ratings, ranked results and placement matches help group players. Friends, team voice, pings and replays support coordination and learning. Account levels, cosmetics and the battle pass reward continued play without increasing weapon power.</li>
+</ul>
+<h2>2. Progression and feedback</h2>
+<p>Competitive matches test aim, map knowledge, economy decisions and teamwork. Players earn rank changes, account and battle pass experience, and Kingdom Credits. Unlocking another agent changes what they can practise next. Ranked results, performance data and replays help test whether that practice worked.</p>
+<p>After a loss, the range and deathmatch isolate mechanical skills. Reviewing footage with teammates can reveal a decision the scoreboard misses.</p>
+<h2>3. Currency and spending</h2>
+<ul><li><strong>Sources.</strong> Matches grant experience and Kingdom Credits. Daily and weekly tasks accelerate progress. Battle passes and events offer rewards. Players can purchase VALORANT Points.</li>
+<li><strong>Uses.</strong> Players spend credits or points on agents, points on skins and passes, and Radianite Points on cosmetic upgrades. Cards, buddies and sprays also give players reasons to return to the store.</li>
+<li><strong>Pressure points.</strong> Free currency loses some of its purpose once the roster is complete. Radianite has relatively few free sources. Both affect how appealing the next reward feels.</li></ul>
+<h2>4. Rules, incentives and feedback</h2>
+<p>Each round combines hidden information with simultaneous choices about sites and sequential choices about peeking. The short time to kill and limited revival make information, positioning and utility especially valuable. A purchase now can change the odds several rounds later.</p>
+<p>Opponents compete for the same win. Teammates share that result but can earn different individual ratings. Calling out a position, buying a rifle for someone else or using utility to help an entry creates shared value. Individual credit can discourage free riding, yet it can also reward chasing kills or protecting a score by saving a weapon.</p>
+<p>I would give the match result the most weight, recognise contributions beyond raw kill counts and reduce the influence of individual statistics at higher ranks. This matters to players who care about rank, players who want to cooperate with friends and players who experiment with new lineups and team compositions.</p>
+<p>When teamwork improves positions and duels, ranked results can reinforce useful habits. Boosting, smurfing and silence break that connection. To test alternatives, I would lower the cost of sharing information, experiment with matching players by communication preferences and help new accounts reach an appropriate skill bracket faster.</p>
+` : readingZH;
+const graduateCV="Yulin_Yang_Graduate_Software_Engineer_HK.pdf";
+downloads[graduateCV]="files/"+graduateCV;
+if(siteEN) graphs[0]="assets/game-server-en.svg";
+if(siteEN) graphs[1]="assets/ops-agent-evidence-en.svg";
+
 
 // machines.js
 // Hand-built equipment for the three disciplines. Y is up. Each module can travel independently.
@@ -458,7 +506,7 @@ function initViewer(){
   prepared=false;container.classList.add('flat');still.src=stills[2*cur+Number(open)];
   canvas.hidden=true;still.hidden=false;
   document.querySelector('#restore').hidden=true;
-  document.querySelector('#gesture').textContent='模型预览'
+  document.querySelector('#gesture').textContent=localise('模型预览', "Model preview")
  }
  function init(){
   const opts={alpha:true,antialias:true,powerPreference:'low-power'};
@@ -476,7 +524,7 @@ function initViewer(){
   root=group(scene);
   prepared=true;
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
-  canvas.addEventListener('webglcontextrestored',()=>{container.classList.remove('flat');still.hidden=true;canvas.hidden=false;document.querySelector('#restore').hidden=false;document.querySelector('#gesture').textContent='拖动旋转';prepared=true;set(cur,true);resize()});
+  canvas.addEventListener('webglcontextrestored',()=>{container.classList.remove('flat');still.hidden=true;canvas.hidden=false;document.querySelector('#restore').hidden=false;document.querySelector('#gesture').textContent=localise('拖动旋转', "Drag to rotate");prepared=true;set(cur,true);resize()});
  }
  function setup(i){
   if(models[i])return;
@@ -823,7 +871,7 @@ function newWorldViewer(){
   torch.shadow.mapSize.set(1536,1536);torch.shadow.normalBias=.014;torch.shadow.bias=-.0002;scene.add(torch);
   const rimLight=new T.DirectionalLight(0xd9e7ff,2.09);rimLight.position.set(5.8,4.375,-8);scene.add(rimLight);
   view=group(scene);spin=group(view);spin.position.y=-1.398;
-  canvas.setAttribute('aria-label','三维工作台，拖动旋转');
+  canvas.setAttribute('aria-label',localise('三维工作台，拖动旋转', "3D workbench. Drag to rotate."));
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();staticView()});
   canvas.addEventListener('webglcontextrestored',()=>{if($('#scape'))mount(id)})
  }
@@ -861,7 +909,7 @@ function newWorldViewer(){
  function request(){if(active&&!frame)frame=requestAnimationFrame(loop)}
  function staticView(){
   stop();const slot=$('#scape');if(!slot)return;
-  slot.innerHTML='<img class="backup" src="'+landscapes[id]+'" alt="'+labs[id].title+'场景"/>';$('.camera').hidden=true;
+  slot.innerHTML='<img class="backup" src="'+landscapes[id]+'" alt="'+labs[id].title+`${localise("场景", " scene")}"/>`;$('.camera').hidden=true;
  }
  function reset(immediate=false){
   [goal,now]=presets[id];zto=1;az=goal+(az-goal+3*pi)%(2*pi)-pi;
@@ -884,7 +932,7 @@ function newWorldViewer(){
   }catch(e){console.warn('Scene projection:',e.message);staticView()}
  }
  function syncPause(){
-  const b=$('#pauseLab');if(!b)return;b.hidden=id===2;b.title=playing?'暂停场景动画':'播放场景动画';b.setAttribute('aria-label',b.title);b.innerHTML=playing?'<svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg>':ico('run')
+  const b=$('#pauseLab');if(!b)return;b.hidden=id===2;b.title=playing?localise('暂停场景动画', "Pause animation"):localise('播放场景动画', "Play animation");b.setAttribute('aria-label',b.title);b.innerHTML=playing?'<svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg>':ico('run')
  }
  canvas.onpointerdown=e=>{if(e.button===0&&!drag){drag=[e.pointerId,e.clientX,e.clientY,goal,now];canvas.setPointerCapture(e.pointerId)}};
  canvas.onpointermove=e=>{
@@ -914,9 +962,9 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const ico=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const gh='https://github.com/Anthonyz5527083/';
 const chapters=[
- {name:'工程开发',en:'ENGINEERING',title:['GAME','SERVER'],id:0,model:'服务端机箱',tag:'Go 游戏服务端',desc:'为 2–8 人房间实现 20 Hz 权威同步。客户端只提交移动方向，服务端每 50 毫秒推进模拟并广播快照。',keys:['网关接入','房间管理','模拟同步']},
- {name:'射击策划',en:'SHOOTER DESIGN',title:['VCT','REVIEW'],id:5,model:'回放终端',tag:'VCT 职业比赛复盘',wip:true,desc:'有了人数优势，为什么还会丢掉回合？从 109 个回合中挑出 26 个被翻盘的样本，对照位置图和录像找原因。',keys:['录像回看','回合标记','数据记录']},
- {name:'战斗策划',en:'COMBAT DESIGN',title:['INPUT','LAB'],id:6,model:'输入控制器',tag:'战斗手感优化',wip:true,desc:'攻击快结束时按下闪避，能接上吗？用两组角色对照输入缓存，再试试不同延迟下的动作反馈。',keys:['输入缓存','动作衔接','反馈时机']}
+ {name:localise('工程开发', "Engineering"),en:'ENGINEERING',title:['GAME','SERVER'],id:0,model:localise('服务端机箱', "Server chassis"),tag:localise('Go 游戏服务端', "Go game server"),desc:localise('为 2–8 人房间实现 20 Hz 权威同步。客户端只提交移动方向，服务端每 50 毫秒推进模拟并广播快照。', "The server runs a 20 Hz simulation for rooms of 2–8 players. Clients send only movement directions. Every 50 ms, the server sends everyone the same snapshot."),keys:[localise('网关接入', "Gateway"),localise('房间管理', "Rooms"),localise('模拟同步', "Simulation")]},
+ {name:localise('射击策划', "FPS design"),en:'SHOOTER DESIGN',title:['VCT','REVIEW'],id:5,model:localise('回放终端', "Replay console"),tag:localise('VCT 职业比赛复盘', "VCT match review"),wip:true,desc:localise('有了人数优势，为什么还会丢掉回合？从 109 个回合中挑出 26 个被翻盘的样本，对照位置图和录像找原因。', "How do teams lose a round with a player advantage? I isolated 26 reversals in 109 rounds and compared player positions with video footage."),keys:[localise('录像回看', "Replay"),localise('回合标记', "Round tags"),localise('数据记录', "Data")]},
+ {name:localise('战斗策划', "Combat"),en:'COMBAT DESIGN',title:['INPUT','LAB'],id:6,model:localise('输入控制器', "Input controller"),tag:localise('战斗手感优化', "Combat timing"),wip:true,desc:localise('攻击快结束时按下闪避，能接上吗？用两组角色对照输入缓存，再试试不同延迟下的动作反馈。', "Can a player dodge just before an attack ends? Compare two input buffers side by side, then change the delay to see how quickly the action feels responsive."),keys:[localise('输入缓存', "Input buffer"),localise('动作衔接', "Transitions"),localise('反馈时机', "Feedback")]}
 ];
 function chart(){
  let ticks='',traces='';
@@ -943,17 +991,17 @@ $('.tabs').innerHTML=chapters.map((c,i)=>'<button class="tab" data-tab="'+i+'">'
 function choose(n,first=false){
  current=(n+3)%3;const v=chapters[current];
  $('.stage').dataset.view=current;
- $('#copy').innerHTML='<div class="eyebrow"><i class="stripe"></i>'+v.name+'<small>'+v.en+'</small></div><h1 lang="en"><span>'+v.title[0]+'</span><span>'+v.title[1]+'<em></em></span></h1><h2>'+v.tag+(v.wip?'<b>进行中</b>':'')+'</h2><p>'+v.desc+'</p>';
+ $('#copy').innerHTML='<div class="eyebrow"><i class="stripe"></i>'+v.name+'<small>'+v.en+'</small></div><h1 lang="en"><span>'+v.title[0]+'</span><span>'+v.title[1]+'<em></em></span></h1><h2>'+v.tag+(v.wip?`<b>${localise("进行中", "In progress")}</b>`:'')+'</h2><p>'+v.desc+'</p>';
  if(!first&&!stillMode())$('#copy').animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:315,easing:'ease-out'});
  $('#enter').dataset.scene=current;
  $('#count').textContent=$('.bignum').textContent=two(current);
  $$('.tab').forEach((b,i)=>b.setAttribute('aria-pressed',i===current));
- $('#machine').setAttribute('aria-label',v.model+'，可拖动旋转');
- $('#still').alt=v.model+'的静态视图';
+ $('#machine').setAttribute('aria-label',v.model+localise('，可拖动旋转', ", drag to rotate"));
+ $('#still').alt=v.model+localise('的静态视图', " preview");
  if(!first)viewer.set(current);unpacked=false;paintSplit()
 }
 function paintSplit(){
- $('#explode').setAttribute('aria-pressed',unpacked);$('#explode span').textContent=unpacked?'合拢模型':'拆解模型';
+ $('#explode').setAttribute('aria-pressed',unpacked);$('#explode span').textContent=unpacked?localise('合拢模型', "Reassemble"):localise('拆解模型', "Explode view");
  $('#keys').innerHTML=unpacked?chapters[current].keys.map((s,i)=>'<button data-layer="'+i+'" class="key"><i>'+two(i)+'</i><span>'+s+'</span></button>').join(''):'';
 }
 choose(0,true);
@@ -961,37 +1009,37 @@ $('#explode').onclick=()=>{unpacked=!unpacked;viewer.separate(unpacked);paintSpl
 $('#restore').onclick=()=>viewer.reset();
 const fs=$('#fullscreen');fs.hidden=!document.fullscreenEnabled;
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};
-document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;fs.innerHTML=ico(active?'compress':'expand');fs.setAttribute('aria-label',fs.title=active?'退出全屏':'全屏')});
+document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;fs.innerHTML=ico(active?'compress':'expand');fs.setAttribute('aria-label',fs.title=active?localise('退出全屏', "Exit full screen"):localise('全屏', "Full screen"))});
 
 const docs=[
- ['Go 游戏服务端','Go · TCP · Protobuf','game-server','客户端每次只上报移动方向，服务端每 50 毫秒计算一次房间状态，向所有人广播同一份快照。',[
- ['网关接入','网关处理 TCP 连接和 Protobuf 消息，通过 Redis 保存登录会话。'],
- ['房间管理','大厅负责分配房间，每间容纳 2–8 人。满员时，一帧完整快照约 149 字节。'],
- ['模拟同步','用机器人模拟 6,000 个连接时，快照间隔的 P99 为 51.9 毫秒。继续增加到 8,000–10,000 个连接，尾延迟开始明显上升。']
- ],[['查看源码',gh+'game-server']],[[0,'服务端架构图']]],
- ['ops-agent','Go · client-go · DeepSeek','ops-agent','我用 Go 写了一个只读排障 Agent。指定一个 Pod，它会查状态、事件和日志，在结论旁标出引用的原文。可以在网页里回看，也能把现场录下来离线重跑。',[
- ['同名 Pod，两个实例','我在 K3s 里给 Pod 加了一个 init 容器，让它挂载不存在的 ConfigMap。容器卡在 PodInitializing，日志还是空的。Agent 从 FailedMount 事件里找到了缺失的 app-config。'],
- ['怎么排除旧告警','修好配置后，我删掉 Pod，用原来的名字重建。按名称查，旧告警还在。我改用 client-go 按 UID 过滤事件，读完日志再核对一次 UID，防止把两个实例的证据放在一起。']
- ],[['查看源码',gh+'ops-agent'],['取证基准',gh+'ops-agent/blob/main/docs/bench-clientgo.md'],['模型评测',gh+'ops-agent/blob/main/docs/EXPERIMENT.md']],[[1,'K3s 挂载故障与取证流程']]],
- ['跨境自建服','网络 · 《幻兽帕鲁》','relay','从悉尼连接广州的服务器时，我把“卡顿”拆成链路丢包、状态同步突发和服务器帧率波动，分别验证。',[
- ['直连与中转','在这次测试中，经香港中转后，往返延迟从 382 毫秒降至 130–175 毫秒，丢包率从 12% 降至 0%。']
- ],[['项目仓库',gh+'cross-border-game-relay']]],
- ['角色校正评分','Python · 进行中','rating','怎样比较承担不同职责的选手？计划控制角色、地图、攻防方和对手强度，估计选手表现比预期高出多少。',[
- ['当前进度','数据解析已经跑通并完成自洽性检查。大规模采集和建模仍在计划中。']
- ],[['项目仓库',gh+'valorant-role-adjusted-rating']]],
- ['《无畏契约》系统拆解','系统设计 · 脑图与文档','breakdown','从一局里的决策延伸到长期成长，分析设计规则如何影响玩家的行为。',[
- ['队内协作','个人评分可以体现贡献，也可能改变队友之间的利益关系。我从团队输赢和个人表现的权重入手，讨论两者怎样平衡。'],
- ['版本回看','将 2026 年 7 月的拆解与 13.06 版本更新对照，回看英雄成长和表现评分两个方向。']
- ],[],[[2,'系统拆解脑图']]],
- ['VCT 职业比赛复盘','Python · 进行中','vct','对照中国战队上海冠军赛首轮输掉的 6 张地图，共 109 个回合，分析人数优势如何转化为回合胜利。',[
- ['录像回看','先筛选出 26 个取得人数优势却被翻盘的回合。进攻和防守各 13 个，逐回合对照录像。'],
- ['回合标记','每个回合用卡片记录双方经济、攻防方和结束方式。配合标签只记录录像中能看到的现象。'],
- ['数据记录','在这批样本里，中方拿到人数优势后赢下 30/56 个回合，对手赢下 77/87 个。两组分母不同，结论限于所选地图。']
- ],[],[[3,'Sunset 站位对照'],[4,'Lotus 站位对照']]],
- ['战斗手感优化','可玩网页原型 · UE5 实测待完成','ue5-feel','挥刀还差 50 毫秒收招，这时按下闪避，玩家会期待什么？把同一次按键交给两组角色，一组立即丢弃过早输入，另一组允许短暂保留。可以亲自操作，也可以拖动时间轴，复现差异。',[
- ['输入缓存','攻击持续 500 毫秒。A 组关闭缓存，B 组可选 0 至 200 毫秒。默认在第 450 毫秒按下，A 组留在原地，B 组在第 500 毫秒后撤。'],
- ['动作衔接','按 J 攻击，再按 K 闪避。只记录每轮第一次按下，松开不撤销。把窗口设成 50 毫秒，在第 449 和 450 毫秒各试一次，就能看出判定边界。'],
- ['反馈时机','按了却没闪和闪得太晚是两种体验。另一个输入实验台固定按键规则，只改变机械臂响应前的额外等待时间。']
+ [localise('Go 游戏服务端', "Go game server"),'Go · TCP · Protobuf','game-server',localise('客户端每次只上报移动方向，服务端每 50 毫秒计算一次房间状态，向所有人广播同一份快照。', "Clients send movement directions. The server computes the room state every 50 ms and broadcasts the same snapshot to everyone."),[
+ [localise('网关接入', "Gateway"),localise('网关处理 TCP 连接和 Protobuf 消息，通过 Redis 保存登录会话。', "The gateway handles TCP connections and Protobuf messages. Redis stores login sessions.")],
+ [localise('房间管理', "Rooms"),localise('大厅负责分配房间，每间容纳 2–8 人。满员时，一帧完整快照约 149 字节。', "The lobby assigns 2–8 players to each room. A snapshot for a full room takes about 149 bytes.")],
+ [localise('模拟同步', "Simulation"),localise('用机器人模拟 6,000 个连接时，快照间隔的 P99 为 51.9 毫秒。继续增加到 8,000–10,000 个连接，尾延迟开始明显上升。', "With 6,000 simulated connections, the p99 interval between snapshots was 51.9 ms. Tail latency rose noticeably at 8,000–10,000 connections.")]
+ ],[[localise('查看源码', "Source code"),gh+'game-server']],[[0,localise('服务端架构图', "Server architecture")]]],
+ [localise('ops-agent','Kubernetes Ops Agent'),'Go · client-go · DeepSeek','ops-agent',localise('我用 Go 写了一个只读排障 Agent。指定一个 Pod，它会查状态、事件和日志，在结论旁标出引用的原文。可以在网页里回看，也能把现场录下来离线重跑。', "I built a read-only Go agent that inspects a Kubernetes pod’s status, events and logs. Each finding links back to the source lines. I can review a session in the browser or replay it offline."),[
+ [localise('同名 Pod，两个实例', "One name, two pods"),localise('我在 K3s 里给 Pod 加了一个 init 容器，让它挂载不存在的 ConfigMap。容器卡在 PodInitializing，日志还是空的。Agent 从 FailedMount 事件里找到了缺失的 app-config。', "I had an init container mount a missing ConfigMap in K3s. The pod stayed in PodInitializing with no logs. The agent traced the problem to a FailedMount event naming the missing app-config.")],
+ [localise('怎么排除旧告警', "Filtering stale events"),localise('修好配置后，我删掉 Pod，用原来的名字重建。按名称查，旧告警还在。我改用 client-go 按 UID 过滤事件，读完日志再核对一次 UID，防止把两个实例的证据放在一起。', "After fixing the configuration, I recreated the pod under the same name. A name-based query still returned old warnings. I used client-go to filter events by pod UID and checked it again after reading logs.")]
+ ],[[localise('查看源码', "Source code"),gh+'ops-agent'],[localise('取证基准', "Benchmark"),gh+'ops-agent/blob/main/docs/bench-clientgo.md'],[localise('模型评测', "Model evaluation"),gh+'ops-agent/blob/main/docs/EXPERIMENT.md']],[[1,localise('K3s 挂载故障与取证流程', "K3s mount failure and evidence collection")]]],
+ [localise('跨境自建服', "Game server relay"),localise('网络 · 《幻兽帕鲁》', "Networking · Palworld"),'relay',localise('从悉尼连接广州的服务器时，我把“卡顿”拆成链路丢包、状态同步突发和服务器帧率波动，分别验证。', "Players in Sydney reported lag on a server in Guangzhou. I tested packet loss, bursts of state updates and server frame rate fluctuations separately."),[
+ [localise('直连与中转', "Direct vs. relay"),localise('在这次测试中，经香港中转后，往返延迟从 382 毫秒降至 130–175 毫秒，丢包率从 12% 降至 0%。', "In this test, routing traffic through Hong Kong cut round-trip time from 382 ms to 130–175 ms. Packet loss fell from 12% to zero.")]
+ ],[[localise('项目仓库', "Repository"),gh+'cross-border-game-relay']]],
+ [localise('角色校正评分', "Role-adjusted ratings"),localise('Python · 进行中', "Python · In progress"),'rating',localise('怎样比较承担不同职责的选手？计划控制角色、地图、攻防方和对手强度，估计选手表现比预期高出多少。', "How do you compare players with different responsibilities? I plan to estimate performance relative to expectations for each agent, map, side and opponent."),[
+ [localise('当前进度', "Progress"),localise('数据解析已经跑通并完成自洽性检查。大规模采集和建模仍在计划中。', "The parser runs and passes internal consistency checks. Large-scale data collection and modelling are next.")]
+ ],[[localise('项目仓库', "Repository"),gh+'valorant-role-adjusted-rating']]],
+ [localise('《无畏契约》系统拆解', "VALORANT systems"),localise('系统设计 · 脑图与文档', "System design · Analysis"),'breakdown',localise('从一局里的决策延伸到长期成长，分析设计规则如何影响玩家的行为。', "I traced how the rules shape players’ choices, from split-second decisions within a round to long-term progression."),[
+ [localise('队内协作', "Team incentives"),localise('个人评分可以体现贡献，也可能改变队友之间的利益关系。我从团队输赢和个人表现的权重入手，讨论两者怎样平衡。', "Personal scores can recognise individual contributions and change how teammates cooperate. I looked at how the weight of individual performance affects the incentive to win as a team.")],
+ [localise('版本回看', "Patch review"),localise('将 2026 年 7 月的拆解与 13.06 版本更新对照，回看英雄成长和表现评分两个方向。', "I revisited the July 2026 analysis after patch 13.06, focusing on agent progression and performance ratings.")]
+ ],[],[[2,localise('系统拆解脑图', "System map (ZH)")]]],
+ [localise('VCT 职业比赛复盘', "VCT match review"),localise('Python · 进行中', "Python · In progress"),'vct',localise('对照中国战队上海冠军赛首轮输掉的 6 张地图，共 109 个回合，分析人数优势如何转化为回合胜利。', "I reviewed 109 rounds across six maps that Chinese teams lost in the opening round of Champions Shanghai. I measured how often each side converted a player advantage into a win."),[
+ [localise('录像回看', "Replay"),localise('先筛选出 26 个取得人数优势却被翻盘的回合。进攻和防守各 13 个，逐回合对照录像。', "I isolated 26 rounds where a Chinese team gained a player advantage and still lost. I reviewed footage for all 13 attacking and 13 defending rounds.")],
+ [localise('回合标记', "Round tags"),localise('每个回合用卡片记录双方经济、攻防方和结束方式。配合标签只记录录像中能看到的现象。', "Each round card records the economy, side and outcome. I tagged coordination only when I could see it in the footage.")],
+ [localise('数据记录', "Data"),localise('在这批样本里，中方拿到人数优势后赢下 30/56 个回合，对手赢下 77/87 个。两组分母不同，结论限于所选地图。', "Chinese teams won 30 of the 56 rounds in which they had a player advantage. Opponents won 77 of 87. The denominators differ, and the results apply only to these maps.")]
+ ],[],[[3,localise('Sunset 站位对照', "Sunset positions (ZH)")],[4,localise('Lotus 站位对照', "Lotus positions (ZH)")]]],
+ [localise('战斗手感优化', "Combat timing"),localise('可玩网页原型 · UE5 实测待完成', "Browser prototype · UE5 testing pending"),'ue5-feel',localise('挥刀还差 50 毫秒收招，这时按下闪避，玩家会期待什么？把同一次按键交给两组角色，一组立即丢弃过早输入，另一组允许短暂保留。可以亲自操作，也可以拖动时间轴，复现差异。', "What should happen when you press dodge 50 ms before a sword swing ends? One character drops the early input, while the other can hold it briefly. Try both with the keyboard or scrub the timeline."),[
+ [localise('输入缓存', "Input buffer"),localise('攻击持续 500 毫秒。A 组关闭缓存，B 组可选 0 至 200 毫秒。默认在第 450 毫秒按下，A 组留在原地，B 组在第 500 毫秒后撤。', "An attack lasts 500 ms. A has no buffer. B can store an input for 0–200 ms. At the default setting, pressing dodge at 450 ms leaves A in place while B dodges at 500 ms.")],
+ [localise('动作衔接', "Transitions"),localise('按 J 攻击，再按 K 闪避。只记录每轮第一次按下，松开不撤销。把窗口设成 50 毫秒，在第 449 和 450 毫秒各试一次，就能看出判定边界。', "Press J to attack and K to dodge. Only the first press counts, even if you release the key. With a 50 ms buffer, try 449 ms and 450 ms to find the boundary.")],
+ [localise('反馈时机', "Feedback"),localise('按了却没闪和闪得太晚是两种体验。另一个输入实验台固定按键规则，只改变机械臂响应前的额外等待时间。', "A missed dodge and a late dodge feel different. The latency lab holds the input rules constant and changes the delay before the robotic arm moves.")]
  ],[]]
 ];
 const ext=(txt,url,cls='link')=>'<a class="'+cls+'" href="'+url+'" target="_blank" rel="noopener">'+txt+ico('external')+'</a>';
@@ -1021,9 +1069,9 @@ vp.onlostpointercapture=()=>{grab=null};
 
 // station.js
 const labs=[
- {en:'SERVER ROOM',title:'同步机房',caption:'负载升高后，快照还能按时到达吗？',desc:'同一台机器运行容器和压测机器人。每档预热 5 秒，测量 15 秒，各跑一次。数据用于观察趋势。'},
- {en:'REVIEW DESK',title:'回合复盘室',caption:'领先几人时，胜率差距最明显？',desc:'样本来自中方输掉的 6 张地图，共 109 个回合。双方都曾在同一回合领先，因此两组样本不互斥。'},
- {en:'INPUT LAB',title:'输入实验台',caption:'同一个按键，延迟多少才感觉得到？',desc:'浏览器模拟额外等待时间。设备、显示刷新和浏览器调度都会影响体验。UE5 实测待补充。'}
+ {en:'SERVER ROOM',title:localise('同步机房', "Server room"),caption:localise('负载升高后，快照还能按时到达吗？', "Do snapshots arrive on time under load?"),desc:localise('同一台机器运行容器和压测机器人。每档预热 5 秒，测量 15 秒，各跑一次。数据用于观察趋势。', "The server and bots shared a host. Each load ran once, with a 5 s warm-up and 15 s of measurement. Use these results to compare trends.")},
+ {en:'REVIEW DESK',title:localise('回合复盘室', "Replay desk"),caption:localise('领先几人时，胜率差距最明显？', "When does the win rate gap peak?"),desc:localise('样本来自中方输掉的 6 张地图，共 109 个回合。双方都曾在同一回合领先，因此两组样本不互斥。', "The sample covers 109 rounds on six maps lost by Chinese teams. Both sides can lead at different times in the same round.")},
+ {en:'INPUT LAB',title:localise('输入实验台', "Input lab"),caption:localise('同一个按键，延迟多少才感觉得到？', "How much delay can you feel?"),desc:localise('浏览器模拟额外等待时间。设备、显示刷新和浏览器调度都会影响体验。UE5 实测待补充。', "This browser demo adds a delay. Hardware, refresh rate and browser scheduling also affect timing. UE5 tests are still pending.")}
 ];
 const bench=[
  [1000,125,51.2,.61],[2000,250,51.3,1.02],[3000,375,51.3,1.25],[4000,500,51.3,1.31],
@@ -1040,20 +1088,20 @@ function scope(i){
  if(i===0){
   let [amount,rooms,ping,round]=bench[loadIndex];
   let dots=bench.map(([n,,s])=>[(n-1000)/9000*329+22,114-(s-50)*8.5]);
-  return '<div class="readout"><span>模拟连接 <b>'+amount.toLocaleString('en-US')+'</b></span><small>'+rooms+' 个房间</small></div>'+
-   '<svg class="curve" role="img" aria-label="快照间隔 P99 从 51.2 毫秒上升到 60.2 毫秒" viewBox="0 0 370 130"><path class="gridline" d="M22 29H354M22 71H354M22 114H354" stroke-dasharray="4 4"/><text x="21" y="22">60 ms</text><text x="21" y="82">55 ms</text><polyline points="'+dots.map(p=>p.join(',')).join(' ')+'" stroke="currentColor" stroke-width="2.4"/>'+dots.map(([x,y],j)=>'<g data-load="'+j+'" style="cursor:pointer"><circle class="aim" cx="'+x+'" cy="'+y+'" r="15" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="'+(j===loadIndex?7:3.5)+'" class="'+(j===loadIndex?'picked':'dot')+'"/></g>').join('')+'</svg>'+
-   '<input class="loadRange" type="range" aria-label="模拟连接数" min="0" max="6" step="1" value="'+loadIndex+'" aria-valuetext="'+amount+' 个连接"><div class="axis"><span>1,000</span><span>10,000</span></div>'+
-   '<div class="pair"><span>快照间隔 P99<b>'+ping.toFixed(1)+' ms</b></span><span>往返延迟 P99<b>'+round.toFixed(2)+' ms</b></span></div>'
+  return `<div class="readout"><span>${localise("模拟连接 ", "Connections ")}<b>`+amount.toLocaleString('en-US')+'</b></span><small>'+rooms+`${localise(" 个房间", " rooms")}</small></div>`+
+   `<svg class="curve" role="img" aria-label="${localise("快照间隔 P99 从 51.2 毫秒上升到 60.2 毫秒", "The p99 snapshot interval rose from 51.2 ms to 60.2 ms")}" viewBox="0 0 370 130"><path class="gridline" d="M22 29H354M22 71H354M22 114H354" stroke-dasharray="4 4"/><text x="21" y="22">60 ms</text><text x="21" y="82">55 ms</text><polyline points="`+dots.map(p=>p.join(',')).join(' ')+'" stroke="currentColor" stroke-width="2.4"/>'+dots.map(([x,y],j)=>'<g data-load="'+j+'" style="cursor:pointer"><circle class="aim" cx="'+x+'" cy="'+y+'" r="15" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="'+(j===loadIndex?7:3.5)+'" class="'+(j===loadIndex?'picked':'dot')+'"/></g>').join('')+'</svg>'+
+   `<input class="loadRange" type="range" aria-label="${localise("模拟连接数", "Simulated connections")}" min="0" max="6" step="1" value="`+loadIndex+'" aria-valuetext="'+amount+`${localise(" 个连接", " connections")}"><div class="axis"><span>1,000</span><span>10,000</span></div>`+
+   `<div class="pair"><span>${localise("快照间隔 P99", "Snapshot p99")}<b>`+ping.toFixed(1)+` ms</b></span><span>${localise("往返延迟 P99", "Ping p99")}<b>`+round.toFixed(2)+' ms</b></span></div>'
  }
  if(i===1){
   let pairs=comparisons[reviewIndex];
-  return segmented(['全部领先','最多领先 1 人','领先 2 人以上'],reviewIndex,'review')+'<div class="comparison">'+pairs.map(([n,d],i)=>{
+  return segmented([localise('全部领先', "All leads"),localise('最多领先 1 人', "+1 only"),localise('领先 2 人以上', "+2 or more")],reviewIndex,'review')+'<div class="comparison">'+pairs.map(([n,d],i)=>{
    let v=Math.round(100*n/d);
-   return '<div><span>'+(i?'对手':'中方')+'<small>'+n+' / '+d+' 回合</small></span><b>'+v+'%</b></div><div class="meter"><i style="width:'+v+'%"></i></div>'
-  }).join('')+'</div><p class="hint">'+['当一方曾取得人数优势，统计该方最终赢下的回合占比。','中方在这 18 个回合中只赢下 1 个。下一步可以结合录像逐回合检查。','中方赢下 29 个回合，和对手的差距缩小。两组样本大小不同。'][reviewIndex]+'</p>'
+   return '<div><span>'+(i?localise('对手', "Rivals"):localise('中方', "China"))+'<small>'+n+' / '+d+`${localise(" 回合", " rounds")}</small></span><b>`+v+'%</b></div><div class="meter"><i style="width:'+v+'%"></i></div>'
+  }).join('')+'</div><p class="hint">'+[localise('当一方曾取得人数优势，统计该方最终赢下的回合占比。', "Win rate in rounds where that side held a player advantage at least once."),localise('中方在这 18 个回合中只赢下 1 个。下一步可以结合录像逐回合检查。', "Chinese teams converted just 1 of 18 rounds. These are good candidates for a closer video review."),localise('中方赢下 29 个回合，和对手的差距缩小。两组样本大小不同。', "Chinese teams won 29 rounds. The gap narrowed, though the groups differ in size.")][reviewIndex]+'</p>'
  }
  return segmented(['0 ms','100 ms','200 ms'],inputIndex,'delay')+
- '<div id="timing"><div><span>输入</span><i></i></div><div><span>响应</span><i></i></div></div><button id="sample" class="primary cut">'+ico('run')+'触发一次<span>SPACE</span></button><p id="sampleStatus" class="hint" aria-live="polite">点按按钮或按空格键，对比输入和响应的时间差。</p>'
+ `<div id="timing"><div><span>${localise("输入", "Input")}</span><i></i></div><div><span>${localise("响应", "Response")}</span><i></i></div></div><button id="sample" class="primary cut">`+ico('run')+`${localise("触发一次", "Test")}<span>SPACE</span></button><p id="sampleStatus" class="hint" aria-live="polite">${localise("点按按钮或按空格键，对比输入和响应的时间差。", "Click or press Space to compare input and response times.")}</p>`
 }
 function updateScope(){
  const region=$('#scope');if(!region)return;
@@ -1069,19 +1117,19 @@ function triggerSample(){
  clearTimeout(sampleTimer);clearTimeout(clearTimer);
  const wait=inputIndex*100;sampleNumber++;
  panel.classList.remove('output');panel.classList.add('input');
- $('#sampleStatus').textContent='已输入 · 等待响应';
+ $('#sampleStatus').textContent=localise('已输入 · 等待响应', "Input received. Waiting for response…");
  const ack=()=>{
   if(!panel.isConnected)return;
   panel.classList.add('output');instrument.hit();
-  $('#sampleStatus').textContent='第 '+sampleNumber+' 次 · 设定延迟 '+wait+' ms，约 '+6*inputIndex+' 帧（60 FPS）。';
+  $('#sampleStatus').textContent=localise('第 ', "Test ")+sampleNumber+localise(' 次 · 设定延迟 ', " · delay ")+wait+localise(' ms，约 ', " ms, about ")+6*inputIndex+localise(' 帧（60 FPS）。', " frames at 60 FPS.");
   clearTimer=setTimeout(()=>panel.classList.remove('input','output'),460)
  };
  if(wait===0)ack();else sampleTimer=setTimeout(ack,wait)
 }
 function renderLab(i){
  const item=labs[i];
- return '<div class="lab"><div class="labart"><div class="lab-name"><small>0'+(i+1)+'<i></i>'+item.en+'</small><h2>'+item.title+'</h2></div><div id="scape"></div><div class="camera"><span>'+ico('drag')+'拖动旋转</span><button id="pauseLab" class="square" aria-label="暂停场景动画"></button><button class="square" aria-label="缩小场景" data-z="-0.1">−</button><button class="square" aria-label="放大场景" data-z="0.1">+</button><button class="square" id="recenter" aria-label="复位视角">'+ico('reset')+'</button></div></div>'+
- '<div class="lab-info"><div class="marker"><i class="stripe"></i>'+['负载测试','人数优势胜率','响应模拟'][i]+'</div><h3>'+item.caption+'</h3><div id="scope">'+scope(i)+'</div><p class="labnote">'+item.desc+'</p><div class="lablinks"><button class="link" data-doc="'+chapters[i].id+'">项目详情'+ico('arrow')+'</button>'+(i===0?ext('原始记录',benchLink):i===1?fileLink('复盘 PDF','VCT执行层复盘.pdf'):ext('试玩闪避对照','input-buffer.html'))+'</div></div></div>'
+ return '<div class="lab"><div class="labart"><div class="lab-name"><small>0'+(i+1)+'<i></i>'+(siteEN?['NETWORK','VCT ANALYSIS','LATENCY'][i]:item.en)+'</small><h2>'+item.title+'</h2></div><div id="scape"></div><div class="camera"><span>'+ico('drag')+`${localise("拖动旋转", "Drag to rotate")}</span><button id="pauseLab" class="square" aria-label="${localise("暂停场景动画", "Pause animation")}"></button><button class="square" aria-label="${localise("缩小场景", "Zoom out")}" data-z="-0.1">−</button><button class="square" aria-label="${localise("放大场景", "Zoom in")}" data-z="0.1">+</button><button class="square" id="recenter" aria-label="${localise("复位视角", "Reset view")}">`+ico('reset')+'</button></div></div>'+
+ '<div class="lab-info"><div class="marker"><i class="stripe"></i>'+[localise('负载测试', "Load test"),localise('人数优势胜率', "Win rate with a lead"),localise('响应模拟', "Response time")][i]+'</div><h3>'+item.caption+'</h3><div id="scope">'+scope(i)+'</div><p class="labnote">'+item.desc+'</p><div class="lablinks"><button class="link" data-doc="'+chapters[i].id+`">${localise("项目详情", "Project details")}`+ico('arrow')+'</button>'+(i===0?ext(localise('原始记录', "Raw data"),benchLink):i===1?fileLink(localise('复盘 PDF', "Report (ZH)"),'VCT执行层复盘.pdf'):ext(localise('试玩闪避对照', "Try the demo"),localise('input-buffer.html','input-buffer-en.html')))+'</div></div></div>'
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-load],button');if(!el)return;
@@ -1099,7 +1147,7 @@ document.addEventListener('input',e=>{
  loadIndex=+e.target.value;
  const temp=document.createElement('div');temp.innerHTML=scope(0);
  for(let selector of ['.readout','.curve','.pair'])$('#scope '+selector).replaceWith(temp.querySelector(selector));
- e.target.setAttribute('aria-valuetext',bench[loadIndex][0]+' 个连接');instrument.refresh()
+ e.target.setAttribute('aria-valuetext',bench[loadIndex][0]+localise(' 个连接', " connections"));instrument.refresh()
 });
 
 
@@ -1117,43 +1165,43 @@ function hrefFor(name){
  return filesCache.get(name)
 }
 function fileLink(txt,name){
- return '<a class="link" href="'+hrefFor(name)+'" download="'+name+'" title="下载 '+name+'">'+txt+ico('download')+'</a>'
+ return '<a class="link" href="'+hrefFor(name)+'" download="'+name+`" title="${localise("下载 ", "Download ")}`+name+'">'+txt+ico('download')+'</a>'
 }
 function viewFile(txt,name){
  return '<a class="link" target="_blank" rel="noopener" href="'+hrefFor(name)+'">'+txt+ico('external')+'</a>'
 }
 const records=[
- {icon:'cube',subtitle:'GAME SERVER',type:0,q:'房间里的 8 名玩家怎样看到同一份状态？',metrics:[['20 Hz','房间同步频率'],['2–8 人','单个房间'],['149 B','满员快照约占']],more:[
- ['压测里的意外','第一版机器人同时发包，Ping 的 P99 达到 11 毫秒。把发送时间随机错开后，同一指标降至 1.1–1.4 毫秒。发包方式也会影响测量结果。'],
- ['测试边界','在容器内回环测试中，客户端和服务端共用一台 20 线程机器。每个连接档位只测了一次，无法由此推断线上容量。']
+ {icon:'cube',subtitle:'GAME SERVER',type:0,q:localise('房间里的 8 名玩家怎样看到同一份状态？', "How do eight players see the same state?"),metrics:[['20 Hz',localise('房间同步频率', "Update rate")],[localise('2–8 人', "2–8"),localise('单个房间', "Players per room")],['149 B',localise('满员快照约占', "Full snapshot")]],more:[
+ [localise('压测里的意外', "A burst in the load test"),localise('第一版机器人同时发包，Ping 的 P99 达到 11 毫秒。把发送时间随机错开后，同一指标降至 1.1–1.4 毫秒。发包方式也会影响测量结果。', "My first set of bots sent every packet in sync. Staggering their sends reduced p99 ping time from 11 ms to 1.1–1.4 ms. The load generator itself was shaping the result.")],
+ [localise('测试边界', "Test conditions"),localise('在容器内回环测试中，客户端和服务端共用一台 20 线程机器。每个连接档位只测了一次，无法由此推断线上容量。', "The bots and server shared a 20-thread host over container loopback. I ran each load once. This measures local behaviour, not production capacity.")]
  ]},
- {icon:'point',subtitle:'OPS AGENT',type:0,q:'Pod 已经重新跑起来了，为什么还能查到挂载失败？',metrics:[['600','模拟取证次数'],['42.6%','模拟取证 P95 降幅'],['14','模型对照案例']],more:[
- ['并发后，引用不能乱','事件和日志用两个 goroutine 并行读，按请求顺序写入会话。本地模拟 API 延迟，串行和并行各跑 3 轮，每轮 100 次。P95 的中位数从 48.15 ms 降至 27.66 ms，逐次核对了诊断码和原文引用。'],
- ['让模型自己选工具，效果更好吗？','14 个合成故障，每个跑两轮。只给告警时 DeepSeek 答对 14/28，一次给齐状态、事件和日志后答对 28/28，自己选工具时答对 18/28。我逐条看了这 10 次失败，有 7 次是引用行号出错。这组短样例里，固定取证更合适。']
+ {icon:'point',subtitle:'OPS AGENT',type:0,q:localise('Pod 已经重新跑起来了，为什么还能查到挂载失败？', "Why does a healthy pod still show a mount failure?"),metrics:[['600',localise('模拟取证次数', "Simulated trials")],['42.6%',localise('模拟取证 P95 降幅', "Lower p95 latency")],['14',localise('模型对照案例', "Test scenarios")]],more:[
+ [localise('并发后，引用不能乱', "Keeping evidence in order"),localise('事件和日志用两个 goroutine 并行读，按请求顺序写入会话。本地模拟 API 延迟，串行和并行各跑 3 轮，每轮 100 次。P95 的中位数从 48.15 ms 降至 27.66 ms，逐次核对了诊断码和原文引用。', "I fetched events and logs in two goroutines, then saved results in request order. With simulated API delays, the median p95 dropped from 48.15 to 27.66 ms over three runs of 100 trials per method. I checked each diagnostic code and citation.")],
+ [localise('让模型自己选工具，效果更好吗？', "Should the model choose its tools?"),localise('14 个合成故障，每个跑两轮。只给告警时 DeepSeek 答对 14/28，一次给齐状态、事件和日志后答对 28/28，自己选工具时答对 18/28。我逐条看了这 10 次失败，有 7 次是引用行号出错。这组短样例里，固定取证更合适。', "I ran 14 synthetic incidents twice per strategy. DeepSeek diagnosed 14/28 with alerts alone, 28/28 with status, events and logs supplied, and 18/28 when choosing its own tools. Seven of the ten failures involved incorrect line citations. For these short cases, fetching a fixed set of evidence worked best.")]
  ]},
- {icon:'dial',subtitle:'GAME RELAY',type:0,q:'同样是游戏卡顿，问题发生在哪一段？',metrics:[['382 ms','直连 RTT'],['130–175 ms','中转 RTT'],['0%','测试时中转丢包']],more:[
- ['分段观察','测试中，悉尼到香港约 117 毫秒，香港到广州约 11.3 毫秒。分段测量便于定位链路问题。'],
- ['区分症状','一次中转改善只能说明当时的网络路径有影响。快速移动带来的同步突发和服务端帧率波动还要分开看。']
+ {icon:'dial',subtitle:'GAME RELAY',type:0,q:localise('同样是游戏卡顿，问题发生在哪一段？', "Where does the lag come from?"),metrics:[['382 ms',localise('直连 RTT', "Direct RTT")],['130–175 ms',localise('中转 RTT', "Relay RTT")],['0%',localise('测试时中转丢包', "Relay loss")]],more:[
+ [localise('分段观察', "Measuring each hop"),localise('测试中，悉尼到香港约 117 毫秒，香港到广州约 11.3 毫秒。分段测量便于定位链路问题。', "Sydney to Hong Kong took about 117 ms and Hong Kong to Guangzhou about 11.3 ms. Measuring each leg helped isolate delays.")],
+ [localise('区分症状', "Separating the causes"),localise('一次中转改善只能说明当时的网络路径有影响。快速移动带来的同步突发和服务端帧率波动还要分开看。', "The relay result shows that routing mattered during this test. Bursts from fast player movement and fluctuations in server frame rate still need separate tests.")]
  ]},
- {icon:'layers',subtitle:'ROLE RATING',type:0,q:'怎么估计一个选手比同角色的预期表现高多少？',metrics:[['01','数据解析已完成'],['02','规模采集待做'],['03','统计建模待做']],more:[
- ['角色预期','先用特工、地图与攻防方解释 ACS 的差异，再看选手的实际表现高于或低于预期多少。'],
- ['小样本问题','只打几张图的选手更容易出现极端值。计划引入选手随机效应，再考虑对手强度。数据量足够后才能检验这些假设。']
+ {icon:'layers',subtitle:'ROLE RATING',type:0,q:localise('怎么估计一个选手比同角色的预期表现高多少？', "How far above expectations did a player perform in their role?"),metrics:[['01',localise('数据解析已完成', "Parser built")],['02',localise('规模采集待做', "Collection planned")],['03',localise('统计建模待做', "Model planned")]],more:[
+ [localise('角色预期', "Setting a baseline"),localise('先用特工、地图与攻防方解释 ACS 的差异，再看选手的实际表现高于或低于预期多少。', "I plan to model average combat score by agent, map and side, then compare each player’s actual score with the expected value.")],
+ [localise('小样本问题', "Small samples"),localise('只打几张图的选手更容易出现极端值。计划引入选手随机效应，再考虑对手强度。数据量足够后才能检验这些假设。', "Extreme scores are more likely with only a few maps. I plan to add player random effects and then account for opponent strength once there is enough data to test these assumptions.")]
  ]},
- {icon:'grid',subtitle:'SYSTEM DESIGN',type:1,q:'一套评分和成长规则，会如何改变玩家的选择？',metrics:[['05','分析章节'],['2026.07','初版拆解'],['13.06','回看版本']],more:[
- ['长期成长','解锁内容逐渐集齐后，通用货币的消耗会变少。熟练度、展示和赛季表现能否为长期玩家提供新的目标，是我关注的问题。'],
- ['拆解材料','文字版沿着脑图的五个主分支展开，保留层级关系。可以在页面内阅读，也可以下载 PDF 和 XMind 源文件。']
+ {icon:'grid',subtitle:'SYSTEM DESIGN',type:1,q:localise('一套评分和成长规则，会如何改变玩家的选择？', "How do rankings and progression shape player decisions?"),metrics:[['05',localise('分析章节', "Chapters")],['2026.07',localise('初版拆解', "First analysis")],['13.06',localise('回看版本', "Patch reviewed")]],more:[
+ [localise('长期成长', "Long-term goals"),localise('解锁内容逐渐集齐后，通用货币的消耗会变少。熟练度、展示和赛季表现能否为长期玩家提供新的目标，是我关注的问题。', "As players unlock more content, they have fewer reasons to spend free currency. Could mastery, cosmetic showcases and seasonal performance give them new goals?")],
+ [localise('拆解材料', "Reading guide"),localise('文字版沿着脑图的五个主分支展开，保留层级关系。可以在页面内阅读，也可以下载 PDF 和 XMind 源文件。', "The article follows the five main branches of my system map. The original PDF and XMind files are available in Chinese.")]
  ]},
- {icon:'point',subtitle:'VCT REVIEW',type:1,q:'人数领先的回合为什么会输掉？',metrics:[['06','样本地图'],['109','总回合'],['26','优势后失利']],more:[
- ['再拆一层','中方最多领先一人时赢下 1/18，至少领先两人时赢下 29/38。合并来看，整体胜率会掩盖两组之间的差异。'],
- ['样本边界','样本只包括 EDG、XLG、TYLOO 输掉的 6 张地图。结果用来挑选值得回看的回合，不能直接推广到所有比赛。']
+ {icon:'point',subtitle:'VCT REVIEW',type:1,q:localise('人数领先的回合为什么会输掉？', "Why do teams lose rounds when they outnumber opponents?"),metrics:[['06',localise('样本地图', "Maps")],['109',localise('总回合', "Rounds")],['26',localise('优势后失利', "Leads lost")]],more:[
+ [localise('再拆一层', "Splitting the sample"),localise('中方最多领先一人时赢下 1/18，至少领先两人时赢下 29/38。合并来看，整体胜率会掩盖两组之间的差异。', "Chinese teams won 1/18 rounds with a peak advantage of one player and 29/38 with a lead of two or more. The overall rate hides that gap.")],
+ [localise('样本边界', "Limits of the data"),localise('样本只包括 EDG、XLG、TYLOO 输掉的 6 张地图。结果用来挑选值得回看的回合，不能直接推广到所有比赛。', "The sample includes only six maps lost by EDG, XLG and TYLOO. I use it to select rounds for review. Other matches may show different patterns.")]
  ]},
- {icon:'lab',subtitle:'INPUT LAB',type:2,q:'提前按下的闪避，应该保留多久？',metrics:[['500 ms','收招时刻'],['05','缓存档位'],['03','延迟档位']],more:[
- ['哪种情况容易误触？','第 320 毫秒的输入会被 200 毫秒窗口保留。如果玩家随后改变主意，收招时仍会自动闪避。测试时需要同时观察漏接和非预期闪避。'],
- ['实现与后续验证','网页用 JavaScript 和 Canvas 模拟两个角色，开发中使用了 AI 辅助。下一步将在 UE5 固定动作与机位，分别记录输入、动画启动和位移的时间，再比较不同帧率下的手感。']
+ {icon:'lab',subtitle:'INPUT LAB',type:2,q:localise('提前按下的闪避，应该保留多久？', "How long should the game remember an early dodge?"),metrics:[['500 ms',localise('收招时刻', "Recovery ends")],['05',localise('缓存档位', "Buffer settings")],['03',localise('延迟档位', "Delay settings")]],more:[
+ [localise('哪种情况容易误触？', "When does a dodge feel accidental?"),localise('第 320 毫秒的输入会被 200 毫秒窗口保留。如果玩家随后改变主意，收招时仍会自动闪避。测试时需要同时观察漏接和非预期闪避。', "A 200 ms buffer keeps an input at 320 ms. If a player changes their mind, the character still dodges at recovery. I track both missed and unwanted dodges.")],
+ [localise('实现与后续验证', "Implementation and next steps"),localise('网页用 JavaScript 和 Canvas 模拟两个角色，开发中使用了 AI 辅助。下一步将在 UE5 固定动作与机位，分别记录输入、动画启动和位移的时间，再比较不同帧率下的手感。', "I used JavaScript and Canvas with AI coding assistance. In UE5 I plan to fix the camera and animation, time the input, animation start and movement separately, and compare frame rates.")]
  ]}
 ];
 function library(){
- return '<div class="archive"><div class="overline"><i class="stripe"></i>PROJECT INDEX &nbsp; / &nbsp; 07</div><div class="archive-title"><h2>全部作品<span>.</span></h2><div class="filters">'+['全部','工程开发','射击策划','战斗策划'].map((v,i)=>'<button data-filter="'+i+'">'+v+'</button>').join('')+'</div></div>'+
+ return `<div class="archive"><div class="overline"><i class="stripe"></i>PROJECT INDEX &nbsp; / &nbsp; 07</div><div class="archive-title"><h2>${localise("全部作品", "All projects")}<span>.</span></h2><div class="filters">`+[localise('全部', "All"),localise('工程开发', "Engineering"),localise('射击策划', "FPS design"),localise('战斗策划', "Combat")].map((v,i)=>'<button data-filter="'+i+'">'+v+'</button>').join('')+'</div></div>'+
  '<div id="shelf">'+docs.map(([title,tech],i)=>'<button class="row" data-doc="'+i+'"><small>'+two(i)+'</small><i>'+ico(records[i].icon)+'</i><span><b>'+title+'</b><small>'+records[i].subtitle+'</small></span><em>'+tech+'</em>'+ico('arrow')+'</button>').join('')+'</div></div>'
 }
 function libraryFilter(key){
@@ -1163,36 +1211,36 @@ function libraryFilter(key){
 }
 function localLinks(n){
  switch(n){
- case 0:return ext('压测报告',benchLink);
- case 4:return '<button class="link" data-to="read">在线阅读'+ico('arrow')+'</button>'+fileLink('拆解 PDF','无畏契约系统拆解.pdf')+fileLink('XMind','无畏契约系统拆解.xmind')+fileLink('系统策划简历','杨雨霖-系统策划-2027届.pdf');
- case 5:return viewFile('查看报告','VCT执行层复盘.pdf')+fileLink('复盘 PDF','VCT执行层复盘.pdf');
- case 6:return ext('试玩闪避对照','input-buffer.html')+fileLink('技术策划简历','杨雨霖-技术策划-2027届.pdf')+fileLink('战斗策划简历','杨雨霖-简历-战斗策划.pdf');
+ case 0:return ext(localise('压测报告', "Load tests"),benchLink);
+ case 4:return `<button class="link" data-to="read">${localise("在线阅读", "Read analysis")}`+ico('arrow')+'</button>'+fileLink(localise('拆解 PDF', "PDF (ZH)"),'无畏契约系统拆解.pdf')+fileLink(localise('XMind','XMind (ZH)'),'无畏契约系统拆解.xmind')+(siteEN?'':fileLink('系统策划简历','杨雨霖-系统策划-2027届.pdf'));
+ case 5:return viewFile(localise('查看报告', "View report (ZH)"),'VCT执行层复盘.pdf')+fileLink(localise('复盘 PDF', "Report (ZH)"),'VCT执行层复盘.pdf');
+ case 6:return ext(localise('试玩闪避对照', "Try the demo"),localise('input-buffer.html','input-buffer-en.html'))+(siteEN?'':fileLink('技术策划简历','杨雨霖-技术策划-2027届.pdf')+fileLink('战斗策划简历','杨雨霖-简历-战斗策划.pdf'));
  default:return ''
  }
 }
 function gallery(images){
- return images.length?'<div class="graphs">'+images.map(([id,alt])=>'<button data-img="'+id+'" aria-label="放大'+alt+'"><img alt="'+alt+'" src="'+graphs[id]+'"><small>'+alt+ico('expand')+'</small></button>').join('')+'</div>':''
+ return images.length?'<div class="graphs">'+images.map(([id,alt])=>'<button data-img="'+id+`" aria-label="${localise("放大", "Enlarge ")}`+alt+'"><img alt="'+alt+'" src="'+graphs[id]+'"><small>'+alt+ico('expand')+'</small></button>').join('')+'</div>':''
 }
 function dossier(n,anchor){
  const [name,tech,,desc,notes,links,images=[]]=docs[n],r=records[n],k=r.type,mainID=chapters[k].id===n;
- const item=mainID?n===0?'查看压测曲线':n===5?'比较回合数据':'体验输入延迟':'返回展台';
+ const item=mainID?n===0?localise('查看压测曲线', "Explore load tests"):n===5?localise('比较回合数据', "Compare rounds"):localise('体验输入延迟', "Try input lag"):localise('返回展台', "Back to showcase");
  let blocks=[...notes,...r.more].map(([h,t],j)=>'<article class="'+(j===Number(anchor)?'focus':'')+'"><h3><small>'+two(j)+'</small>'+h+'</h3><p>'+t+'</p></article>').join('');
  let sideImage=mainID?landscapes[k]:stills[k*2+1];
- return '<div class="dossier"><div class="crumb"><button data-action="all">'+ico('grid')+'全部作品</button><i>/</i><b>'+two(n)+' &nbsp; '+r.subtitle+'</b></div>'+
+ return '<div class="dossier"><div class="crumb"><button data-action="all">'+ico('grid')+`${localise("全部作品", "All projects")}</button><i>/</i><b>`+two(n)+' &nbsp; '+r.subtitle+'</b></div>'+
   '<div class="docGrid"><div class="project-main"><div class="overline"><i class="stripe"></i>'+tech+'</div><h2>'+name+'</h2><h3>'+r.q+'</h3><p class="dek">'+desc+'</p>'+
   '<div class="links">'+links.map(([title,href])=>ext(title,href)).join('')+localLinks(n)+'</div><div class="readings">'+r.metrics.map(([v,t])=>'<span><strong>'+v+'</strong>'+t+'</span>').join('')+'</div>'+
   '<div class="story">'+blocks+'</div>'+gallery(images)+'</div>'+
   '<div class="detail-side"><div class="photo-plate"><small>'+chapters[k].en+' &nbsp; / &nbsp; 0'+(k+1)+'</small><img alt="" src="'+sideImage+'"><button class="primary cut" data-to="'+(mainID?'lab/':'show/')+k+'">'+item+ico('arrow')+'</button></div>'+
-  '<div class="also"><span>同方向作品</span>'+records.map((v,j)=>v.type===k&&j!==n?'<button data-doc="'+j+'">'+docs[j][0]+ico('arrow')+'</button>':'').join('')+(k===2?'<button data-to="profile">个人档案与简历'+ico('user')+'</button>':'')+'</div></div></div>'+
-  '<div class="paging"><button data-doc="'+((n+6)%7)+'">'+ico('arrow')+'上一篇</button><button data-to="show/'+k+'">项目展台</button><button data-doc="'+((n+1)%7)+'">下一篇'+ico('arrow')+'</button></div></div>'
+  `<div class="also"><span>${localise("同方向作品", "Related projects")}</span>`+records.map((v,j)=>v.type===k&&j!==n?'<button data-doc="'+j+'">'+docs[j][0]+ico('arrow')+'</button>':'').join('')+(k===2?`<button data-to="profile">${localise("个人档案与简历", "Profile & CV")}`+ico('user')+'</button>':'')+'</div></div></div>'+
+  '<div class="paging"><button data-doc="'+((n+6)%7)+'">'+ico('arrow')+`${localise("上一篇", "Previous")}</button><button data-to="show/`+k+`">${localise("项目展台", "Showcase")}</button><button data-doc="`+((n+1)%7)+`">${localise("下一篇", "Next")}`+ico('arrow')+'</button></div></div>'
 }
 function reader(){
  const headings=[...reading.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(m=>m[1]);
- return '<div class="dossier"><div class="crumb"><button data-doc="4">'+ico('folder')+'系统拆解</button><i>/</i>文字版</div><div class="reader"><div class="toc"><b>章节目录</b>'+headings.map((h,i)=>'<button data-section="'+i+'">'+h+'</button>').join('')+'</div><div class="longread"><h2>《无畏契约》系统拆解</h2>'+reading+'<button data-doc="4" class="primary cut">返回项目'+ico('arrow')+'</button></div></div></div>'
+ return '<div class="dossier"><div class="crumb"><button data-doc="4">'+ico('folder')+`${localise("系统拆解", "Systems")}</button><i>/</i>${localise("文字版", "Article")}</div><div class="reader"><div class="toc"><b>${localise("章节目录", "Contents")}</b>`+headings.map((h,i)=>'<button data-section="'+i+'">'+h+'</button>').join('')+`</div><div class="longread"><h2>${localise("《无畏契约》系统拆解", "VALORANT systems")}</h2>`+reading+`<button data-doc="4" class="primary cut">${localise("返回项目", "Back to project")}`+ico('arrow')+'</button></div></div></div>'
 }
 document.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b)return;
- if(b.dataset.filter!==undefined){libraryFilter(b.dataset.filter);history.replaceState(null,'','#/all/'+b.dataset.filter)}
+ if(b.dataset.filter!==undefined){libraryFilter(b.dataset.filter);history.replaceState(null,'','#/all/'+b.dataset.filter);syncLanguageLinks()}
  if(b.dataset.section!==undefined)$$('.longread h2[id]')[+b.dataset.section].scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
 })
 
@@ -1206,7 +1254,7 @@ function applyTheme(mode){
  const active=mode==='dark',b=$('#theme');
  document.documentElement.dataset.theme=mode;
  $('meta[name=theme-color]').content=active?'#091627':'#f4f7fb';
- b.innerHTML=ico(active?'sun':'moon');b.setAttribute('aria-label',b.title=(active?'切换日间模式':'切换夜间模式')+' (D)');
+ b.innerHTML=ico(active?'sun':'moon');b.setAttribute('aria-label',b.title=(active?localise('切换日间模式', "Switch to light mode"):localise('切换夜间模式', "Switch to dark mode"))+' (D)');
  instrument.update()
 }
 function toggleTheme(){
@@ -1214,27 +1262,27 @@ function toggleTheme(){
 }
 $('#theme').onclick=toggleTheme;applyTheme(saved('theme','light'));
 function profile(){
- const resumes=[
+ const resumes=siteEN ? [['Hong Kong · Full-time',graduateCV]] : [
   ['后端 · Agent 寒假实习','杨雨霖-简历-合并.pdf'],
-  ['战斗策划','杨雨霖-简历-战斗策划.pdf'],
+  [localise('战斗策划', "Combat"),'杨雨霖-简历-战斗策划.pdf'],
   ['系统策划','杨雨霖-系统策划-2027届.pdf'],
   ['技术策划','杨雨霖-技术策划-2027届.pdf']
  ];
- const address='z5527083@ad.unsw.edu.au';
+ const address=siteEN ? 'a74983104@gmail.com' : 'z5527083@ad.unsw.edu.au';
  return '<div class="profile"><div class="rig"><div class="badge-bg">YY</div><div class="sling"><b>YULIN &nbsp; / &nbsp; YANG</b></div><div class="holder">'+
- '<button id="idcard" aria-label="翻转个人工作证" aria-pressed="false"><span class="face front"><span class="perforation"></span>'+
+ `<button id="idcard" aria-label="${localise("翻转个人工作证", "Flip ID card")}" aria-pressed="false"><span class="face front"><span class="perforation"></span>`+
  '<span class="serial"><span>YY &nbsp; / &nbsp; PORTFOLIO</span><b>01</b></span><span class="blackprint"><img draggable="false" alt="" src="'+cover+'">'+ico('brand')+'</span>'+
- '<strong>杨雨霖</strong><span class="roman">YULIN YANG</span><span class="card-rule"></span><span class="barcode"></span><span class="bottom-label">UNSW SYDNEY</span></span>'+
+ `<strong>${localise("杨雨霖", "Yulin Yang")}</strong><span class="roman">${siteEN?"ENGINEERING":"YULIN YANG"}</span><span class="card-rule"></span><span class="barcode"></span><span class="bottom-label">UNSW SYDNEY</span></span>`+
  '<span class="face rear"><span class="perforation"></span><span class="serial"><span>DEVELOPER &nbsp; / &nbsp; DESIGNER</span><b>02</b></span>'+
- '<strong>YULIN<br>YANG.</strong><span class="idlines">01　工程开发<br>02　射击策划<br>03　战斗策划</span>'+
+ `<strong>YULIN<br>YANG.</strong><span class="idlines">${localise("01　工程开发", "01   Engineering")}<br>${localise("02　射击策划", "02   FPS design")}<br>${localise("03　战斗策划", "03   Combat")}</span>`+
  '<span class="idmail">'+address+'</span><span class="barcode"></span><span class="bottom-label">PORTFOLIO</span></span></button></div>'+
- '<button id="turnBadge">'+ico('flip')+'点击翻面 · 拖动工作证</button></div>'+
- '<div class="bio"><div class="overline"><i class="stripe"></i>PERSONAL PROFILE</div><h2>杨雨霖<em></em></h2><b>YULIN YANG</b>'+
- '<p>新南威尔士大学（UNSW Sydney）计算机科学本科，预计 2027 年 9 月授予学位。</p>'+
- '<p>我用 Go 写游戏服务端和 Kubernetes 排障 Agent，也做射击游戏系统拆解和职业比赛复盘。最近在研究玩家按下按钮之后，动作和反馈怎样衔接。</p>'+
- '<h3>简历</h3><div class="resume-row">'+resumes.map(([t,file])=>{
-  return '<div><span>'+t+' <small>PDF</small></span>'+viewFile('打开',file)+fileLink('下载',file)+'</div>'
- }).join('')+'</div><h3>联系</h3><div class="reach"><a href="mailto:'+address+'">'+address+'</a><button id="copymail" title="复制邮箱" aria-label="复制邮箱">'+ico('copy-icon')+'</button>'+ext('GitHub',gh,'gh')+'</div></div></div>'
+ '<button id="turnBadge">'+ico('flip')+`${localise("点击翻面 · 拖动工作证", "Click to flip or drag the badge")}</button></div>`+
+ `<div class="bio"><div class="overline"><i class="stripe"></i>PERSONAL PROFILE</div><h2>${localise("杨雨霖", "Yulin Yang")}<em></em></h2><b>${siteEN?"SOFTWARE ENGINEER":"YULIN YANG"}</b>`+
+ `<p>${localise("新南威尔士大学（UNSW Sydney）计算机科学本科，预计 2027 年 9 月授予学位。", "I study Computer Science at UNSW Sydney and expect to graduate in September 2027. I’m looking for a full-time software engineering role in Hong Kong.")}</p>`+
+ `<p>${localise("我用 Go 写游戏服务端和 Kubernetes 排障 Agent，也做射击游戏系统拆解和职业比赛复盘。最近在研究玩家按下按钮之后，动作和反馈怎样衔接。", "I build multiplayer servers and Kubernetes diagnostic tools in Go. I also analyse competitive shooters and prototype how games respond to player input.")}</p>`+
+ `<h3>${localise("简历", "CV")}</h3><div class="resume-row">`+resumes.map(([t,file])=>{
+  return '<div><span>'+t+' <small>PDF</small></span>'+viewFile(localise('打开', "Open"),file)+fileLink(localise('下载', "Download"),file)+'</div>'
+ }).join('')+`</div><h3>${localise("联系", "Contact")}</h3><div class="reach"><a href="mailto:`+address+'">'+address+`</a><button id="copymail" title="${localise("复制邮箱", "Copy email")}" aria-label="${localise("复制邮箱", "Copy email")}">`+ico('copy-icon')+'</button>'+ext('GitHub',gh,'gh')+'</div></div></div>'
 }
 function badge(){
  const card=$('#idcard'),grip=$('.holder'),rig=$('.rig');
@@ -1259,13 +1307,13 @@ function badge(){
  $('#turnBadge').onclick=turn;
  $('#copymail').onclick=async()=>{
   const email=$('.reach a').textContent;
-  try{await navigator.clipboard.writeText(email);tip('邮箱已复制')}
-  catch{const r=document.createRange();r.selectNodeContents($('.reach a'));getSelection().removeAllRanges();getSelection().addRange(r);tip('邮箱已选中，可直接复制')}
+  try{await navigator.clipboard.writeText(email);tip(localise('邮箱已复制', "Email copied"))}
+  catch{const r=document.createRange();r.selectNodeContents($('.reach a'));getSelection().removeAllRanges();getSelection().addRange(r);tip(localise('邮箱已选中，可直接复制', "Email selected. Copy it now."))}
  }
 }
 const sectors=[
- ['项目展台','SHOWCASE','cube','show'],['同步机房','NETWORK','layers','lab/0'],['回合复盘室','REVIEW','point','lab/1'],
- ['输入实验台','INPUT','lab','lab/2'],['全部作品','INDEX','grid','all'],['个人档案','PROFILE','user','profile']
+ [localise('项目展台', "Showcase"),localise('SHOWCASE','3D VIEW'),'cube','show'],[localise('同步机房', "Server"),'NETWORK','layers','lab/0'],[localise('回合复盘室', "Replay"),localise('REVIEW','VCT'),'point','lab/1'],
+ [localise('输入实验台', "Input lab"),localise('INPUT','TIMING'),'lab','lab/2'],[localise('全部作品', "Projects"),'INDEX','grid','all'],[localise('个人档案', "Profile"),localise('PROFILE','CV'),'user','profile']
 ];
 let selected=0;
 function polar(angle,r){const a=angle*pi/180;return [Math.sin(a)*r,-Math.cos(a)*r]}
@@ -1370,7 +1418,7 @@ function createFlightAudio(){
    change(master.gain,.88,.019);
    if(context.state!=='running')context.resume().catch(()=>{});
    engaged=true
-  }catch{unavailable=true;enabled=false;paint();tip('此浏览器暂时无法播放音效')}
+  }catch{unavailable=true;enabled=false;paint();tip(localise('此浏览器暂时无法播放音效', "Sound is unavailable in this browser"))}
  }
  function playable(){return enabled&&engaged&&context&&!document.hidden}
  function envelope(out,at,peak,attack,len,x){
@@ -1472,7 +1520,7 @@ function createFlightAudio(){
  function paint(){
   for(const b of $$('#sound,[data-flight-sound]')){
    b.innerHTML=ico(enabled?'volume':'mute');
-   b.title=enabled?'关闭飞船音效 (M)':'开启飞船音效 (M)';
+   b.title=enabled?localise('关闭飞船音效 (M)', "Mute flight audio (M)"):localise('开启飞船音效 (M)', "Enable flight audio (M)");
    b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',enabled)
   }
  }
@@ -1482,7 +1530,7 @@ function createFlightAudio(){
    if(context){change(master.gain,0,.009);resetCues();quietAfter(265)}
   }else if(moving)unlock();
   paint();save('sound',enabled?'on':'off');
-  if(!unavailable)tip(enabled?'飞船音效已开启':'飞船音效已关闭')
+  if(!unavailable)tip(enabled?localise('飞船音效已开启', "Flight audio on"):localise('飞船音效已关闭', "Flight audio off"))
  }
  document.addEventListener('click',e=>{
   if(e.target.closest('#sound,[data-flight-sound]'))toggle();
@@ -1511,9 +1559,9 @@ const flightAudio=createFlightAudio();
 // A flight takes place in two coordinate systems. The hatch has a radius of one
 // metre inside the station and .36 model units on the exterior ring.
 const bays=[
- ['联机压测舱','NETWORK','Go 游戏服务端 · 实测记录','不同连接数下，服务器还能每 50 毫秒发一次快照吗？'],
- ['对局分析舱','ANALYSIS','VCT 比赛分析 · 109 回合','中方拿到几个人的优势，赢下回合的把握才更大？'],
- ['输入测试舱','INPUT','按键响应 · 浏览器模拟','选好延迟，点击测试。按下去多久能看到机械臂动作？']
+ [localise('联机压测舱', "Load test"),'NETWORK',localise('Go 游戏服务端 · 实测记录', "Go game server · Benchmarks"),localise('不同连接数下，服务器还能每 50 毫秒发一次快照吗？', "Can the server send snapshots every 50 ms as more clients connect?")],
+ [localise('对局分析舱', "Match review"),'ANALYSIS',localise('VCT 比赛分析 · 109 回合', "VCT analysis · 109 rounds"),localise('中方拿到几个人的优势，赢下回合的把握才更大？', "How did the size of a lead affect win rates?")],
+ [localise('输入测试舱', "Input lab"),'INPUT',localise('按键响应 · 浏览器模拟', "Input delay · Browser demo"),localise('选好延迟，点击测试。按下去多久能看到机械臂动作？', "Pick a delay and run the test. How soon does the arm move?")]
 ];
 const bayMode=()=>document.documentElement.dataset.theme==='dark';
 const glow=c=>new T.MeshBasicMaterial({color:c});
@@ -1639,26 +1687,26 @@ function bayDisplay(id){
   rect(38,101,1120,2,'#4c657a');
   if(!id){
    const [amount,rooms,ping,rtt]=bench[step];
-   print('快照间隔  P99',42,170,33,mid);print(ping.toFixed(1),32,299,128,gold);print('ms',310,298,46);
-   print(amount.toLocaleString('en-US')+' 连接',42,396,52);print(rooms+' 房间    /    RTT '+rtt+' ms',43,475,28,mid);
+   print(localise('快照间隔  P99', "Snapshot p99"),42,170,33,mid);print(ping.toFixed(1),32,299,128,gold);print('ms',310,298,46);
+   print(amount.toLocaleString('en-US')+localise(' 连接', " clients"),42,396,52);print(rooms+localise(' 房间    /    RTT ', " rooms    /    RTT ")+rtt+' ms',43,475,28,mid);
    const vals=bench.map(([k,,v])=>[502+(k-1000)*.071,414-(v-50)*23]);
    for(let i=0;i<6;i++)rect(479,163+51*i,670,2,'#536a7c');
    c.lineWidth=6;c.strokeStyle=sky;c.beginPath();for(let [x,y] of vals)c.lineTo(x,y);c.stroke();
    vals.forEach(([x,y],i)=>{if(i===step)rect(x-2,y,4,436-y,gold);c.fillStyle=i===step?gold:sky;c.beginPath();c.arc(x,y,i===step?17:9,0,pi*2);c.fill()});
    print('1K',486,475,31,mid);print('10K',1086,475,31,mid)
   }else if(id===1){
-   print(['取得人数优势后的胜率','最多领先 1 人时的胜率','至少领先 2 人时的胜率'][step],42,175,43);
+   print([localise('取得人数优势后的胜率', "Win rate with a lead"),localise('最多领先 1 人时的胜率', "Win rate with a one-player lead"),localise('至少领先 2 人时的胜率', "Win rate with a lead of two or more")][step],42,175,43);
    comparisons[step].forEach(([n,d],j)=>{
     let x=46+j*577,f=Math.round(n/d*100),col=j?sky:gold;
-    print(j?'对手':'中方',x,251,36,mid);print(f+'%',x-6,374,113,col);print(n+' / '+d+' 回合',x+264,366,34);
+    print(j?localise('对手', "Rivals"):localise('中方', "China"),x,251,36,mid);print(f+'%',x-6,374,113,col);print(n+' / '+d+localise(' 回合', " rounds"),x+264,366,siteEN?26:34);
     rect(x,425,482,38,'#293d4c');rect(x,425,f*4.82,38,col)
    })
   }else{
-   print('额外延迟',46,182,36,mid);print(step*100+' ms',38,321,110,gold);print('约 '+step*6+' 帧   /   60 FPS',47,453,34);
+   print(localise('额外延迟', "Added delay"),46,182,36,mid);print(step*100+' ms',38,321,110,gold);print(localise('约 ', "About ")+step*6+localise(' 帧   /   60 FPS', " frames   /   60 FPS"),47,453,34);
    for(let i=0;i<16;i++)rect(554+i*38,164,2,283,'#3b546d');
    for(let j=0;j<2;j++){
     let x=585+j*step*228,y=heightFor(j);
-    print(j?'响应':'按下',476,y-8,31,mid);rect(546,y,596,4,'#6b8796');rect(x,y-75,58,80,j?gold:sky);rect(x+27,y-54,3,107,j?gold:sky)
+    print(j?localise('响应', "Response"):localise('按下', "Press"),siteEN?420:476,y-8,siteEN?23:31,mid);rect(546,y,596,4,'#6b8796');rect(x,y-75,58,80,j?gold:sky);rect(x+27,y-54,3,107,j?gold:sky)
    }
    function heightFor(j){return 244+j*157}
   }
@@ -1807,12 +1855,12 @@ function workstation(room,id){
     c.fillText(id===1?(s<0?'R01–R06   /   MAPS':'ROUND REVIEW'):(s<0?'INPUT   /   LOG':'RESPONSE   /   LOG'),31,52);
     if(id===1&&s===1){
      c.fillStyle='#ffab72';c.font='bold 158px Arial';c.fillText('26',42,247);c.font='bold 61px Arial';c.fillStyle='#cbeafb';c.fillText('/ 109',254,244);
-     c.font='bold 36px Microsoft YaHei';c.fillText('取得优势后被翻盘',42,334)
+     c.font='bold 36px Microsoft YaHei';c.fillText(localise('取得优势后被翻盘', "Rounds lost after leading"),42,334)
     }else if(id===1){
      c.font='bold 38px Microsoft YaHei';
-     c.fillText('被翻盘的回合',31,142);
+     c.fillText(localise('被翻盘的回合', "Leads lost"),31,142);
      for(let j=0;j<2;j++){
-      c.fillStyle=j?'#85e7fc':'#ffab72';c.fillText((j?'防守':'进攻')+'   13',32,236+91*j);
+      c.fillStyle=j?'#85e7fc':'#ffab72';c.fillText((j?localise('防守', "Defence"):localise('进攻', "Attack"))+'   13',32,236+91*j,206);
       for(let i=0;i<13;i++)c.fillRect(252+i*26,199+j*91,18,43)
      }
     }else{
@@ -2033,13 +2081,13 @@ function stationPassage({gl,scene,rig,cam,canvas,wrap,courier,resume}){
  }
  function display(){
   const [name,en,project,desc]=bays[index];
-  let choices=[['1,000','6,000','10,000'],['全部','最多 1 人','至少 2 人'],['0 ms','100 ms','200 ms']][index];
+  let choices=[['1,000','6,000','10,000'],[localise('全部', "All"),localise('最多 1 人', "+1 only"),localise('至少 2 人', "+2 or more")],['0 ms','100 ms','200 ms']][index];
   let buttons=choices.map((s,j)=>'<button data-test="'+j+'">'+s+'</button>').join('');
-  cabin.innerHTML='<div class="bay-head"><button class="return-orbit" data-to="orbit">'+ico('arrow')+'返回空间站</button><div class="bay-title"><i>'+two(index)+'</i><h2>'+name+'</h2><span>'+en+'</span></div><div class="inside-actions"><button data-flight-sound aria-label="飞船音效"></button><button class="inside-nav">'+ico('dial')+'导航</button></div></div>'+
+  cabin.innerHTML='<div class="bay-head"><button class="return-orbit" data-to="orbit">'+ico('arrow')+`${localise("返回空间站", "Station")}</button><div class="bay-title"><i>`+two(index)+'</i><h2>'+name+'</h2><span>'+en+`</span></div><div class="inside-actions">${document.querySelector("header .locale").outerHTML}<button data-flight-sound aria-label="${localise("飞船音效", "Flight audio")}"></button><button class="inside-nav">`+ico('dial')+`${localise("导航", "Menu")}</button></div></div>`+
    '<div class="desk-controls"><div class="purpose"><b>'+project+'</b><p>'+desc+'</p></div>'+
-   '<div class="trial"><div class="choices" role="group" aria-label="'+['连接数','人数优势','延迟'][index]+'">'+buttons+'</div>'+
-   (index===2?'<button class="strike">'+ico('run')+'测试</button>':'')+'<output aria-live="polite"></output></div>'+
-   '<button class="primary cut inspect-bay" data-to="show/'+index+'">项目展台'+ico('arrow')+'</button></div>';
+   '<div class="trial"><div class="choices" role="group" aria-label="'+[localise('连接数', "Connections"),localise('人数优势', "Player advantage"),localise('延迟', "Delay")][index]+'">'+buttons+'</div>'+
+   (index===2?'<button class="strike">'+ico('run')+`${localise("测试", "Test")}</button>`:'')+'<output aria-live="polite"></output></div>'+
+   '<button class="primary cut inspect-bay" data-to="show/'+index+`">${localise("项目展台", "Showcase")}`+ico('arrow')+'</button></div>';
   flightAudio.paint();
   $('.inside-nav').onclick=openWheel;
   $$('#cabin [data-test]').forEach((b,n)=>b.onclick=()=>{
@@ -2055,9 +2103,9 @@ function stationPassage({gl,scene,rig,cam,canvas,wrap,courier,resume}){
   const sel=[loadIndex,reviewIndex,inputIndex][index];
   $$('#cabin [data-test]').forEach((b,i)=>b.setAttribute('aria-pressed',sel===(index===0?[0,4,6][i]:i)));
   const out=$('#cabin output');
-  if(index===0)out.textContent='间隔 P99  '+bench[sel][2].toFixed(1)+' ms';
-  if(index===1)out.textContent=comparisons[sel].map(([n,d],i)=>(i?'对手 ':'中方 ')+Math.round(n/d*100)+'%').join('  /  ');
-  if(index===2)out.textContent='额外延迟约 '+6*sel+' 帧';
+  if(index===0)out.textContent=localise('间隔 P99  ', "p99 ")+bench[sel][2].toFixed(1)+' ms';
+  if(index===1)out.textContent=comparisons[sel].map(([n,d],i)=>(i?localise('对手 ', "Rivals "):localise('中方 ', "China "))+Math.round(n/d*100)+'%').join('  /  ');
+  if(index===2)out.textContent=localise('额外延迟约 ', "Delay ≈ ")+6*sel+localise(' 帧', " frames");
   bank[index].refresh()
  }
  function clearPress(){
@@ -2068,10 +2116,10 @@ function stationPassage({gl,scene,rig,cam,canvas,wrap,courier,resume}){
   if(!active||index!==2||pos<1||!forward)return;
   clearPress();
   const button=$('.strike'),output=$('#cabin output');
-  button.classList.add('pending');output.textContent='已按下';
+  button.classList.add('pending');output.textContent=localise('已按下', "Pressed");
   const ack=()=>{
    button.classList.remove('pending');button.classList.add('responded');
-   output.textContent='已响应 · 设定 '+100*inputIndex+' ms';
+   output.textContent=localise('已响应 · 设定 ', "Response after ")+100*inputIndex+' ms';
    pressTime=performance.now();
    function tap(ts){
     if(!active||pressTime<0)return;
@@ -2160,8 +2208,8 @@ function stationPassage({gl,scene,rig,cam,canvas,wrap,courier,resume}){
   track.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+Math.max(.52,(ppu*.84+15)/57)+')';
   track.style.opacity=t(0,.026)*(1-t(.225,.334));
   hud.style.opacity=1-t(.915,.953);
-  let phase=pos<.215?'接近舱口':pos<.389?'减速对接':pos<.446?'锁紧接口':pos<.505?'对接完成':pos<.623?'进入前舱':pos<.739?'解锁舱门':pos<.816?'开启舱门':'进入舱室';
-  if(!forward)phase=pos>.815?'退出舱室':pos>.607?'关闭舱门':pos>.447?'返回飞船':pos>.389?'释放接口':pos>.19?'脱离舱口':'返回轨道';
+  let phase=pos<.215?localise('接近舱口', "Approaching"):pos<.389?localise('减速对接', "Slowing down"):pos<.446?localise('锁紧接口', "Locking"):pos<.505?localise('对接完成', "Docked"):pos<.623?localise('进入前舱', "Entering airlock"):pos<.739?localise('解锁舱门', "Unlocking"):pos<.816?localise('开启舱门', "Opening hatch"):localise('进入舱室', "Entering bay");
+  if(!forward)phase=pos>.815?localise('退出舱室', "Leaving bay"):pos>.607?localise('关闭舱门', "Closing hatch"):pos>.447?localise('返回飞船', "Boarding"):pos>.389?localise('释放接口', "Unlocking"):pos>.19?localise('脱离舱口', "Undocking"):localise('返回轨道', "Returning to orbit");
   if(tag!==phase){tag=phase;log.lastElementChild.textContent=phase}
   log.classList.toggle('sealed',clamp>.72&&pos<.598);
   log.style.setProperty('--fraction',forward?pos:1-pos);
@@ -2401,7 +2449,7 @@ function stationModel(parent){
 function orbitView(){
  const canvas=$('#orbital'),wrap=$('.panorama'),tags=$('#ports'),backup=$('#orbitalPoster');
  const pinNames=bays.map(a=>a[0]);
- tags.innerHTML=pinNames.map((n,i)=>'<button data-to="bay/'+i+'" class="port" aria-label="进入'+n+'">'+
+ tags.innerHTML=pinNames.map((n,i)=>'<button data-to="bay/'+i+`" class="port" aria-label="${localise("进入", "Enter ")}`+n+'">'+
   '<i class="leader" aria-hidden="true"></i><i class="beacon" aria-hidden="true"></i>'+
   '<span class="flag"><b>'+two(i)+'</b><span>'+n+ico('arrow')+'</span></span></button>').join('');
  const labels=$$('.port'),links=$$('.docks button');
@@ -2609,7 +2657,7 @@ function orbitView(){
   }catch(e){console.warn('Station rendering:',e.message);fallback()}
  }
  function sync(){
-  const b=$('#orbitPause');b.setAttribute('aria-label',b.title=play?'暂停空间站':'启动空间站');
+  const b=$('#orbitPause');b.setAttribute('aria-label',b.title=play?localise('暂停空间站', "Pause rotation"):localise('启动空间站', "Resume rotation"));
   b.innerHTML=play?'<svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg>':ico('run')
  }
  $('#orbitPause').onclick=()=>{play=!play;sync();resume()};
@@ -2652,6 +2700,7 @@ const routeFor=n=>'work/'+docs[n][2];
 const routeTab=n=>(screenId==='lab'?'lab/':'show/')+n;
 let pageTurn,version=0;
 function navigate(){
+ syncLanguageLinks();
  const rev=++version;
  const next=location.hash.split('/')[1]||'orbit';
  const inner=screenId==='bay',outside=screenId==='orbit';
@@ -2707,10 +2756,10 @@ function render(){
  if(station){
   page.replaceChildren();window.scrollTo(0,0);
   if(view==='bay'){
-   document.title=bays[current][0]+' · 杨雨霖 Yulin Yang';
+   document.title=bays[current][0]+localise(' · 杨雨霖 Yulin Yang', " · Yulin Yang");
    if(!orbital.enter(current,from==='orbit'))go('lab/'+current,true)
   }else{
-   document.title='杨雨霖 · Yulin Yang 个人作品集';
+   document.title=localise('杨雨霖 · Yulin Yang 个人作品集', "Yulin Yang — Software & Game Design");
    if(from==='bay')orbital.back();else if(from!=='orbit')orbital.mount()
   }
   return
@@ -2723,8 +2772,8 @@ function render(){
   $('#toBay').dataset.to='bay/'+current;
   $('#toBay span').textContent=bays[current][0];
   title=view==='lab'?labs[current].title:chapters[current].tag;
- }else title=view==='work'?docs[activeDoc][0]:view==='read'?'系统拆解':view==='profile'?'个人档案':'全部作品';
- document.title=view==='orbit'?'杨雨霖 · Yulin Yang 个人作品集':title+' · 杨雨霖 Yulin Yang';
+ }else title=view==='work'?docs[activeDoc][0]:view==='read'?localise('系统拆解', "Systems"):view==='profile'?localise('个人档案', "Profile"):localise('全部作品', "All projects");
+ document.title=view==='orbit'?localise('杨雨霖 · Yulin Yang 个人作品集', "Yulin Yang — Software & Game Design"):title+localise(' · 杨雨霖 Yulin Yang', " · Yulin Yang");
  if(view==='lab'){page.innerHTML=renderLab(current);instrument.mount(current)}
  else if(view==='show'){page.replaceChildren();if(from!=='show')viewer.reset(true)}
  else if(view==='profile'){page.innerHTML=profile();badge()}

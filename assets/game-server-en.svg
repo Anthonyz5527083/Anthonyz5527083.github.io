@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 590" width="1260" height="590" aria-labelledby="title desc" role="img">
+<title id="title">Go multiplayer server</title><desc id="desc">Clients send movement input over TCP. The gateway manages sessions through Redis. The lobby assigns rooms, and each room broadcasts a shared Protobuf snapshot every 50 milliseconds.</desc>
+<defs>
+ <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path fill="#0e766b" d="M0 0L8 4L0 8Z"/></marker>
+ <style>text{font:22px 'Segoe UI',sans-serif;fill:#243d54}.h{font-size:31px;font-weight:700}.k{font:700 19px Consolas,monospace;fill:#0e766b;letter-spacing:1px}.arrow{stroke:#0e766b;stroke-width:3;fill:none;marker-end:url(#a)}.panel{fill:white;stroke:#b3ced2;stroke-width:2}</style>
+</defs>
+<rect width="1260" height="590" fill="#f3f8fb" rx="14"/>
+<text class="k" x="42" y="54">GO  /  TCP  /  PROTOBUF</text>
+<text class="h" x="42" y="102">From player input to a shared room snapshot</text>
+<text x="1208" y="102" text-anchor="end">20 Hz · 2–8 players</text>
+<rect class="panel" x="42" y="148" width="300" height="179" rx="12"/>
+<rect class="panel" x="426" y="148" width="363" height="179" rx="12"/>
+<rect class="panel" x="874" y="148" width="340" height="179" rx="12"/>
+<rect class="panel" x="426" y="377" width="363" height="70" rx="12"/>
+<path class="arrow" d="M342 237H417"/><path class="arrow" d="M789 237H865"/>
+<path class="arrow" d="M605 327V368"/>
+<text class="k" x="70" y="190">01   CLIENT</text><text class="h" x="70" y="239">Send input</text><text x="70" y="286">Movement direction</text>
+<text class="k" x="452" y="190">02   GATEWAY</text><text class="h" x="452" y="239">Route messages</text><text x="452" y="286">Read and write goroutines</text>
+<text class="k" x="902" y="190">03   ROOM</text><text class="h" x="902" y="239">Advance state</text><text x="902" y="286">One tick every 50 ms</text>
+<text x="608" y="421" text-anchor="middle">Redis login sessions</text>
+<path class="arrow" d="M1044 327V489H188V338"/>
+<rect x="280" y="465" width="672" height="56" fill="#f3f8fb"/><text x="616" y="496" text-anchor="middle" class="k">ENCODE ONCE  /  BROADCAST TO THE ROOM</text>
+<text x="630" y="556" text-anchor="middle">A bounded queue per connection isolates slow clients.</text>
+</svg>

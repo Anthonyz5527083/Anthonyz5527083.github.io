@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fa">
+<title>Dodge timing lab — Yulin Yang</title>
+<meta name="description" content="Compare two input buffers during a 500 ms attack. Replay a preset, use the keyboard or try the touch controls.">
+<link rel="stylesheet" href="input-buffer.css">
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="en.html#/profile"><svg class="logo" viewBox="0 0 62 52" aria-hidden="true"><path fill="#10263f" d="M0 2h15l13 21 13-21h15L35 36v14H21V36Z"/><path fill="#ff8549" d="M19 2h18l-9 15zM39 46l15-24h8L45 50h-6z"/></svg>Yulin Yang</a>
+<div><a class="locale" href="input-buffer.html" lang="zh-CN" hreflang="zh-CN" title="切换到中文" aria-label="切换到中文">中文</a><a href="en.html#/work/ue5-feel">Project</a><a href="files/Yulin_Yang_Graduate_Software_Engineer_HK.pdf" download>CV ↓</a></div>
+</nav></header>
+<main class="wrap">
+<div class="tag">COMBAT LAB &nbsp;/&nbsp; 01</div>
+<h1>Dodge timing<em> · </em>Can you press early?</h1>
+<p class="intro">The attack lasts 500 ms. Both characters receive the same dodge input. Only B can store it until recovery.</p>
+<div class="grid">
+<section class="stage" aria-label="Side-by-side comparison and timeline">
+<div class="arenas">
+<div class="field"><canvas id="a" aria-hidden="true"></canvas><div class="lane"><b>A</b><strong>No buffer</strong><span id="outA"></span></div></div>
+<div class="field"><canvas id="b" aria-hidden="true"></canvas><div class="lane b"><b>B</b><strong id="bLabel">Buffer 100 ms</strong><span id="outB"></span></div></div>
+</div>
+<div class="timing"><div class="bar"><span class="legend"><i class="key"></i>Dodge</span><span class="legend"><i></i>B’s buffer</span><span id="clock" class="mono"></span></div>
+<div class="track"><div id="range"></div><div class="recovery"></div><div id="marker"></div><div id="cursor"></div></div>
+<div class="scale"><span>0</span><b>500 recovery</b><span>700 ms</span></div></div>
+</section>
+<aside>
+<div class="row"><h2>Replay</h2><button class="reset" id="reset">Reset ↺</button></div>
+<fieldset><legend>B’s buffer (ms)</legend><div class="options" id="choices">
+<button data-ms="0">0</button><button data-ms="50">50</button><button data-ms="100" aria-pressed="true">100</button><button data-ms="150">150</button><button data-ms="200">200</button>
+</div></fieldset>
+<label for="keyTime">Dodge input time<output id="keyRead" for="keyTime"></output></label>
+<input id="keyTime" type="range" min="0" max="700" step="1" value="450">
+<small id="window"></small>
+<div id="why" role="status"></div>
+<div class="control"><button id="replay">▶ Replay input</button><button id="speed" title="Change playback speed" aria-label="Change playback speed">0.5×</button></div>
+<div class="manual"><div class="subtitle">Try it live</div>
+<div class="control"><button id="attack"><kbd>J</kbd> Attack</button><button id="dodge"><kbd>K</kbd> Dodge</button></div>
+<small>Press J to attack, then K to dodge, or tap the buttons. Only the first dodge counts. Press J to retry.</small></div>
+</aside>
+</div>
+<section class="details" aria-label="Design notes">
+<article><h3><b>01</b>When does B store an input?</h3><p>The buffer opens just before recovery. An input exactly at its start counts. After recovery, both characters dodge immediately.</p></article>
+<article><h3><b>02</b>Does releasing the key cancel it?</h3><p>Only the press counts. Press at 450 ms and release at 470 ms. With a 100 ms buffer, B still dodges at 500 ms.</p></article>
+<article><h3><b>03</b>Is a longer buffer better?</h3><p>Set the input to 320 ms and compare 100 ms with 200 ms. A longer window accepts earlier inputs, but it can trigger a dodge after the player changes their mind.</p></article>
+</section>
+<div class="note"><span>Browser prototype. At half speed, one real second advances the simulation by 500 ms. Testing in UE5 is pending.</span><a href="en.html#/lab/2">Try the latency lab ↗</a></div>
+</main>
+<script src="input-buffer.js"></script>
+</body>
+</html>
