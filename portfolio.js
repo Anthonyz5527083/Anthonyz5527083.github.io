@@ -198,6 +198,9 @@ const reading=siteEN ? `<blockquote><p>How the design of VALORANT links split-se
 ` : readingZH;
 const graduateCV="Yulin_Yang_Graduate_Software_Engineer_HK.pdf";
 downloads[graduateCV]="files/"+graduateCV;
+for (const name of Object.keys(downloads)) {
+  if ((name===graduateCV || name.startsWith("杨雨霖-")) && name.endsWith(".pdf")) downloads[name]+="?v=20261219-k8s2014";
+}
 if(siteEN) graphs[0]="assets/game-server-en.svg";
 if(siteEN) graphs[1]="assets/ops-agent-evidence-en.svg";
 
@@ -1280,6 +1283,8 @@ function profile(){
  `<div class="bio"><div class="overline"><i class="stripe"></i>PERSONAL PROFILE</div><h2>${localise("杨雨霖", "Yulin Yang")}<em></em></h2><b>${siteEN?"SOFTWARE ENGINEER":"YULIN YANG"}</b>`+
  `<p>${localise("新南威尔士大学（UNSW Sydney）计算机科学本科，预计 2027 年 9 月授予学位。", "I study Computer Science at UNSW Sydney and expect to graduate in September 2027. I’m looking for a full-time software engineering role in Hong Kong.")}</p>`+
  `<p>${localise("我用 Go 写游戏服务端和 Kubernetes 排障 Agent，也做射击游戏系统拆解和职业比赛复盘。最近在研究玩家按下按钮之后，动作和反馈怎样衔接。", "I build multiplayer servers and Kubernetes diagnostic tools in Go. I also analyse competitive shooters and prototype how games respond to player input.")}</p>`+
+ '<p>'+localise('我向 K8sGPT 提交了临时容器配置误报的修复和两项回归测试，也在 K3s 上复测了社区的挂载故障修复。', "I submitted a fix and two regression tests for a ConfigMap false positive in K8sGPT. I also tested a contributor’s fix for a missed mount error on K3s.")+'</p>'+
+ '<div class="links">'+ext('K8sGPT PR #2014','https://github.com/k8sgpt-ai/k8sgpt/pull/2014')+ext(localise('K3s 复测记录','K3s test results'),'https://github.com/k8sgpt-ai/k8sgpt/issues/2012#issuecomment-7865093579')+'</div>'+
  `<h3>${localise("简历", "CV")}</h3><div class="resume-row">`+resumes.map(([t,file])=>{
   return '<div><span>'+t+' <small>PDF</small></span>'+viewFile(localise('打开', "Open"),file)+fileLink(localise('下载', "Download"),file)+'</div>'
  }).join('')+`</div><h3>${localise("联系", "Contact")}</h3><div class="reach"><a href="mailto:`+address+'">'+address+`</a><button id="copymail" title="${localise("复制邮箱", "Copy email")}" aria-label="${localise("复制邮箱", "Copy email")}">`+ico('copy-icon')+'</button>'+ext('GitHub',gh,'gh')+'</div></div></div>'
