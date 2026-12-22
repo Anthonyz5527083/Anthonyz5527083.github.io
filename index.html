@@ -1,124 +1,70 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f7fb">
-<title>杨雨霖 · Yulin Yang — 个人作品集</title>
-<meta name="description" content="杨雨霖的个人作品集，收录 Go 游戏服务端、Kubernetes 排障 Agent、VCT 比赛复盘与 UE5 手感研究。">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="locale.css?v=1">
-<link rel="alternate" hreflang="zh-CN" href="./">
-<link rel="alternate" hreflang="en" href="en.html">
-</head>
-<body>
-<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<symbol id="brand" viewBox="0 0 62 52"><path fill="currentColor" stroke="none" d="M0 2h15l13 21 13-21h15L35 36v14H21V36Z"/><path fill="#ff8549" stroke="none" d="M19 2h18l-9 15zM39 46l15-24h8L45 50h-6z"/></symbol>
-<symbol id="orbit-icon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11.4" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="17" ry="4.6" transform="rotate(-32 16 16)" stroke-width="1.5"/><circle cx="25" cy="8" r="3.1" stroke="none" fill="var(--hi)"/></symbol>
-<symbol id="flight" viewBox="0 0 24 24"><path d="m21 3-5.9 18-4.4-7.7-7.7-4.4zM11 13 21 3" stroke-width="1.8"/></symbol>
-<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 2.7 7v10L12 22l9.3-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.4l9.1 5.2"/></symbol>
-<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
-<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.9" r="4.2"/><path d="M3.9 21c.7-4.3 3.8-6.5 8.1-6.5s7.4 2.2 8.1 6.5Z"/></symbol>
-<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
-<symbol id="compress" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-<symbol id="layers" viewBox="0 0 24 24"><path d="M1.5 7 12 2 22.5 7 12 12zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
-<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 9.5A9 9 0 1 1 5 18"/></symbol>
-<symbol id="drag" viewBox="0 0 24 24"><path d="M15 6C19 6.6 22.3 8.3 22.3 11S17.9 16 12 16 1.7 13.8 1.7 11c0-1.7 1.9-3.5 5.3-4.4M9 12l4.5 4L9 20"/><path d="M12 2v6"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-<symbol id="folder" viewBox="0 0 24 24"><path d="M2 6V4h8l2 3h10v12H2zM2 10h20"/></symbol>
-<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M4 16v5h16v-5"/></symbol>
-<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
-<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.6A9.3 9.3 0 1 1 10.3 3a8.2 8.2 0 0 0 10.7 10.6Z"/></symbol>
-<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
-<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
-<symbol id="dial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16.6 7.4-2.9 6.3-6.3 2.9 2.9-6.3Z M12 1v3m0 16v3M1 12h3m16 0h3"/></symbol>
-<symbol id="lab" viewBox="0 0 24 24"><path d="M2 16 12 21 22 16 12 11Zm1-4V5l9-3 9 3v7M12 2v9M7 13V8l5 3 5-3v5"/></symbol>
-<symbol id="flip" viewBox="0 0 24 24"><path d="M2 9q1-6 10-6t10 6h-5m5-5v5M2 15q1 6 10 6t10-6M2 20v-5h5M12 7v10"/></symbol>
-<symbol id="copy-icon" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM4 15H3V3h12v1"/></symbol>
-<symbol id="point" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
-<symbol id="run" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></symbol>
-</defs></svg>
-<div class="sheet">
-<div id="contour" aria-hidden="true"></div>
-<header>
- <button class="brand" data-to="orbit" aria-label="杨雨霖的作品集首页"><svg class="logo"><use href="#brand"/></svg><span>杨雨霖<small>YULIN YANG</small></span></button>
- <nav aria-label="网站主导航">
-  <button id="openWheel" aria-label="环形导航" title="环形导航 (T)"><svg><use href="#dial"/></svg><span>导航</span></button>
-  <button class="current" data-action="home"><svg><use href="#cube"/></svg>项目展台</button>
-  <button data-action="all"><svg><use href="#grid"/></svg>全部作品<sup>07</sup></button>
-  <button data-action="profile"><svg><use href="#user"/></svg>个人档案</button>
- </nav>
- <aside><a class="locale" href="en.html" lang="en" hreflang="en" title="Switch to English" aria-label="Switch to English">EN</a><button class="square" id="sound" aria-label="关闭飞船音效"><svg><use href="#volume"/></svg></button><button class="square" id="theme" aria-label="夜间模式"><svg><use href="#moon"/></svg></button><button id="fullscreen" class="square" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button></aside>
-</header>
-<section id="landing" aria-label="轨道空间站首页">
- <div id="starfield" aria-hidden="true"></div>
- <div id="planet" aria-hidden="true"></div>
- <div class="panorama">
-  <div id="scopegrid" aria-hidden="true"></div>
-  <canvas id="orbital" aria-label="YL-01 空间站，可拖动旋转"></canvas>
-  <img id="orbitalPoster" alt="空间站与环形舱段" hidden>
-  <div id="ports"></div>
- </div>
- <div class="wordmark">
-  <div class="station-tag"><svg><use href="#orbit-icon"/></svg><span>YL–01</span><span>轨道游戏实验室</span></div>
-  <h1 aria-label="Yulin"><svg viewBox="0 0 590 127" aria-hidden="true" stroke="none">
-   <path fill="currentColor" stroke="none" d="M0 2h37l34 53 34-53h36L87 83v42H55V83ZM147 2h32v69q0 26 28 26h12q28 0 28-26V2h32v72q0 53-58 53h-16q-58 0-58-53ZM298 2h32v94h73v29H298ZM418 2h32v123h-32ZM471 2h34l54 73V2h31v123h-33l-55-74v74h-31Z"/>
-   <path fill="var(--hi)" stroke="none" d="M52 2h38L71 32Z"/></svg></h1>
-  <div class="headline"><i class="stripe"></i><strong>杨雨霖</strong><span>游戏开发与策划</span></div>
-  <div class="gate"><button class="primary cut" data-to="bay/0"><svg><use href="#flight"/></svg>进入空间站<svg><use href="#arrow"/></svg></button><button data-action="profile">个人档案<svg><use href="#external"/></svg></button></div>
- </div>
- <div class="deckfoot">
- <div class="flight-id"><svg viewBox="0 0 44 32" class="insignia" aria-hidden="true"><path d="M1 26 18 4h8L9 26zm14 0L32 4h4l-8 10 10 12h-8l-6-7-5.5 7Z" stroke="none" fill="currentColor"/><circle cx="39" cy="7" r="3" fill="var(--hi)" stroke="none"/></svg><div>YL–01 <small>ORBITAL STATION</small></div></div>
- <div class="docks"><button data-to="bay/0"><b>01</b>联机压测舱</button><button data-to="bay/1"><b>02</b>对局分析舱</button><button data-to="bay/2"><b>03</b>输入测试舱</button></div>
- <div class="flighttools"><span><svg><use href="#drag"/></svg>拖动旋转</span><button id="orbitReset" class="square" title="恢复初始视角" aria-label="恢复初始视角"><svg><use href="#reset"/></svg></button><button id="orbitPause" class="square" aria-label="暂停空间站"></button></div>
- </div>
- <div id="passage" hidden>
-  <div class="tracker" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="travel-bar"><div class="travel-log"><b></b><span></span></div><button data-flight-sound aria-label="飞船音效"></button><button id="jump">跳过动画 <svg><use href="#arrow"/></svg></button></div>
- </div>
- <section id="cabin" aria-label="轨道实验舱" hidden></section>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5eb">
+<title>杨雨霖 · 简历与项目</title>
+<script>if(!matchMedia('(max-width: 720px), (pointer: coarse) and (max-width: 1024px) and (max-height: 600px)').matches){location.replace('classical.html'+location.search+location.hash)}</script><style>
+*{box-sizing:border-box}
+html{background:#f7f5eb;color:#22231c;font:16px/1.74 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:auto;max-width:780px;padding:0 clamp(20px,6vw,48px) 32px;overflow-wrap:anywhere}
+header,header div,footer,nav,section div,.stars{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap}
+header,footer,.stars{justify-content:space-between}
+header{padding:13px 0;border-bottom:1px solid #ada997;font-size:14px}
+header span{font:italic 18px Georgia,serif}
+a{display:inline-block;color:#79391f;text-underline-offset:4px;text-decoration-color:#bc9378;padding:5px 0}
+a:focus-visible{outline:2px solid #884627;outline-offset:3px}
+header a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,8vw,54px)/1.16 Georgia,STSong,SimSun,serif;letter-spacing:-.04em;margin:26px 0 9px}
+h2{font-size:19px;line-height:1.45;margin:0 0 8px}
+small{display:block;color:#575649;font-size:14px}
+nav{margin:14px 0 26px;gap:8px}
+nav a{padding:10px 16px;border:1px solid #27271d;border-radius:26px;text-decoration:none;color:#26261d;font-size:14px}
+nav a:first-child{background:#23241c;color:#fffdf3}
+section{padding:23px 0;border-top:1px solid #c6c1b1;scroll-margin-top:10px}
+section div,footer{font-size:14px}
+section p{color:#393b31}
+section div{margin-top:5px}
+section :is(p,div)+p{margin-top:12px}
+section .stars{font-size:13px;margin:0 0 11px;color:#646251;gap:0 10px}
+.stars a{padding:0;font-weight:600;text-decoration:none}
+footer{border-top:1px solid #ada997;padding-top:14px}
+@media(max-width:480px){html{font-size:15px}nav a{padding:9px 12px}header div{gap:12px}h2{font-size:18px}}
+@media(max-width:350px){nav a{padding:9px 10px;font-size:13px}header{font-size:13px}header span{font-size:16px}}
+@media print{html{background:white;font-size:11pt}section{break-inside:avoid}nav,header div{display:none}}</style></head>
+<body id="home">
+<header><span>Yulin Yang</span><div><a lang="en" href="lite-en.html">EN</a><a href="classical.html">完整作品集 ↗</a></div></header>
+<main>
+<h1>杨雨霖</h1>
+<p>后端与 Agent 开发 · 游戏策划</p>
+<small>新南威尔士大学 · 计算机科学本科<br>预计 2027 年 9 月毕业</small>
+<a href="mailto:a74983104@gmail.com">a74983104@gmail.com</a>
+<nav id="resume" aria-label="简历 PDF"><a href="files/backend.pdf">后端与 Agent 简历 ↓</a><a href="files/design.pdf">游戏策划简历 ↓</a></nav>
+<section id="k8sgpt">
+<h2 id="story0">开源贡献 · K8sGPT</h2>
+<div class="stars"><a href="https://github.com/k8sgpt-ai/k8sgpt">★ 8,407 GitHub Stars</a><time datetime="2026-12-23">截至 2026-12-23</time></div>
+<p>我在 K3s 上发现，临时容器正在读取的 ConfigMap 被 K8sGPT 标成了“未使用”。我把三类容器的检查逻辑统一起来，补了两项回归测试。修复已合并。</p>
+<div><a href="https://github.com/k8sgpt-ai/k8sgpt/pull/2014">已合并的 PR #2014 ↗</a><a href="https://github.com/k8sgpt-ai/k8sgpt/issues/2011">问题报告 #2011 ↗</a></div>
+<p>复测社区补丁时，我还发现同一秒内的调度事件可能盖过挂载告警。我提交的第二个补丁已通过维护者评审，尚未合并。</p>
+<div><a href="https://github.com/k8sgpt-ai/k8sgpt/issues/2012#issuecomment-7865093579">社区补丁复测 ↗</a><a href="https://github.com/k8sgpt-ai/k8sgpt/pull/2018">PR #2018 ↗</a></div>
 </section>
-<main id="home">
- <div class="hero">
-  <div id="copy" aria-live="polite" aria-atomic="true"></div>
-  <div class="actions"><button class="primary cut" id="inspect">查看项目<svg><use href="#arrow"/></svg></button><button id="explode" aria-pressed="false"><svg><use href="#layers"/></svg><span>拆解模型</span></button></div>
- </div>
- <section class="visual" aria-label="交互展品">
-  <div class="stage">
-   <div class="bignum" aria-hidden="true">01</div>
-   <div class="disc"></div>
-   <div class="halo" aria-hidden="true"></div>
-   <div class="shade"></div>
-   <canvas id="machine" aria-label="三维机箱模型，可拖动旋转"></canvas>
-   <img id="still" alt="展品的静态视图" hidden>
-   <div id="keys"></div>
-  </div>
-  <button id="toBay"><svg><use href="#arrow"/></svg><span></span></button>
-  <button id="enter" class="entry cut"><svg><use href="#lab"/></svg>实验详情<svg><use href="#external"/></svg></button>
-  <div class="viewtools"><div><svg><use href="#drag"/></svg><span id="gesture">拖动旋转</span></div><button id="restore" title="恢复初始角度"><svg><use href="#reset"/></svg>复位</button></div>
- </section>
+<section id="ops-agent">
+<h2>Kubernetes 排障 Agent</h2>
+<p>我用 Go 写了一个只读排障工具，能按行号核对诊断依据。在 14 个模拟故障上各做两轮测试，DeepSeek 一次拿到完整材料时答对 28 次，自己选工具时答对 18 次。</p>
+<div><a href="https://github.com/Anthonyz5527083/ops-agent">项目源码 ↗</a><a href="https://github.com/Anthonyz5527083/ops-agent/blob/main/docs/EXPERIMENT.md">评测记录 ↗</a></div></section>
+<section id="game-server">
+<h2 id="story1">Go 多人游戏服务端</h2>
+<p>每个房间支持 2 到 8 名玩家，服务端每 50 毫秒更新一次位置。在一次单机回环压测中，6,000 个模拟连接下的快照间隔 P99 为 51.9 毫秒。</p>
+<div><a href="https://github.com/Anthonyz5527083/game-server">项目源码 ↗</a><a href="https://github.com/Anthonyz5527083/game-server/blob/main/docs/BENCHMARK.md">压测记录 ↗</a></div></section>
+<section id="breakdown">
+<h2 id="story2">《无畏契约》系统拆解</h2>
+<p>队友倒下后，该补枪还是保枪？我把本局胜率、下一局的装备预算和个人战绩放在一起，分析两种选择各自的代价。</p>
+<div id="mindmap"><a href="files/analysis.pdf">阅读系统拆解 PDF</a><a href="files/analysis.xmind">下载 XMind 脑图</a></div></section>
+<section id="archive"><h2 id="relay">《幻兽帕鲁》联机中转</h2>
+<p>从悉尼连广州，数据包却绕到了法兰克福。我在香港搭了个中转，延迟从 382 毫秒降到 130–175 毫秒。</p>
+<div><a href="https://github.com/Anthonyz5527083/cross-border-game-relay/blob/main/README.zh-CN.md">查看项目 ↗</a></div></section>
+<section id="about"><h2 id="profile">关于我</h2>
+<p>我平时常读德国古典哲学。大学里有段时间我挺迷茫的，不知道以后想做什么。这几年，我一路见证了生成式 AI 的发展，后来自己也写了个排障 Agent。我想让 AI 的回答更可靠，为它的进步出一份力。</p></section>
 </main>
-<main id="page" hidden tabindex="-1"></main>
-<footer>
- <div class="footer-index"><div><b id="count">01</b><i>/</i>03</div><span class="code"></span></div>
- <div class="tabs" aria-label="切换作品方向"></div>
- <div class="turn">
- <button id="prev" class="square" aria-label="上一件展品" title="上一件展品（←）"><svg><use href="#arrow"/></svg></button>
- <button id="next" class="square" aria-label="下一件展品" title="下一件展品（→）"><svg><use href="#arrow"/></svg></button>
- </div>
-</footer>
-</div>
-<dialog id="wheel" aria-label="环形导航">
- <div class="wheelbar"><span>快速导航</span><button id="hideWheel" aria-label="关闭导航" class="square"><svg><use href="#close"/></svg></button></div>
- <div class="dialwrap"><svg id="sectors" viewBox="-300 -300 600 600"></svg><div id="dialnames"></div><button id="hub" aria-label="前往当前选项"></button></div>
- <div class="railkeys"><span>← → 切换</span><span>Enter 进入</span><span>Esc 返回</span></div>
-</dialog>
-<div id="toast" role="status"></div>
-<dialog id="zoom" aria-label="查看原图"><div class="zoombar"><button id="larger">放大 ＋</button><button id="smaller">缩小 −</button><button id="adapt">适应窗口</button><button id="closeimg" aria-label="关闭原图"><svg><use href="#close"/></svg></button></div><div id="viewport"><img id="fullimg" alt=""></div></dialog>
-<script src="three.min.js"></script>
-<script src="portfolio.js?v=20261219-k8s2014"></script>
-</body>
-</html>
+<footer id="contact"><a href="mailto:a74983104@gmail.com">a74983104@gmail.com</a><a href="https://github.com/Anthonyz5527083/">GitHub ↗</a></footer>
+</body></html>

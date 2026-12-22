@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yulin Yang · Portfolio — The Classical Edition</title>
+<meta name="description" content="Yulin Yang, UNSW Computer Science. K8sGPT contributions, Kubernetes, real-time game servers and game design.">
+<meta name="theme-color" content="#141512"><style>:root{--ivory:#f6f4eb;--ink:#1b1c18;--paper:#e9e7dc;--sans:Arial,"Microsoft YaHei","PingFang SC",sans-serif;--serif:"Times New Roman","Songti SC",SimSun,serif;--pad:2.4vw;--h:max(600px,100vh)}
+@supports(height:100svh){:root{--h:max(600px,100svh)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{background:#161613;color:var(--ivory);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,a,summary{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;padding:0}
+a{text-decoration:none}
+a:hover,button:hover,summary:hover{opacity:.8}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px dashed currentColor;outline-offset:4px}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+svg{display:block}
+svg:not(.lines,.trace,.mark){width:1.15em;height:1.15em;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+header,.brand,.utilities,header summary,.art-link,.git,.cv a,.copies a,.contents a,.menu a,.credit a,.openart,.scroll,.jump,.legend,.choices,.actions,.actions a,.credits a,footer,.gallerytop,.galleryfoot,.galleryfoot a{display:flex;align-items:center}
+header{position:fixed;inset:0 0 auto;z-index:30;padding:max(14px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) 29px max(var(--pad),env(safe-area-inset-left));gap:clamp(24px,3vw,58px);background:linear-gradient(#09090594,transparent);font-weight:600;font-size:14px;pointer-events:none}
+header>*{pointer-events:auto}
+.brand{font-size:18px;letter-spacing:-.055em;gap:8px}
+.brand span{opacity:.7;font-weight:400;font-size:16px;letter-spacing:-.025em}
+.mark{width:29px;height:29px}
+.art-link,header summary,.git{gap:7px}
+.utilities{margin-left:auto;gap:clamp(16px,2vw,36px)}
+header details{position:relative}
+.cv summary{color:var(--ink);background:var(--ivory);padding:10px 19px;border-radius:60px;font-size:14px}
+.cv summary svg{transform:rotate(-135deg)}
+header details>nav,.cv>div{position:absolute;top:calc(100% + 16px);width:252px;background:var(--ivory);color:var(--ink);border-radius:12px;box-shadow:0 12px 33px #0003;padding:9px 17px}
+.menu nav{left:-18px}
+.cv>div{right:0}
+.cv a,.copies a,.menu a{justify-content:space-between;gap:12px;padding:12px 0}
+.cv a+a,.copies a+a,.menu a+a{border-top:1px solid #8887}
+.cv a span,.copies a span{display:flex;align-items:center;gap:6px;font:12px Arial}
+.prologue{position:relative}
+.stage{position:relative}
+.enhanced .prologue{height:calc(var(--h) + 90svh)}
+.enhanced .stage{position:sticky;top:0;height:var(--h)}
+.plate{isolation:isolate;position:relative;overflow:hidden;height:var(--h);background:#1a1916}
+.plate picture,.plate img,.plate:after,.lines,#light,.trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.plate picture{z-index:-3}
+.at-cover .plate:not(.cover) img{display:none}
+.plate img{object-fit:cover;object-position:50% 50%}
+.cover img{object-position:50% 46%}
+.plate:after{content:"";z-index:-1;background:linear-gradient(0deg,#090a08c7 0,transparent 34%,transparent 80%,#14140535)}
+.cover:after{background:linear-gradient(0deg,#100c09b8,transparent 27%,transparent 78%,#05030033)}
+.lines{opacity:.15;z-index:0;stroke-width:.77}
+.frame{position:absolute;top:calc(var(--h) * .5);left:50%;transform:translate(-50%,-50%);width:clamp(308px,25.5vw,470px);height:clamp(454px,60svh,690px);padding:clamp(17px,1.65vw,30px);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;color:#fffef6}
+.frame:before{content:"";position:absolute;inset:0;background:linear-gradient(#0807042e 0%,#08070400 21%,transparent 42%,#0d0b0887 66%,#100f0a7a);opacity:var(--outline,1);z-index:-1}
+.trace{fill:none;stroke:#fffef6ac;stroke-width:1;opacity:var(--outline,1)}
+.trace rect{vector-effect:non-scaling-stroke}
+.logotype,.contents{display:block;pointer-events:auto;line-height:1;color:#fffcf5;text-shadow:0 1px 8px #0804024d}
+.logotype{width:100%;font-size:clamp(40px,3.55vw,68px)}
+.logotype h1{font-size:1em;letter-spacing:-.078em;line-height:.94;font-weight:600;white-space:nowrap}
+.logotype i,h2 i{font:italic 1.08em/.8 var(--serif);letter-spacing:-.075em}
+.logotype span{display:block;margin-top:.4em;font-size:.45em;font-weight:550;letter-spacing:.05em}
+.lead{font:600 clamp(16px,1.38vw,25px)/1.35 var(--serif);margin-bottom:clamp(18px,2.6vh,32px);opacity:var(--outline,1);text-shadow:0 1px 8px #08040266}
+.lead em{font-weight:400;font-size:.95em;letter-spacing:-.04em}
+.contents{font-size:clamp(17px,1.6vw,28px);font-weight:600;letter-spacing:-.045em}
+.contents a{justify-content:space-between;min-height:1.2em;padding-block:.09em}
+.contents a:nth-child(n+4):lang(zh-CN){font-size:.88em;letter-spacing:0;min-height:1.47em}
+.highlight{display:block;font:500 clamp(12px,1vw,17px)/1.25 var(--sans);color:#ffe0a2;letter-spacing:0;margin:5px 0 6px}
+.menu .highlight,.reading .highlight{display:none}
+.contents a em,.menu a em{font:normal .75em/1 var(--serif);opacity:.9;letter-spacing:0}
+.contents a:hover{opacity:1}
+.contents a span{transition:transform .24s}
+.contents a:hover span{transform:translateX(.35em)}
+.contents a:hover em{font-size:0}
+.contents a:hover em::after{content:"↗";font:16px var(--sans)}
+.enhanced .frame .labelspot,.enhanced .frame .navspot{flex-shrink:0}
+.flying{position:fixed;transform-origin:0 0;z-index:14;will-change:transform}
+.reading .flying{mix-blend-mode:difference;text-shadow:none}
+.reading .contents a{opacity:.6}
+.reading .contents a[aria-current],.reading .contents a:hover{opacity:1}
+.reading .contents a[aria-current] span:after{content:" •"}
+.pale header{color:var(--ink);background:linear-gradient(var(--paper),#e9e7dce6 60%,transparent)}
+.pale header .cv summary{background:var(--ink);color:var(--ivory)}
+html:not(.interactive) header{background:linear-gradient(#10100df2,#10100dda 63%,transparent)}
+.credit,.openart,.scroll{position:absolute;bottom:max(clamp(23px,4vh,55px),env(safe-area-inset-bottom));z-index:2;color:var(--ivory);text-shadow:0 1px 4px #0009}
+.credit{left:var(--pad);line-height:1.25;font-size:14px}
+.credit a{gap:6px}
+.credit small{font:italic 14px/1.6 var(--serif);opacity:.85}
+.openart{right:var(--pad);gap:9px;font-size:14px;padding-block:10px}
+.openart svg{font-size:19px}
+.scroll{left:50%;transform:translateX(-50%);font-size:13px;gap:10px;letter-spacing:.04em;flex-direction:column}
+.scroll svg,.jump svg{font-size:20px}
+.scroll:hover svg,.jump:hover svg{transform:translateY(4px)}
+.scroll svg,.jump svg{transition:transform .25s}
+#light{position:fixed;z-index:6}
+#reading-line{display:none}
+.flow main{background:var(--paper)}
+.flow #reading-line{display:block;position:fixed;z-index:32;top:0;left:0;width:100%;height:2px;transform-origin:left;background:linear-gradient(90deg,#ac7435,#e2b368 85%,#ffe8ad);pointer-events:none}
+.flow #reading-line:after{content:"";position:absolute;right:0;top:0;width:20px;height:2px;box-shadow:0 0 8px #ffc45b;background:#ffe8b1}
+.flow .story:before,.flow .contribution:before{display:none}
+.flow .paper{isolation:isolate;overflow:clip}
+.flow .paper .ink{transform:translate3d(0,calc(46px * var(--offset,0)),0);opacity:calc(1 - .84 * var(--offset,0))}
+.flow .paper small.ink{display:block}
+.flow .paper h3.ink{transform:translate3d(0,calc(76px * var(--offset,0)),0) skewY(calc(3deg * var(--offset,0)));transform-origin:left}
+.flow .paper .study.ink{transform:translate3d(0,calc(74px * var(--offset,0)),0) rotate(calc(3deg * var(--offset,0))) scale(calc(1 - .1 * var(--offset,0)))}
+.flow .paper .ink:is(:target,:focus-within){transform:none;opacity:1}
+.flow :is(.records a,.row,.copies a+a,footer){position:relative;border-top-color:transparent}
+.flow :is(.records a,.row,.copies a+a,footer):before{content:"";position:absolute;inset:0 0 auto;height:1px;background:#8d897c99;transform:scaleX(var(--rule,1));transform-origin:left}
+.engraving{display:none}
+.flow .engraving{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.engraving>div{position:absolute;left:6.5%;top:50%;width:25vw;aspect-ratio:1;opacity:.35;color:#957549}
+svg.dial:not(.lines,.trace,.mark){width:100%;height:100%;stroke-width:.65;overflow:visible}
+.dial g{transform-origin:0 0}
+.flow .plate .word h2{transform-origin:left center}
+.flow .plate .word p{text-wrap:balance}
+@media(max-width:900px){
+ .engraving>div{left:102%;width:clamp(225px,68vw,400px);opacity:.19}
+ .flow .paper .study.ink{transform:translate3d(0,calc(56px * var(--offset,0)),0) scale(calc(1 - .08 * var(--offset,0)))}
+}
+@media print{
+ .flow #reading-line,.flow .engraving,#light{display:none!important}
+ .flow .paper .ink{opacity:1!important;transform:none!important}
+}
+.enhanced .p0{position:absolute;inset:0;clip-path:circle(0%);z-index:4}
+.enhanced #k8sgpt{position:absolute;top:90svh;height:1px;width:1px}
+.p0 picture{background:url("data:image/webp;base64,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") 50% 45%/cover no-repeat}
+.p0 img{object-position:50% 45%}
+.p1 img{object-position:50% 55%}
+.p2 img{object-position:50% 57%}
+.plate:not(.cover):after{background:linear-gradient(0deg,#0b0a07de,transparent 36%),linear-gradient(90deg,#0a09044d,transparent 64%),linear-gradient(#0004,transparent 20%)}
+.p1:not(.cover):after,.p2:not(.cover):after{background:linear-gradient(0deg,#100e0bd6,transparent 43%),linear-gradient(90deg,#0b090566,transparent 76%),linear-gradient(#0005,transparent 32%)}
+.plate:not(.cover) .credit{left:21vw}
+.word{position:absolute;left:21vw;bottom:19%;text-shadow:0 2px 17px #150e0575}
+.p0 .word{bottom:29%}
+.word>span,.paper>small,.prose>small{font:600 13px var(--sans);letter-spacing:.1em}
+h2{font:normal clamp(77px,10vw,212px)/.98 var(--serif);letter-spacing:-.07em;margin:.16em 0 .15em -.038em}
+.word p{font:500 clamp(19px,2vw,41px)/1.35 var(--serif);letter-spacing:-.035em}
+.jump{width:44px;height:44px;justify-content:center;border-radius:50%;border:1px solid #fff9;margin-top:30px}
+.chapter-links,.merged-link,.star-count,.records b{display:flex;align-items:center;gap:10px}
+.chapter-links{gap:22px;margin-top:clamp(12px,3.5vh,30px)}
+.chapter-links .jump{margin-top:0}
+.merged-link{font:600 15px var(--sans);text-shadow:0 1px 5px #000}
+.star-count{flex-wrap:wrap;width:fit-content;margin:13px 0 25px;gap:5px 10px;color:#7c391f;font-size:15px;font-weight:bold}
+.star-count time,.records span{color:#59594d;font:13px/1.4 var(--sans)}
+.records{align-self:center}
+.records small{font-weight:600;letter-spacing:.04em}
+.records a{display:block;border-top:1px solid #99988b;margin-top:16px;padding:19px 0 4px}
+.records b{font-size:17px;line-height:1.35;justify-content:space-between}
+.records a p{font-size:15px;line-height:1.7;margin:11px 0 6px}
+.records a:hover b{color:#824127}
+.contribution{border-bottom:1px solid #a5a395}
+.contribution,.story,.study,.bio>*{min-width:0;overflow-wrap:anywhere}
+.contribution .prose,.records,.story .prose{min-width:0}
+.paper{background:var(--paper);color:var(--ink);padding:clamp(76px,9vw,196px) 7vw clamp(76px,9vw,196px) 21vw;position:relative}
+.story:before{position:absolute;content:"";left:0;right:0;top:-26px;height:27px;background:inherit;clip-path:polygon(0 22%,3% 50%,4% 46%,8% 69%,9% 58%,14% 76%,17% 70%,21% 48%,24% 76%,27% 28%,31% 42%,34% 20%,38% 52%,44% 62%,48% 35%,50% 42%,52% 21%,56% 57%,60% 38%,62% 48%,66% 21%,67% 25%,69% 12%,71% 37%,74% 30%,78% 70%,82% 10%,88% 67%,93% 32%,96% 37%,100% 18%,100% 100%,0 100%)}
+.story,.bio,.contribution{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw}
+.contribution:before{content:"";position:absolute;inset:-10px 0 auto;height:11px;background:inherit;clip-path:polygon(0 12%,15% 57%,23% 15%,40% 44%,52% 7%,72% 46%,84% 17%,100% 33%,100% 100%,0 100%)}
+#ops-agent:before{display:none}
+h3{font:normal clamp(37px,3.6vw,72px)/1.13 var(--serif);letter-spacing:-.065em;margin:20px 0 36px}
+.paper p{line-height:1.85;margin:0 0 15px;color:#414239;font-size:clamp(16px,1.18vw,22px)}
+.bio p:first-child{text-wrap:balance}
+.actions{gap:15px 25px;flex-wrap:wrap;margin-top:32px}
+.actions a,.bio a{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.actions a:first-child{background:var(--ink);color:var(--ivory);padding:13px 20px;border-radius:42px}
+.study{align-self:center;border:1px solid #47463765;padding:26px}
+.legend,.choices,.gallerytop,footer,.galleryfoot{justify-content:space-between}
+.legend{font-size:13px;font-weight:600}
+.legend span{font:italic 16px var(--serif)}
+.example{min-height:185px;padding-top:28px}
+.example strong{font:normal clamp(44px,4.8vw,95px) var(--serif);letter-spacing:-.075em}
+.example em{margin-left:8px;font:italic clamp(16px,1.35vw,23px) var(--serif)}
+.example p{font-size:15px;margin-top:12px}
+.choices{border-top:1px solid #45433844;gap:8px;padding-top:15px}
+.choices button{font-size:14px;padding-block:5px;opacity:.55}
+.choices [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
+#archive,#profile{border-top:1px solid #a5a395}
+.hegel{background:#10080b}
+.hegel picture{right:0;left:auto;width:66%;mask-image:linear-gradient(90deg,transparent,#000 29%)}
+.hegel img{object-position:50% 39%}
+.hegel .word{bottom:34%}
+.row{display:grid;grid-template-columns:minmax(180px,30%) auto 22px;align-items:center;border-top:1px solid #8d897c8a;padding:24px 0;gap:15px;scroll-margin-top:82px}
+.row b{font-size:19px;letter-spacing:-.03em}
+.row:hover,.credits a:hover,.bio a:hover{color:#824127}
+.copies a{display:flex;justify-content:space-between}
+#profile{padding-bottom:max(30px,env(safe-area-inset-bottom));min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+#profile footer{margin-top:auto}
+.credits{margin:70px 0;font-size:14px}
+.credits a{padding-block:16px;border-bottom:1px solid #bdb9b0;gap:15px}
+.credits a svg{margin-left:auto}
+footer{border-top:1px solid;padding:23px 0 8px;font-size:14px}
+#gallery{width:100vw;height:100svh;max-width:100vw;max-height:100svh;background:#131412;color:var(--ivory);padding:0;border:0}
+#gallery[open]{display:grid;grid-template-rows:auto 1fr auto}
+html:has(dialog[open]){overflow:hidden}
+#gallery::backdrop{background:#131412}
+.gallerytop,.galleryfoot{padding:12px var(--pad);gap:10px}
+.gallerytop{font:italic 17px var(--serif)}
+.galleryfoot{padding-block:20px 28px;text-align:center}
+.galleryfoot a{font-size:18px;justify-content:center;gap:8px}
+.galleryfoot small{opacity:.7}
+.painting{min-height:0;position:relative}
+.painting img{width:100%;height:100%;position:absolute;object-fit:contain;inset:0}
+#gallery button{padding:12px;font-size:22px}
+#prev svg{transform:rotate(180deg)}
+@media(min-aspect-ratio:2/1){.cover img{object-position:center 43%}}
+@media(min-aspect-ratio:8/5){
+ .hegel picture{width:calc(var(--h) * 1.01);right:calc(33% - var(--h) * .505);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 86%,transparent)}
+}
+@media(max-width:1120px){
+ .frame{width:280px;padding:16px}
+ .logotype{font-size:39px}
+ .lead{font-size:16px}
+ .contents{font-size:18px}
+ .labelspot,.navspot{position:relative}
+ .study{padding:18px}
+ .paper{padding-right:4vw}
+ .story,.bio,.contribution{gap:4vw}
+ .row{grid-template-columns:180px auto 22px}
+ .brand span{display:none}
+}
+@media(max-width:900px){
+ :root{--pad:4vw}
+ .reading .flying{visibility:hidden}
+ .word,.plate:not(.cover) .credit{left:6vw}
+ .paper{padding-inline:6vw}
+ .frame{width:285px}
+ .git{display:none}
+ .lead{font-size:17px}
+ .cover img{object-position:52% 45%}
+ .credits a{display:grid;grid-template-columns:1fr auto;gap:3px}
+ .credits span{grid-row:2}
+ .credits a svg{grid-row:1/3;grid-column:2}
+}
+@media(max-width:720px){
+ :root{--pad:5vw;--h:max(550px,100vh)}
+ @supports(height:100svh){:root{--h:max(550px,100svh)}}
+ header{font-size:13px;gap:16px;padding-top:max(11px,env(safe-area-inset-top));white-space:nowrap}
+ .brand,.menu summary,.utilities>a:not(.git){display:flex;align-items:center;min-height:40px}
+ .brand{font-size:16px;gap:6px}.mark{width:24px;height:24px}
+ .utilities{gap:14px}
+ .art-link{display:none}
+ .cv summary{font-size:12px;padding:8px 11px}
+ .cv summary svg{display:none}
+ .menu nav{left:-90px}
+ .cv>div,.menu nav{max-height:calc(100vh - 88px);overflow:auto}
+ .frame{top:calc(var(--h) * .49);width:65vw;max-width:315px;height:calc(var(--h) * .645);padding:16px}
+ .logotype{font-size:clamp(32px,9vw,42px)}
+ .logotype span{font-size:17px}
+ .lead{font-size:15px;line-height:1.34;margin-bottom:16px}
+ .contents{font-size:17px}
+ .contents a,.contents a:nth-child(n+4):lang(zh-CN){min-height:clamp(25px,3.5svh,32px)}
+ .frame:before{background:linear-gradient(#0b080529 0%,transparent 26%,transparent 45%,#0b080596 62%,#0b080568)}
+ .scroll{display:none}
+ .credit{font-size:12px;max-width:68vw}
+ .credit small{font-size:12px}
+ .openart{font-size:13px}
+ .plate img{object-position:54% center}
+ .cover img{object-position:52% 45%}
+ .p0 picture{background-position:72% center}
+ .p0 img{object-position:72% center}
+ .p2 img{object-position:50% 57%}
+ .word,.p0 .word{bottom:21%;width:88%}
+ h2{font-size:clamp(50px,14vw,92px)}
+ .word p{font-size:19px;max-width:92%}
+ .paper{padding-block:68px}
+ .story,.bio,.contribution{grid-template-columns:100%;gap:42px}
+ h3{font-size:34px;margin:18px 0 22px}
+ .example{min-height:155px}
+ .row{grid-template-columns:1fr 23px;gap:5px}
+ .row span{grid-row:2;font-size:14px}
+ .row svg{grid-column:2;grid-row:1/3}
+ .row b{font-size:17px}
+ .actions a{font-size:14px}
+ .actions{gap:15px}
+ .galleryfoot{padding-inline:10px}
+ .galleryfoot small{display:block;font-size:12px;text-wrap:balance}
+ .galleryfoot a{font-size:15px;margin-bottom:8px}
+ .galleryfoot button{padding:6px}
+}
+@media(max-aspect-ratio:2/3) and (max-width:900px){
+ .hegel picture{width:100%;height:75%;mask-image:linear-gradient(0deg,transparent,#000 26%)}
+ .hegel img{object-position:28% 39%}
+ .hegel .word{bottom:max(74px,14%)}
+ .hegel .jump{margin-top:16px}
+}
+@media(min-aspect-ratio:2/3) and (max-aspect-ratio:1/1) and (max-width:900px){
+ .hegel picture{width:74%}
+ .hegel img{object-position:19% 39%}
+ .hegel .word{bottom:18%}
+}
+@media(max-width:380px){
+ header,.utilities{gap:10px}header{font-size:12px}.brand{font-size:14px}
+ .menu summary{gap:3px}
+ .frame{width:71vw}
+ .lead{font-size:14px}
+}
+@media(max-width:350px){
+ :root{--pad:4vw}
+ .brand .mark{width:20px}
+ .brand,header,.utilities{gap:7px}
+ .cv summary{padding-inline:8px}
+}
+@media(max-height:599px) and (orientation:landscape){
+ :root{--h:max(320px,100vh)}
+ @supports(height:100svh){:root{--h:max(320px,100svh)}}
+ header{padding-top:6px;font-size:13px}
+ .cv summary{padding:6px 13px}
+ .frame{top:calc(var(--h) * .5);height:clamp(194px,63svh,310px);width:min(78%,540px);max-width:none;display:grid;grid-template-columns:1.15fr 1fr;column-gap:24px;align-items:center;background:#0c090555}
+ .frame:before,.scroll{display:none}
+ .logotype{font-size:clamp(28px,5.2vw,40px)}
+ .logotype span{font-size:15px}
+ .lead{font-size:14px;margin-bottom:10px}
+ .contents,.contents a:nth-child(n+4):lang(zh-CN){font-size:15px}
+ .contents a,.contents a:nth-child(n+4):lang(zh-CN){min-height:22px}
+ .highlight{margin:3px 0}
+ .lead{display:none}
+ .credit,.openart{bottom:max(10px,env(safe-area-inset-bottom));font-size:12px}
+ .credit small{font-size:12px}
+ .word,.p0 .word,.hegel .word{bottom:22%}
+ h2{font-size:clamp(46px,13svh,74px)}
+ .word p{font-size:17px}
+ .jump{margin-top:12px}
+ .hegel .word{bottom:24%}
+ .gallerytop,.galleryfoot{padding-block:3px 6px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ .frame{top:calc(var(--h) * .49);height:60svh;padding-block:8px}
+ .credit,.openart{bottom:6px}
+ .word,.p0 .word,.hegel .word{bottom:21%}
+}
+@media(max-height:600px) and (orientation:portrait){
+ .hegel .jump{margin-top:10px}
+ .hegel .word{bottom:72px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html.ready{scroll-behavior:smooth}
+ .cover picture{animation:arrive 1.35s ease-out both}
+ .trace rect{animation:draw .95s ease-in-out}
+ .lines{animation:guide 1.45s ease-out}
+ .lead,.contents:not(.flying){animation:appear .72s ease-out}
+ .example div:not([hidden]),header details[open]>:last-child{animation:open .32s ease-out}
+ @keyframes arrive{0%,18%{opacity:0}100%{opacity:1}}
+ @keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+ @keyframes guide{0%,45%{opacity:.42}}
+ @keyframes appear{0%{opacity:.65}}
+ @keyframes open{from{opacity:.4;transform:translateY(-4px)}}
+}
+
+/* The frame remains the reference point for the title, the hand-off and the index. */
+@media(min-width:901px) and (min-height:600px){
+ :root{--pad:clamp(14px,1.25vw,32px);--paper:#e5e4d7;--ink:#202019}
+ .enhanced .prologue{height:calc(var(--h) + 265svh)}
+ .enhanced #k8sgpt{top:168svh}
+ .enhanced .scenery{height:197svh}
+ .p1 img{object-position:50% 72%}
+ .enhanced .p1:not(.cover):after{background:linear-gradient(0deg,#07040290,transparent 25%),linear-gradient(90deg,#0b070470,transparent 72%),linear-gradient(#08040066,transparent 23%)}
+ .enhanced .scenery .plate{position:sticky;top:0}
+ .enhanced .word>span{display:block}
+ .enhanced .word p{transform-origin:0 50%}
+ header{font-size:clamp(13px,1.03vw,18px);padding-top:10px;gap:3.3vw;padding-bottom:23px}
+ .brand{font-size:clamp(15px,1.16vw,21px);gap:6px}
+ .brand span{font-size:.98em}
+ .mark{width:23px;height:23px}
+ .cv summary{font-size:1em;padding:8px 16px}
+ .cover picture{transform-origin:55% 53%;transform:scale(1.46)}
+ .enhanced .cover picture{animation:none}
+ .cover img{object-position:50% 46%}
+ .cover:after{background:linear-gradient(0deg,#0807048a,transparent 21%,transparent 85%,#05030029)}
+ .cover,.enhanced .p0{background:#0c1016}
+ .frame{width:clamp(282px,26.8vw,490px);height:clamp(426px,64svh,760px);padding:clamp(16px,1.48vw,30px)}
+ .frame:before{background:linear-gradient(#08070417,transparent 32%,#1007010d 43%,#0d080475 66%,#0b07046e)}
+ .trace{stroke:#fffef6b5}
+ .lines{opacity:.115;stroke-width:.68}
+ .logotype{font-size:clamp(34px,min(3.3vw,5.8svh),62px);letter-spacing:-.06em}
+ .logotype h1{letter-spacing:-.085em}
+ .logotype span{font:500 .58em/1.1 var(--serif);letter-spacing:.1em;margin-top:.27em}
+ .lead{font:normal clamp(16px,min(1.52vw,2.6svh),28px)/1.13 var(--serif);margin-bottom:clamp(14px,2.3svh,28px)}
+ .lead em{font-size:.94em}
+ .contents{font-size:clamp(17px,min(1.61vw,2.8svh),30px);font-weight:600;letter-spacing:-.055em}
+ .contents a,.contents a:nth-child(n+4):lang(zh-CN){min-height:1.14em;padding-block:.072em;line-height:1.04}
+ .contents a:nth-child(n+4):lang(zh-CN){min-height:1.36em;font-size:.86em}
+ .contents a:first-child:lang(zh-CN){font-size:.96em}
+ .contents a{position:relative;transform-origin:0 0;white-space:nowrap}
+ .contents a em{font-size:.66em;text-align:right}
+ .contents a:after{content:"";flex:1;order:1;margin:.15em .55em 0;border-bottom:1px dotted;opacity:0;transition:opacity .2s}
+ .contents a em{order:2}
+ .contents a[aria-current]:after,.contents a:hover:after{opacity:.65}
+ .contents a[aria-current] span:after{content:none!important}
+ .contents a:hover em{font-size:.66em}
+ .contents a:hover em:after{content:none}
+ .contents .highlight{font-size:clamp(12px,min(.99vw,1.72svh),20px);font-weight:500;line-height:1.2;margin:5px 0 7px;color:#ffe4a9}
+ .enhanced .contents .highlight{display:block;overflow:hidden;white-space:nowrap;opacity:var(--hue,1)}
+ .reading .contents a{opacity:.62}
+ .reading .contents a[aria-current],.reading .contents a:hover{opacity:1}
+ .reading .flying{mix-blend-mode:normal;color:var(--ivory);text-shadow:0 1px 6px #0b080454}
+ .reading .flying.over-page,.reading .flying .over-page{color:var(--ink);text-shadow:none}
+ .flying.contents{pointer-events:none}
+ .flying.contents a{pointer-events:auto}
+ .flying .highlight,.flying .contents a em{pointer-events:none}
+ .logotype.flying{width:max-content!important}
+ .p0 .word,.p1 .word,.p2 .word,.hegel .word{left:20vw;bottom:12.5%;max-width:77vw}
+ .word>span{font-size:clamp(13px,1.08vw,21px);letter-spacing:.02em}
+ .plate:not(.cover) .credit{left:20vw}
+ .word h2{font:700 min(13.9vw,23svh)/.95 var(--sans);letter-spacing:-.075em;margin:.07em 0 .1em -.054em}
+ .p1 .word h2,.p2 .word h2{font-size:min(11.6vw,22svh)}
+ .word p{font:normal min(2.44vw,4.65svh)/1.12 var(--serif);letter-spacing:-.04em}
+ .jump,.chapter-links{margin-top:2.9svh}
+ .jump{width:38px;height:38px}
+ .credit,.credit small,.openart,.scroll{font-size:clamp(12px,.94vw,17px);bottom:2.25vh}
+ .credit small{display:inline;margin-left:.75em;opacity:.77}
+ .credit{display:flex;align-items:center}
+ .credit a{font-weight:500}
+ .scroll{gap:5px}
+ .openart{padding-block:3px}
+ .plate:not(.cover):after{background:linear-gradient(0deg,#100e0dad,transparent 50%),linear-gradient(90deg,#09090765,transparent 78%),linear-gradient(#0a0a0a48,transparent 21%)}
+ .p0 picture{transform-origin:78% 34%}
+ .p0 img{object-position:50% 36%}
+ .p0 picture{background-position:50% 36%}
+ .p0 .word{will-change:transform,opacity}
+ .p2 .word,.p1 .word{text-shadow:0 3px 20px #08060380}
+ .paper{padding:clamp(86px,8.5vw,210px) 6vw clamp(86px,8.5vw,210px) 20vw}
+ .paper .engraving>div{opacity:.13;left:4.5%}
+ .paper h3{letter-spacing:-.052em;font-size:clamp(36px,3.4vw,70px);text-wrap:balance}
+ .paper:lang(zh-CN) h3{letter-spacing:-.035em}
+ .paper p{font-size:clamp(16px,1.23vw,22px);line-height:1.76;color:#35362d}
+ .paper .records p,.paper .example p{font-size:clamp(14px,1.08vw,20px);line-height:1.68}
+ .actions a:first-child{padding:8px 14px;border-radius:3px}
+ .actions a{font-size:clamp(13px,1vw,18px)}
+ .pale header{background:linear-gradient(var(--paper),#e5e4d7e8 50%,transparent)}
+ .enhanced .contents a{will-change:transform}
+}
+@media(min-width:901px) and (min-height:600px) and (max-height:720px){
+ .frame{height:68svh;min-height:400px;padding:15px}
+ .scroll{flex-direction:row}
+ .word h2{font-size:min(13vw,21svh)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .scroll svg{animation:float 2.8s ease-in-out infinite}
+ @keyframes float{50%{transform:translateY(4px)}}
+}
+
+.interactive .contribution{row-gap:clamp(32px,5.3vw,96px)}
+.interactive .records{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:6vw}
+.interactive .records small{grid-column:1/-1}
+.interactive .study,.lab{
+ --accent:#f5b985;--mat:#552b21;
+ background:radial-gradient(ellipse at 100% 0,#ffefd213,transparent 66%),var(--mat);
+ color:#f6f2e6;border:0;border-radius:4px;
+ padding:clamp(20px,2.1vw,38px);box-shadow:0 12px 26px -14px #26180547;align-self:center;
+ min-width:0;font-size:16px
+}
+.interactive #ops-agent .study{--mat:#1c313e;--accent:#adddec}
+.interactive #story2 .study{--mat:#362b38;--accent:#f0c097}
+.lab{--mat:#152f2c;--accent:#ffb59c}
+.lab.fixed{--accent:#b5e4b4}
+.interactive .study .legend,.lab .legend{font-size:clamp(13px,.98vw,18px);line-height:1.25}
+.legend span{opacity:.86}
+svg.diagram:not(.lines,.trace,.mark){width:100%;height:auto;stroke-width:1.4;stroke:currentColor;overflow:visible;display:block;margin:8% 0 4%}
+.diagram text{font:500 15px var(--sans);stroke:none;fill:currentColor;letter-spacing:-.018em}
+.diagram .subline text{font:12px Consolas,monospace;opacity:.75}
+.diagram .contacts,.diagram .box,.diagram .circuit,.verdict{color:var(--accent);transition:color .26s}
+.diagram .contacts,.diagram .box{stroke:currentColor}
+.diagram .contacts circle,.diagram .tile circle{fill:currentColor;stroke:none}
+.diagram .box rect{fill:currentColor;fill-opacity:.045}
+.diagram .circuit{stroke:currentColor;stroke-width:1.65;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--shown,1))}
+.lab:not(.fixed) .circuit{stroke-dasharray:.015 .035;opacity:.8}
+.verdict,.paper .study .example p{font-size:clamp(14px,1.08vw,19px);line-height:1.55;margin:14px 0 20px}
+.paper .study .example p{color:inherit;margin-top:2px;opacity:.9}
+.lab .choices,.study .choices{border-color:#fff5;padding-top:12px}
+.lab .choices button,.study .choices button{min-height:32px;color:inherit;font-size:clamp(14px,1vw,18px);opacity:.72}
+.choices button[aria-pressed=true]{color:var(--accent);opacity:1}
+.interactive .example{min-height:auto;padding:0}
+.example strong{font-size:clamp(40px,4.2vw,76px);font-variant-numeric:tabular-nums}
+.diagram .tile{color:#fff5;stroke:currentColor;transition:color .25s,opacity .25s}
+.diagram .tile.on{color:var(--accent)}
+#ops-agent .tile rect{fill:currentColor;fill-opacity:.06;stroke-width:1.3}
+#ops-agent .tile.on rect{fill-opacity:1}
+#ops-agent .tile path{stroke:var(--mat);opacity:0;stroke-width:2}
+#ops-agent .tile.on path{opacity:1}
+#story1 .diagram .chart-grid{opacity:.21;stroke-dasharray:2 3}
+#story1 .tile,#story2 .tile{color:#fff9}
+#story1 .tile.on,#story2 .tile.on{color:var(--accent)}
+#story1 .tile.on text,#story2 .tile.on text{font-weight:700}
+#story1 .tile.on circle,#story2 .tile.on circle{stroke:var(--accent);stroke-width:12;stroke-opacity:.3}
+#story2 .tile:not(.on) .circuit{color:#fff6}
+.flow #ops-agent .tile{opacity:clamp(0,calc(var(--shown,1) * 4 - var(--j) * .109),1)}
+.flow .lab.ink{transform:translate3d(0,calc(72px * var(--offset,0)),0) rotate(calc(-4deg * var(--offset,0))) scale(calc(1 - .09 * var(--offset,0)))}
+.flow .lab.ink:focus-within{transform:none}
+@media(min-width:901px){
+ .interactive .story,.interactive .contribution{grid-template-columns:1.18fr 1fr;column-gap:5.4vw}
+}
+@media(max-width:900px){
+ .interactive .study,.lab{padding:18px}
+}
+@media(max-width:720px){
+ .interactive .records{display:block}
+ .lab,.interactive .study{width:100%;max-width:470px;margin:0 auto;padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .diagram *,.verdict{transition:none!important}
+}
+
+.dust{display:none}
+.gesture{position:absolute;pointer-events:none;max-width:none;display:block}
+.incline{background-size:100% 100%;background-repeat:no-repeat;transform-origin:0 0;mask-image:radial-gradient(ellipse 52% 44% at 46% 39%,#000 78%,transparent 98%)}
+@media(prefers-reduced-motion:reduce),(max-width:900px),(max-height:599px){.gesture{display:none!important}}
+@media(min-width:901px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+ .enhanced .dust{display:block;pointer-events:none;position:absolute;inset:0}
+ .dust i{position:absolute;width:1.6px;height:1.6px;background:#fff9da;border-radius:50%;box-shadow:0 0 5px #ffe096;animation:mote 9s ease-in-out infinite alternate}
+ .dust i:nth-child(13n){box-shadow:0 0 3px 1px #fff6cf,0 0 10px 2px #ffa85e}
+ .dust i:nth-child(13n):before,.dust i:nth-child(13n):after{content:"";position:absolute;width:13px;height:1px;top:0;left:-6px;background:linear-gradient(90deg,transparent,#fffce4,transparent)}
+ .dust i:nth-child(13n):after{transform:rotate(90deg)}
+ @keyframes mote{from{transform:translate(-7px,12px) scale(.63)}to{transform:translate(7px,-9px) scale(1.15)}}
+ .reading .dust{display:none!important}
+}
+</style><script>if(!location.hash && 'loading' in HTMLImageElement.prototype){
+ const root=document.documentElement;
+ const reveal=()=>root.classList.remove('at-cover');
+ for(const event of ['scroll','wheel','touchmove','keydown','hashchange'])
+   window.addEventListener(event,reveal,{once:true,passive:true});
+ root.classList.add('at-cover');
+}</script><script defer src="edition.js"></script></head>
+<body>
+<header><a class="brand" href="#home"><svg aria-hidden="true" class="mark" viewBox="-20 -20 40 40"><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(0)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(36)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(72)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(108)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(144)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(180)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(216)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(252)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(288)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(324)" fill="currentColor"/></svg> Yulin Yang <span>Portfolio ’27</span></a>
+<details class="menu" name="navigation"><summary>Index<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><nav><a href="#k8sgpt"><span>K8sGPT · Open source<small class="highlight">★ 8,407　·　PR #2014 merged</small></span><em>I</em></a><a href="#ops-agent"><span>Ops Agent</span><em>II</em></a><a href="#game-server"><span>Game Server</span><em>III</em></a><a href="#breakdown"><span>Game Design</span><em>IV</em></a><a href="#archive"><span>Other work</span><em>V</em></a><a href="#about"><span>About me</span><em>VI</em></a></nav></details>
+<button class="art-link" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2ZM2 16l6-6 4 4 3-3 7 7M15 8h.1"/></svg>Gallery</button>
+<div class="utilities"><a class="simple" href="lite-en.html">Lite</a><a href="classical.html" id="lang">中文</a><a class="git" href="https://github.com/Anthonyz5527083/" target="_blank" rel="noopener">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<details class="cv" name="navigation"><summary>Résumé<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></summary><div><a href="files/resume.pdf" target="_blank" rel="noopener">Software Engineer<span>PDF <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="files/backend.pdf" target="_blank" rel="noopener">Backend (ZH)<span>PDF <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="files/design.pdf" target="_blank" rel="noopener">Game design (ZH)<span>PDF <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></details></div>
+</header>
+<main>
+<section class="prologue" id="home">
+ <div class="stage">
+ <div class="cover plate"><picture><source media="(max-width:900px), (max-height:599px)" srcset="art/soc-s.webp"><img src="art/soc.webp" alt="Jacques Louis David · The Death of Socrates" fetchpriority="high"></picture>
+ <div class="credit"><a href="https://www.metmuseum.org/art/collection/search/436105" target="_blank" rel="noopener" title="The Metropolitan Museum of Art">The Death of Socrates <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Jacques Louis David, 1787</small></div>
+ <button class="openart" data-pic="0" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>View art</button><svg aria-hidden="true" class="lines" viewBox="-800 -500 1600 1000" preserveAspectRatio="none">
+<g fill="none" stroke="currentColor"><path d="M-800-500 800 500M800-500-800 500M0-500V500M-800 0H800M-800-295H800M-800 295H800M-210-500V500M210-500V500M-510-500V500M510-500V500"/>
+<circle r="510" cy="-510"/><circle r="510" cy="510"/><path d="M-510-295v300h300M-210-110h-300M-394-295v185m0-114h-116m72 0v-71M510 295V-5H210M210 110h300M394 295V110m0 114h116m-72 0v71"/></g></svg><a class="scroll" href="#k8sgpt">Scroll<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a></div>
+ <div class="frame"><svg class="trace" aria-hidden="true" viewBox="0 0 300 440" preserveAspectRatio="none"><rect x="1" y="1" width="298" height="438" pathLength="1"/></svg>
+ <div class="labelspot"><a href="#home" class="logotype"><h1>Yulin <i>Yang</i></h1><span>杨雨霖</span></a></div>
+ <div class="bottom"><div class="lead">Backend &amp; game design<br><em>Computer Science, UNSW</em></div>
+ <div class="navspot"><nav class="contents" aria-label="Chapters"><a href="#k8sgpt"><span>K8sGPT · Open source<small class="highlight">★ 8,407　·　PR #2014 merged</small></span><em>I</em></a><a href="#ops-agent"><span>Ops Agent</span><em>II</em></a><a href="#game-server"><span>Game Server</span><em>III</em></a><a href="#breakdown"><span>Game Design</span><em>IV</em></a><a href="#archive"><span>Other work</span><em>V</em></a><a href="#about"><span>About me</span><em>VI</em></a></nav></div></div>
+ </div>
+ <div id="k8sgpt"></div><div class="plate p0" id="plate0"><picture><source media="(max-width:900px), (max-height:599px)" srcset="art/trio-s.webp"><img src="art/trio.webp" alt="Giorgione · The Three Philosophers" loading="lazy" fetchpriority="low" decoding="async"></picture>
+ <div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg" target="_blank" rel="noopener" title="Kunsthistorisches Museum Wien">The Three Philosophers <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Giorgione, c. 1508–09</small></div>
+ <button class="openart" data-pic="1" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>View art</button><div class="word"><span>Chapter I　/　★ 8,407 GitHub Stars</span><h2>K8sGPT</h2><p>Open source · ConfigMap fix</p><div class="chapter-links"><a class="jump" href="#story0" aria-label="Read project"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a><a class="merged-link" href="https://github.com/k8sgpt-ai/k8sgpt/pull/2014" target="_blank" rel="noopener">PR #2014 merged<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></div>
+ </div>
+</section>
+<section class="paper contribution" id="story0">
+ <div class="prose"><small>K8sGPT　 /　 Go　 /　 Kubernetes</small>
+ <a class="star-count" href="https://github.com/k8sgpt-ai/k8sgpt/" target="_blank" rel="noopener">★ 8,407 GitHub Stars <time datetime="2026-12-23">As of 2026-12-23</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <h3>Fixing a ConfigMap false positive</h3>
+ <p>K8sGPT is an open-source Kubernetes troubleshooting tool. I added a temporary debug container to a pod on K3s. Its logs showed values from two ConfigMaps, but K8sGPT flagged both as unused.</p>
+ <p>The analyzer only checked init and regular containers. I made all three container types share the same checks and added regression tests for importing a whole ConfigMap and reading a single key. Both failed before the fix and passed afterward.</p>
+ <div class="actions"><a href="https://github.com/k8sgpt-ai/k8sgpt/pull/2014" target="_blank" rel="noopener">Merged PR #2014<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/k8sgpt-ai/k8sgpt/issues/2011" target="_blank" rel="noopener">My report · #2011<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </div>
+ <div class="records"><small>More work on K8sGPT</small>
+ <a href="https://github.com/k8sgpt-ai/k8sgpt/issues/2012#issuecomment-7865093579" target="_blank" rel="noopener">
+ <b>Testing a community patch · #2012 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></b>
+ <p>I reported a missed mount failure on pods with init containers. A maintainer asked me to test patch #2013. It reported the error exactly once in each of three runs on the same pod.</p></a>
+ <a href="https://github.com/k8sgpt-ai/k8sgpt/pull/2018" target="_blank" rel="noopener">
+ <b>Selecting the right warning · #2018 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></b>
+ <p>A scheduling event could hide a mount warning recorded in the same second. I submitted a fix to check the latest warning and wrote a regression test with the two timestamps I captured.</p>
+ <span>Approved by a maintainer · Awaiting merge</span></a>
+ </div></section>
+<section class="paper story" id="ops-agent"><div class="prose"><small>II　 /　 Ops Agent</small><h3>What does an AI agent need to diagnose a failure?</h3><p>I built a read-only Kubernetes diagnostic tool in Go. It checks pod status, events and logs, then links each finding to the relevant lines.</p><p>I tested DeepSeek twice on each of 14 simulated incidents under three conditions. It got all 28 trials right with complete evidence and 18 right when choosing its own tools.</p>
+ <div class="actions"><a href="https://github.com/Anthonyz5527083/ops-agent/blob/main/docs/EXPERIMENT.md">Evaluation (ZH)<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20m-8-7 8 7-8 7"/></svg></a><a href="https://github.com/Anthonyz5527083/ops-agent">Source code<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
+ <div class="study"><div class="legend"><span>FIG. 01</span>Diagnosis</div>
+ <div class="example" aria-live="polite"><div ><strong>14 / 28</strong> <em>correct</em><p>The model only sees the alert.</p></div><div hidden><strong>18 / 28</strong> <em>correct</em><p>The model chooses which tools to call.</p></div><div hidden><strong>28 / 28</strong> <em>correct</em><p>Status, events and logs are provided up front.</p></div></div>
+ <div class="choices" hidden><button aria-pressed="true">Alert</button><button aria-pressed="false">Tools</button><button aria-pressed="false">Full context</button></div></div>
+ </section>
+<article id="game-server"><div class="scenery"><div class="plate p1" id="plate1"><picture><source media="(max-width:900px), (max-height:599px)" srcset="art/bastille-s.webp"><img src="art/bastille.webp" alt="Jean-Baptiste Lallemand · The Storming of the Bastille, July 14, 1789" loading="lazy" fetchpriority="low" decoding="async"></picture>
+ <div class="credit"><a href="https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/la-prise-de-la-bastille-le-14-juillet-1789" target="_blank" rel="noopener" title="Musée Carnavalet, Paris">The Storming of the Bastille, July 14, 1789 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Jean-Baptiste Lallemand, c. 1789</small></div>
+ <button class="openart" data-pic="2" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>View art</button><div class="word"><span>Chapter III</span><h2>Game Server</h2><p>What happens every 50 milliseconds?</p><div class="chapter-links"><a class="jump" href="#story1" aria-label="Read project"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a></div></div></div></div><section class="paper story" id="story1"><div class="prose"><small>Go　 /　 TCP　 /　 Protobuf</small><h3>Keeping players in sync</h3><p>I built a Go server for rooms of two to eight players. Clients send directions. Every 50 ms the server updates positions and encodes one snapshot for the whole room.</p><p>I measured how long bots waited between snapshots on a local container loopback. At 6,000 connections the p99 interval was 51.9 ms. I ran each load level once.</p>
+ <div class="actions"><a href="https://github.com/Anthonyz5527083/game-server/blob/main/docs/BENCHMARK.md">Load tests (ZH)<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20m-8-7 8 7-8 7"/></svg></a><a href="https://github.com/Anthonyz5527083/game-server">Source code<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
+ <div class="study"><div class="legend"><span>FIG. 02</span>Snapshot interval · p99</div>
+ <div class="example" aria-live="polite"><div ><strong>51.9</strong> <em>ms</em><p>6,000 simulated connections in 750 rooms.</p></div><div hidden><strong>54.8</strong> <em>ms</em><p>8,000 simulated connections.</p></div><div hidden><strong>60.2</strong> <em>ms</em><p>10,000 simulated connections.</p></div></div>
+ <div class="choices" hidden><button aria-pressed="true">6,000</button><button aria-pressed="false">8,000</button><button aria-pressed="false">10,000</button></div></div>
+ </section></article>
+<article id="breakdown"><div class="scenery"><div class="plate p2" id="plate2"><picture><source media="(max-width:900px), (max-height:599px)" srcset="art/athens-s.webp"><img src="art/athens.webp" alt="Raphael · The School of Athens" loading="lazy" fetchpriority="low" decoding="async"></picture>
+ <div class="credit"><a href="https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html" target="_blank" rel="noopener" title="Stanza della Segnatura, Vatican">The School of Athens <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Raphael, 1509–10</small></div>
+ <button class="openart" data-pic="3" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>View art</button><div class="word"><span>Chapter IV</span><h2>Game Design</h2><p>Trade the kill or save the weapon?</p><div class="chapter-links"><a class="jump" href="#story2" aria-label="Read project"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a></div></div></div></div><section class="paper story" id="story2"><div class="prose"><small>Game design　 /　 Economy</small><h3>Inside VALORANT</h3><p>Trading a kill can even the numbers, but it puts your rifle at risk. If the team can’t buy next round, is that fight worth taking?</p><p>I mapped the buy phase, fights and end-of-round rewards, then compared them with CS2 to see how weapon prices, utility costs and ranked incentives shape those choices.</p>
+ <div class="actions"><a href="files/analysis.pdf">Read report (ZH)<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20m-8-7 8 7-8 7"/></svg></a><a href="files/analysis.xmind">Mind map (ZH)<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
+ <div class="study"><div class="legend"><span>FIG. 03</span>Round decisions</div>
+ <div class="example" aria-live="polite"><div ><strong>Trade</strong> <em>This round</em><p>Take the fight before the opponent can reposition.</p></div><div hidden><strong>Save</strong> <em>Next round</em><p>Keep the rifle to avoid buying it again next round.</p></div><div hidden><strong>Rewards</strong> <em>Performance</em><p>Which assists and utility plays would kills alone miss?</p></div></div>
+ <div class="choices" hidden><button aria-pressed="true">Trade</button><button aria-pressed="false">Save</button><button aria-pressed="false">Rewards</button></div></div>
+ </section></article>
+<section id="archive" class="paper"><small>V　 /　 ARCHIVE</small><h3>Other work</h3>
+<a href="https://github.com/Anthonyz5527083/cross-border-game-relay" id="relay" class="row"><b>Palworld relay</b><span>Traffic from Sydney to Guangzhou went via Frankfurt. My Hong Kong relay cut latency from 382 ms to 130–175 ms.</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="files/analysis.xmind" id="mindmap" class="row"><b>System map</b><span>An editable VALORANT mind map (ZH)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></section>
+<section id="about" class="scenery"><div class="plate hegel">
+ <picture><source media="(max-width:900px), (max-height:599px)" srcset="art/hegel-s.webp"><img src="art/hegel.webp" alt="Jakob Schlesinger · Portrait of G. W. F. Hegel" loading="lazy" fetchpriority="low" decoding="async"></picture>
+ <div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Jakob_Schlesinger_-_Hegel_1831.jpg" target="_blank" rel="noopener" title="Alte Nationalgalerie, Berlin · A I 556">Portrait of G. W. F. Hegel <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Jakob Schlesinger, 1831</small></div>
+ <button class="openart" data-pic="4" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>View art</button>
+ <div class="word"><span>VI　 /　 ABOUT ME</span><h2>About</h2><p>Yulin Yang · 杨雨霖</p><a class="jump" href="#profile" aria-label="Bio and contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a></div>
+</div></section>
+<section id="profile" class="paper"><small>VI　 /　 CONTACT</small><h3>About me</h3>
+ <div class="bio"><div><p>I’m Yulin, a computer science student at UNSW Sydney. I expect to graduate in September 2027.</p>
+ <p>I spend much of my free time reading German classical philosophy. That’s why I chose Hegel’s portrait for this page.</p>
+ <p>For a while at university, I felt lost. I didn’t know what I wanted to do after graduation. During those same years, I watched generative AI go from something new to part of everyday life.</p>
+ <p>When I built a troubleshooting agent, I sometimes got a convincing explanation that didn’t match the log line it cited. I want to help AI improve by working on problems like that.</p>
+ <p>I’m looking for a role in game design or backend development.</p>
+ <a href="mailto:a74983104@gmail.com">a74983104@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="copies"><a href="files/resume.pdf" target="_blank" rel="noopener">Software Engineer<span>PDF <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="files/backend.pdf" target="_blank" rel="noopener">Backend (ZH)<span>PDF <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="files/design.pdf" target="_blank" rel="noopener">Game design (ZH)<span>PDF <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></div>
+ <details class="credits"><summary>Artwork credits ＋</summary>
+ <a data-img="soc" href="https://www.metmuseum.org/art/collection/search/436105" target="_blank" rel="noopener"><b>The Death of Socrates</b> <span>Jacques Louis David · 1787 · Oil on canvas · The Metropolitan Museum of Art</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="trio" href="https://commons.wikimedia.org/wiki/File:Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg" target="_blank" rel="noopener"><b>The Three Philosophers</b> <span>Giorgione · c. 1508–09 · Oil on canvas · Kunsthistorisches Museum Wien</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="bastille" href="https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/la-prise-de-la-bastille-le-14-juillet-1789" target="_blank" rel="noopener"><b>The Storming of the Bastille, July 14, 1789</b> <span>Jean-Baptiste Lallemand · c. 1789 · Oil on canvas · Musée Carnavalet, Paris</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="athens" href="https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html" target="_blank" rel="noopener"><b>The School of Athens</b> <span>Raphael · 1509–10 · Fresco · Stanza della Segnatura, Vatican</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="hegel" href="https://commons.wikimedia.org/wiki/File:Jakob_Schlesinger_-_Hegel_1831.jpg" target="_blank" rel="noopener"><b>Portrait of G. W. F. Hegel</b> <span>Jakob Schlesinger · 1831 · Oil on canvas · Alte Nationalgalerie, Berlin · A I 556</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details>
+ <footer><span>© Yulin Yang</span><a href="#home">Cover ↑</a></footer></section>
+</main>
+<canvas id="light" aria-hidden="true" hidden></canvas>
+<div id="reading-line" aria-hidden="true"></div>
+<dialog id="gallery" aria-label="Art gallery"><div class="gallerytop"><span>Yulin Yang　 /　 Gallery</span><button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <div class="painting"><img alt=""></div>
+ <div class="galleryfoot"><button id="prev" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20m-8-7 8 7-8 7"/></svg></button><div aria-live="polite"><a target="_blank" rel="noopener"><b></b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small></small></div><button id="next" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20m-8-7 8 7-8 7"/></svg></button></div>
+</dialog>
+</body></html>

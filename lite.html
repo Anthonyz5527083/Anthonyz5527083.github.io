@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5eb">
+<title>杨雨霖 · 简历与项目</title>
+<style>
+*{box-sizing:border-box}
+html{background:#f7f5eb;color:#22231c;font:16px/1.74 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:auto;max-width:780px;padding:0 clamp(20px,6vw,48px) 32px;overflow-wrap:anywhere}
+header,header div,footer,nav,section div,.stars{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap}
+header,footer,.stars{justify-content:space-between}
+header{padding:13px 0;border-bottom:1px solid #ada997;font-size:14px}
+header span{font:italic 18px Georgia,serif}
+a{display:inline-block;color:#79391f;text-underline-offset:4px;text-decoration-color:#bc9378;padding:5px 0}
+a:focus-visible{outline:2px solid #884627;outline-offset:3px}
+header a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,8vw,54px)/1.16 Georgia,STSong,SimSun,serif;letter-spacing:-.04em;margin:26px 0 9px}
+h2{font-size:19px;line-height:1.45;margin:0 0 8px}
+small{display:block;color:#575649;font-size:14px}
+nav{margin:14px 0 26px;gap:8px}
+nav a{padding:10px 16px;border:1px solid #27271d;border-radius:26px;text-decoration:none;color:#26261d;font-size:14px}
+nav a:first-child{background:#23241c;color:#fffdf3}
+section{padding:23px 0;border-top:1px solid #c6c1b1;scroll-margin-top:10px}
+section div,footer{font-size:14px}
+section p{color:#393b31}
+section div{margin-top:5px}
+section :is(p,div)+p{margin-top:12px}
+section .stars{font-size:13px;margin:0 0 11px;color:#646251;gap:0 10px}
+.stars a{padding:0;font-weight:600;text-decoration:none}
+footer{border-top:1px solid #ada997;padding-top:14px}
+@media(max-width:480px){html{font-size:15px}nav a{padding:9px 12px}header div{gap:12px}h2{font-size:18px}}
+@media(max-width:350px){nav a{padding:9px 10px;font-size:13px}header{font-size:13px}header span{font-size:16px}}
+@media print{html{background:white;font-size:11pt}section{break-inside:avoid}nav,header div{display:none}}</style></head>
+<body id="home">
+<header><span>Yulin Yang</span><div><a lang="en" href="lite-en.html">EN</a><a href="classical.html">完整作品集 ↗</a></div></header>
+<main>
+<h1>杨雨霖</h1>
+<p>后端与 Agent 开发 · 游戏策划</p>
+<small>新南威尔士大学 · 计算机科学本科<br>预计 2027 年 9 月毕业</small>
+<a href="mailto:a74983104@gmail.com">a74983104@gmail.com</a>
+<nav id="resume" aria-label="简历 PDF"><a href="files/backend.pdf">后端与 Agent 简历 ↓</a><a href="files/design.pdf">游戏策划简历 ↓</a></nav>
+<section id="k8sgpt">
+<h2 id="story0">开源贡献 · K8sGPT</h2>
+<div class="stars"><a href="https://github.com/k8sgpt-ai/k8sgpt">★ 8,407 GitHub Stars</a><time datetime="2026-12-23">截至 2026-12-23</time></div>
+<p>我在 K3s 上发现，临时容器正在读取的 ConfigMap 被 K8sGPT 标成了“未使用”。我把三类容器的检查逻辑统一起来，补了两项回归测试。修复已合并。</p>
+<div><a href="https://github.com/k8sgpt-ai/k8sgpt/pull/2014">已合并的 PR #2014 ↗</a><a href="https://github.com/k8sgpt-ai/k8sgpt/issues/2011">问题报告 #2011 ↗</a></div>
+<p>复测社区补丁时，我还发现同一秒内的调度事件可能盖过挂载告警。我提交的第二个补丁已通过维护者评审，尚未合并。</p>
+<div><a href="https://github.com/k8sgpt-ai/k8sgpt/issues/2012#issuecomment-7865093579">社区补丁复测 ↗</a><a href="https://github.com/k8sgpt-ai/k8sgpt/pull/2018">PR #2018 ↗</a></div>
+</section>
+<section id="ops-agent">
+<h2>Kubernetes 排障 Agent</h2>
+<p>我用 Go 写了一个只读排障工具，能按行号核对诊断依据。在 14 个模拟故障上各做两轮测试，DeepSeek 一次拿到完整材料时答对 28 次，自己选工具时答对 18 次。</p>
+<div><a href="https://github.com/Anthonyz5527083/ops-agent">项目源码 ↗</a><a href="https://github.com/Anthonyz5527083/ops-agent/blob/main/docs/EXPERIMENT.md">评测记录 ↗</a></div></section>
+<section id="game-server">
+<h2 id="story1">Go 多人游戏服务端</h2>
+<p>每个房间支持 2 到 8 名玩家，服务端每 50 毫秒更新一次位置。在一次单机回环压测中，6,000 个模拟连接下的快照间隔 P99 为 51.9 毫秒。</p>
+<div><a href="https://github.com/Anthonyz5527083/game-server">项目源码 ↗</a><a href="https://github.com/Anthonyz5527083/game-server/blob/main/docs/BENCHMARK.md">压测记录 ↗</a></div></section>
+<section id="breakdown">
+<h2 id="story2">《无畏契约》系统拆解</h2>
+<p>队友倒下后，该补枪还是保枪？我把本局胜率、下一局的装备预算和个人战绩放在一起，分析两种选择各自的代价。</p>
+<div id="mindmap"><a href="files/analysis.pdf">阅读系统拆解 PDF</a><a href="files/analysis.xmind">下载 XMind 脑图</a></div></section>
+<section id="archive"><h2 id="relay">《幻兽帕鲁》联机中转</h2>
+<p>从悉尼连广州，数据包却绕到了法兰克福。我在香港搭了个中转，延迟从 382 毫秒降到 130–175 毫秒。</p>
+<div><a href="https://github.com/Anthonyz5527083/cross-border-game-relay/blob/main/README.zh-CN.md">查看项目 ↗</a></div></section>
+<section id="about"><h2 id="profile">关于我</h2>
+<p>我平时常读德国古典哲学。大学里有段时间我挺迷茫的，不知道以后想做什么。这几年，我一路见证了生成式 AI 的发展，后来自己也写了个排障 Agent。我想让 AI 的回答更可靠，为它的进步出一份力。</p></section>
+</main>
+<footer id="contact"><a href="mailto:a74983104@gmail.com">a74983104@gmail.com</a><a href="https://github.com/Anthonyz5527083/">GitHub ↗</a></footer>
+</body></html>

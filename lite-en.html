@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5eb">
+<title>Yulin Yang · Résumé and projects</title>
+<style>
+*{box-sizing:border-box}
+html{background:#f7f5eb;color:#22231c;font:16px/1.74 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:auto;max-width:780px;padding:0 clamp(20px,6vw,48px) 32px;overflow-wrap:anywhere}
+header,header div,footer,nav,section div,.stars{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap}
+header,footer,.stars{justify-content:space-between}
+header{padding:13px 0;border-bottom:1px solid #ada997;font-size:14px}
+header span{font:italic 18px Georgia,serif}
+a{display:inline-block;color:#79391f;text-underline-offset:4px;text-decoration-color:#bc9378;padding:5px 0}
+a:focus-visible{outline:2px solid #884627;outline-offset:3px}
+header a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,8vw,54px)/1.16 Georgia,STSong,SimSun,serif;letter-spacing:-.04em;margin:26px 0 9px}
+h2{font-size:19px;line-height:1.45;margin:0 0 8px}
+small{display:block;color:#575649;font-size:14px}
+nav{margin:14px 0 26px;gap:8px}
+nav a{padding:10px 16px;border:1px solid #27271d;border-radius:26px;text-decoration:none;color:#26261d;font-size:14px}
+nav a:first-child{background:#23241c;color:#fffdf3}
+section{padding:23px 0;border-top:1px solid #c6c1b1;scroll-margin-top:10px}
+section div,footer{font-size:14px}
+section p{color:#393b31}
+section div{margin-top:5px}
+section :is(p,div)+p{margin-top:12px}
+section .stars{font-size:13px;margin:0 0 11px;color:#646251;gap:0 10px}
+.stars a{padding:0;font-weight:600;text-decoration:none}
+footer{border-top:1px solid #ada997;padding-top:14px}
+@media(max-width:480px){html{font-size:15px}nav a{padding:9px 12px}header div{gap:12px}h2{font-size:18px}}
+@media(max-width:350px){nav a{padding:9px 10px;font-size:13px}header{font-size:13px}header span{font-size:16px}}
+@media print{html{background:white;font-size:11pt}section{break-inside:avoid}nav,header div{display:none}}</style></head>
+<body id="home">
+<header><span>杨雨霖</span><div><a lang="zh-CN" href="lite.html">中文</a><a href="classical-en.html">Full site ↗</a></div></header>
+<main>
+<h1>Yulin Yang</h1>
+<p>Backend, AI agents and game design</p>
+<small>Computer Science, UNSW Sydney<br>Expected Sep 2027</small>
+<a href="mailto:a74983104@gmail.com">a74983104@gmail.com</a>
+<nav id="resume" aria-label="Résumé PDF"><a href="files/resume.pdf">Résumé PDF ↓</a><a href="files/backend.pdf">Backend (ZH) ↓</a><a href="files/design.pdf">Game design (ZH) ↓</a></nav>
+<section id="k8sgpt">
+<h2 id="story0">Open source · K8sGPT</h2>
+<div class="stars"><a href="https://github.com/k8sgpt-ai/k8sgpt">★ 8,407 GitHub Stars</a><time datetime="2026-12-23">As of 2026-12-23</time></div>
+<p>K8sGPT flagged ConfigMaps used by a debug container as unused. I made all three container types share the same checks and added two regression tests. The fix was merged.</p>
+<div><a href="https://github.com/k8sgpt-ai/k8sgpt/pull/2014">Merged PR #2014 ↗</a><a href="https://github.com/k8sgpt-ai/k8sgpt/issues/2011">Issue #2011 ↗</a></div>
+<p>While testing a community patch, I found that a scheduling event could hide a mount warning in the same second. A maintainer approved my second fix. It is awaiting merge.</p>
+<div><a href="https://github.com/k8sgpt-ai/k8sgpt/issues/2012#issuecomment-7865093579">Patch verification ↗</a><a href="https://github.com/k8sgpt-ai/k8sgpt/pull/2018">PR #2018 ↗</a></div>
+</section>
+<section id="ops-agent">
+<h2>Kubernetes diagnostics agent</h2>
+<p>I built a read-only Go tool that traces diagnoses to specific log lines. Across two runs of 14 simulated incidents, DeepSeek got 28 right with complete evidence and 18 when it chose its own tools.</p>
+<div><a href="https://github.com/Anthonyz5527083/ops-agent">Source code ↗</a><a href="https://github.com/Anthonyz5527083/ops-agent/blob/main/docs/EXPERIMENT.md">Evaluation (ZH) ↗</a></div></section>
+<section id="game-server">
+<h2 id="story1">Multiplayer game server in Go</h2>
+<p>The server updates positions every 50 ms in rooms of two to eight players. In one local loopback test with 6,000 simulated connections, the p99 snapshot interval was 51.9 ms.</p>
+<div><a href="https://github.com/Anthonyz5527083/game-server">Source code ↗</a><a href="https://github.com/Anthonyz5527083/game-server/blob/main/docs/BENCHMARK.md">Load tests (ZH) ↗</a></div></section>
+<section id="breakdown">
+<h2 id="story2">Inside VALORANT</h2>
+<p>Trade the kill or save the rifle? I looked at how the choice affects the round, next round’s budget and individual performance.</p>
+<div id="mindmap"><a href="files/analysis.pdf">Report PDF (ZH)</a><a href="files/analysis.xmind">XMind map (ZH)</a></div></section>
+<section id="archive"><h2 id="relay">Palworld relay</h2>
+<p>I traced a detour through Frankfurt between Sydney and Guangzhou. My Hong Kong relay cut latency from 382 ms to 130–175 ms.</p>
+<div><a href="https://github.com/Anthonyz5527083/cross-border-game-relay">Project details ↗</a></div></section>
+<section id="about"><h2 id="profile">About me</h2>
+<p>I enjoy reading German classical philosophy. For a while at university I felt lost. Those years also saw the rise of generative AI. I started building a troubleshooting agent, and I want to help make AI more reliable.</p></section>
+</main>
+<footer id="contact"><a href="mailto:a74983104@gmail.com">a74983104@gmail.com</a><a href="https://github.com/Anthonyz5527083/">GitHub ↗</a></footer>
+</body></html>
