@@ -498,6 +498,8 @@ svg.diagram:not(.lines,.trace,.mark){width:100%;height:auto;stroke-width:1.4;str
 
 .dust{display:none}
 .gesture{position:absolute;pointer-events:none;max-width:none;display:block}
+.gesture>span{position:absolute;background-repeat:no-repeat;left:0;top:0;transform-origin:0 0;display:block;max-width:none}
+.gesture:not([hidden])>span:not(:first-child){will-change:transform}
 
 @media(prefers-reduced-motion:reduce),(max-width:900px),(max-height:599px){.gesture{display:none!important}}
 @media(min-width:901px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
@@ -512,7 +514,7 @@ svg.diagram:not(.lines,.trace,.mark){width:100%;height:auto;stroke-width:1.4;str
 
 
 .plate .companion,.endnote{display:none}
-.cover .original img{object-position:39% 70%}
+.cover .original img{object-position:50% 45%}
 .p0 .original img,.p0 picture{object-position:50% 49%;background-position:50% 49%}
 .p1 .original img{object-position:50% 58%}
 .p2 .original img{object-position:50% 31%}
@@ -521,9 +523,7 @@ svg.diagram:not(.lines,.trace,.mark){width:100%;height:auto;stroke-width:1.4;str
 .finale .word{max-width:72vw}
 .finale .companion{mask-image:linear-gradient(90deg,transparent,#000 36%);background:#10090a;left:auto;right:0;width:66%;transform-origin:75% 42%;z-index:-2}
 @media(min-width:901px) and (min-height:600px){
- .cover .original{transform-origin:50% 45%;transform:scale(1.18)}
- .cover .layered img{object-position:50% 7%;filter:brightness(.82) saturate(1.23)}
- .cover .original .gesture{filter:saturate(1.15)}
+ .cover .original{transform-origin:50% 47%;transform:scale(1.04)}
  .cover:after{background:linear-gradient(#04181155,transparent 19%,transparent 68%,#070d08b0),radial-gradient(ellipse 29% 58% at 50% 65%,#0919136e,transparent)}
  .frame:before{background:linear-gradient(#131b141b,transparent 38%,#1312083b 63%,#16140f16)}
  .frame .bottom,.flying:not(.over-page){text-shadow:0 2px 9px #10190f77}
@@ -548,22 +548,20 @@ svg.diagram:not(.lines,.trace,.mark){width:100%;height:auto;stroke-width:1.4;str
  .endnote p{font:400 min(2.2vw,4svh)/1.2 var(--serif)}
  .reading .flying:not(.over-page){text-shadow:0 1px 6px #0d0804a8,0 1px 12px #03040642}
  .reading .flying .over-page{color:var(--ink);text-shadow:none}
- .cover .original .gesture{backface-visibility:hidden}
  .plate .chapter-links{width:fit-content}
 }
 @media(max-width:900px),(max-height:599px){
- .cover .original img{object-position:43% 70%}
+ .cover .original img{object-position:50% 45%}
  .p0 .original img,.p0 picture{object-position:50% 50%;background-position:50% 50%}
  .p1 .original img{object-position:54% 65%}
  .p2 .original img{object-position:40% 47%}
  .finale .original img{object-position:64% 40%}
 }
 @media(prefers-reduced-motion:reduce){
- .cover .original{transform:scale(1.12);transform-origin:35% 54%}
+ .cover .original{transform:scale(1.035);transform-origin:50% 47%}
 }
 
 @media(min-width:901px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
- .cover .layered img{filter:saturate(1.18) brightness(.83)}
  .frame .trace{mask-image:linear-gradient(180deg,black 20%,#0002 33%,transparent 40%,#0002 57%,black 70%,black)}
  .frame:before{background:linear-gradient(180deg,#0a0a071f,transparent 40%,#14150e46 72%,#1315082e)}
  .p0 .word>span,.p2 .word>span{width:max-content;position:relative;text-shadow:0 1px 4px #0d0807,0 1px 9px #170b04}
@@ -585,8 +583,6 @@ svg.diagram:not(.lines,.trace,.mark){width:100%;height:auto;stroke-width:1.4;str
  .p1 .word .chapter-links{margin-top:2svh;transform:translateX(-4.3vw)}
  .p0 .word p{position:relative;text-shadow:0 1px 4px #080a0d,0 1px 11px #080a0d}
  .frame .trace{mask-image:linear-gradient(180deg,black 20%,#0001 32%,transparent 37%,transparent 57%,black 72%)}
- .enhanced .cover .original .gesture{filter:saturate(1.13) contrast(1.025)}
- .enhanced .cover .layered img{filter:saturate(1.19) brightness(.83)}
 }
 
 .orbit{display:none}
@@ -619,13 +615,36 @@ svg.diagram:not(.lines,.trace,.mark){width:100%;height:auto;stroke-width:1.4;str
   transform-origin:50% calc(50svh + .31 * var(--surplus))
  }
 }
+
+/* Leave the break in the mist and the figure clear of the index. */
+@media(min-width:901px) and (min-height:600px){
+ .cover .original img{object-position:50% var(--horizon,45%)}
+ .cover:after{background:linear-gradient(0deg,#1216228a,transparent 26%,transparent 83%,#0c132365),linear-gradient(90deg,#10192ba8,#0b182984 28%,transparent 58%)}
+ .frame{left:23%}
+ .frame:before{background:none}
+ .logotype{font-size:clamp(34px,min(3.8vw,6.55svh),76px)}
+ .logotype span{font-size:.5em}
+ .contents .highlight{color:#ffebbd;text-shadow:0 1px 4px #121c2c}
+ .frame .bottom,.flying:not(.over-page){text-shadow:0 1px 7px #09162677}
+ .frame .trace{stroke:#fffef6da;opacity:var(--ink-fade,1)}
+}
+@media(min-aspect-ratio:2/1){.cover .original{--horizon:39%}}
+@media(min-aspect-ratio:3/1){.cover .original{--horizon:36%}}
+
+@media(min-width:901px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+ .enhanced .plate .original{will-change:transform}
+ .enhanced .silhouette{will-change:transform}
+ /* Prepare the label and the subtitle's painted shadows before their first fade. */
+ .enhanced .plate .word,.enhanced .plate .word>h2,.enhanced .plate .word>span,
+ .enhanced .plate .word>p,.enhanced .p1 .word *{will-change:transform,opacity}
+}
 </style><script>if(!location.hash && 'loading' in HTMLImageElement.prototype){
  const root=document.documentElement;
  const reveal=()=>root.classList.remove('at-cover');
  for(const event of ['scroll','wheel','touchmove','keydown','hashchange'])
    window.addEventListener(event,reveal,{once:true,passive:true});
  root.classList.add('at-cover');
-}</script><script defer src="edition.js?v=salon6"></script></head>
+}</script><script defer src="edition.js?v=summit5"></script></head>
 <body>
 <header><a class="brand" href="#home"><svg aria-hidden="true" class="mark" viewBox="-20 -20 40 40"><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(0)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(36)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(72)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(108)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(144)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(180)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(216)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(252)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(288)" fill="currentColor"/><path d="M0 -19Q3 -6 0 0Q-3 -6 0 -19" transform="rotate(324)" fill="currentColor"/></svg> Yulin Yang <span>Portfolio ’27</span></a>
 <details class="menu" name="navigation"><summary>目录<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><nav><a href="#k8sgpt"><span>K8sGPT 开源贡献<small class="highlight">★ 8,407　·　PR #2014 已合并</small></span><em>I</em></a><a href="#ops-agent"><span>Ops Agent</span><em>II</em></a><a href="#game-server"><span>Game Server</span><em>III</em></a><a href="#breakdown"><span>游戏系统设计</span><em>IV</em></a><a href="#archive"><span>其他作品</span><em>V</em></a><a href="#about"><span>关于我</span><em>VI</em></a></nav></details>
@@ -636,8 +655,8 @@ svg.diagram:not(.lines,.trace,.mark){width:100%;height:auto;stroke-width:1.4;str
 <main>
 <section class="prologue" id="home">
  <div class="stage">
- <div class="cover plate"><picture class="original"><source media="(max-width:900px), (max-height:599px)" srcset="art/chase-s.webp"><img src="art/chase.webp" alt="让-奥诺雷·弗拉戈纳尔 · 爱情的进程·追逐" fetchpriority="high"></picture>
- <div class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Progress_of_Love_-_The_Pursuit_-_Fragonard_1771-72.jpg" target="_blank" rel="noopener" title="纽约弗里克收藏馆">爱情的进程·追逐 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Jean-Honoré Fragonard, 1771–72</small></div>
+ <div class="cover plate"><picture class="original"><source media="(max-width:900px), (max-height:599px)" srcset="art/fog-s.webp"><img src="art/fog.webp" alt="卡斯帕·大卫·弗里德里希 · 雾海上的旅人" fetchpriority="high"></picture>
+ <div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg" target="_blank" rel="noopener" title="汉堡美术馆">雾海上的旅人 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Caspar David Friedrich, c. 1817</small></div>
  <button class="openart" data-pic="0" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>赏画</button><svg aria-hidden="true" class="lines" viewBox="-800 -500 1600 1000" preserveAspectRatio="none">
 <g fill="none" stroke="currentColor"><path d="M-800-500 800 500M800-500-800 500M0-500V500M-800 0H800M-800-295H800M-800 295H800M-210-500V500M210-500V500M-510-500V500M510-500V500"/>
 <circle r="510" cy="-510"/><circle r="510" cy="510"/><path d="M-510-295v300h300M-210-110h-300M-394-295v185m0-114h-116m72 0v-71M510 295V-5H210M210 110h300M394 295V110m0 114h116m-72 0v71"/></g></svg><a class="scroll" href="#k8sgpt">向下探索<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a></div>
@@ -707,7 +726,7 @@ svg.diagram:not(.lines,.trace,.mark){width:100%;height:auto;stroke-width:1.4;str
  <p>我在找游戏策划或后端开发的工作。</p>
  <a href="mailto:a74983104@gmail.com">a74983104@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="copies"><a href="files/backend.pdf" target="_blank" rel="noopener">后端与 Agent 开发<span>PDF <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="files/design.pdf" target="_blank" rel="noopener">游戏策划<span>PDF <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></div>
  <details class="credits"><summary>馆藏与图像出处 ＋</summary>
- <a data-img="chase" href="https://commons.wikimedia.org/wiki/File:The_Progress_of_Love_-_The_Pursuit_-_Fragonard_1771-72.jpg" target="_blank" rel="noopener"><b>爱情的进程·追逐</b> <span>让-奥诺雷·弗拉戈纳尔 · 1771–72 · 布面油画 · 纽约弗里克收藏馆</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="stars" href="https://commons.wikimedia.org/wiki/File:VERMEER_-_El_astr%C3%B3nomo_%28Museo_del_Louvre%2C_1688%29.jpg" target="_blank" rel="noopener"><b>天文学家</b> <span>约翰内斯·维米尔 · 1668 · 布面油画 · 巴黎卢浮宫</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="swing" href="https://commons.wikimedia.org/wiki/File:The_Swing_%28P430%29.jpg" target="_blank" rel="noopener"><b>秋千</b> <span>让-奥诺雷·弗拉戈纳尔 · c. 1767–68 · 布面油画 · 伦敦华莱士收藏馆</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="game" href="https://commons.wikimedia.org/wiki/File:Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg" target="_blank" rel="noopener"><b>纸牌老千</b> <span>卡拉瓦乔 · c. 1595 · 布面油画 · 金贝尔艺术博物馆</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="soc" href="https://www.metmuseum.org/art/collection/search/436105" target="_blank" rel="noopener"><b>苏格拉底之死</b> <span>雅克-路易·大卫 · 1787 · 布面油画 · 大都会艺术博物馆</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="hegel" href="https://commons.wikimedia.org/wiki/File:Jakob_Schlesinger_-_Hegel_1831.jpg" target="_blank" rel="noopener"><b>哲学家黑格尔肖像</b> <span>雅各布·施莱辛格 · 1831 · 布面油画 · 柏林旧国家美术馆 · A I 556</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details>
+ <a data-img="fog" href="https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg" target="_blank" rel="noopener"><b>雾海上的旅人</b> <span>卡斯帕·大卫·弗里德里希 · c. 1817 · 布面油画 · 汉堡美术馆</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="stars" href="https://commons.wikimedia.org/wiki/File:VERMEER_-_El_astr%C3%B3nomo_%28Museo_del_Louvre%2C_1688%29.jpg" target="_blank" rel="noopener"><b>天文学家</b> <span>约翰内斯·维米尔 · 1668 · 布面油画 · 巴黎卢浮宫</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="swing" href="https://commons.wikimedia.org/wiki/File:The_Swing_%28P430%29.jpg" target="_blank" rel="noopener"><b>秋千</b> <span>让-奥诺雷·弗拉戈纳尔 · c. 1767–68 · 布面油画 · 伦敦华莱士收藏馆</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="game" href="https://commons.wikimedia.org/wiki/File:Caravaggio_%28Michelangelo_Merisi%29_-_The_Cardsharps_-_Google_Art_Project.jpg" target="_blank" rel="noopener"><b>纸牌老千</b> <span>卡拉瓦乔 · c. 1595 · 布面油画 · 金贝尔艺术博物馆</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="soc" href="https://www.metmuseum.org/art/collection/search/436105" target="_blank" rel="noopener"><b>苏格拉底之死</b> <span>雅克-路易·大卫 · 1787 · 布面油画 · 大都会艺术博物馆</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-img="hegel" href="https://commons.wikimedia.org/wiki/File:Jakob_Schlesinger_-_Hegel_1831.jpg" target="_blank" rel="noopener"><b>哲学家黑格尔肖像</b> <span>雅各布·施莱辛格 · 1831 · 布面油画 · 柏林旧国家美术馆 · A I 556</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details>
  <footer><span>© Yulin Yang</span><a href="#home">回到封面 ↑</a></footer></section>
 </main>
 <canvas id="light" aria-hidden="true" hidden></canvas>
